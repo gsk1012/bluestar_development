@@ -316,7 +316,6 @@ const en = {
     legalPdf: "Download as PDF",
     legalArticle: "Article",
     legalOnlyDutch: "This document is only available in Dutch.",
-    aboutFacts: "In short",
   },
   notFound: {
     metaTitle: "Page not found | BlueStar Development",

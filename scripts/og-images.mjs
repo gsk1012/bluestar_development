@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = path.join(root, 'public/og')
 
 const font = fs.readFileSync(
-  path.join(root, 'node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+  path.join(root, 'node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2')
 ).toString('base64')
 const logo = fs.readFileSync(path.join(root, 'public/logo-mark-tight.webp')).toString('base64')
 
@@ -43,7 +43,7 @@ function html({ label, heading }) {
   const title = heading.map((part, i) => (i % 2 ? `<b>${esc(part)}</b>` : esc(part))).join('')
   const long = heading.join('').length > 48
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-    @font-face { font-family: B; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 200 800; }
+    @font-face { font-family: B; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 400 900; }
     * { margin: 0; box-sizing: border-box; }
     body { width: 1200px; height: 630px; font-family: B, sans-serif; background: #eeede7; color: #363636; position: relative; overflow: hidden; }
     .lane { position: absolute; left: -30%; top: 46%; width: 160%; height: 190px; background: #fff; transform: rotate(-22deg); opacity: .85; }
@@ -55,7 +55,7 @@ function html({ label, heading }) {
     .brand span { display: flex; flex-direction: column; font-weight: 700; font-size: 26px; letter-spacing: .04em; line-height: 1; }
     .brand small { font-size: 13px; letter-spacing: .22em; color: #4038f5; margin-top: 6px; }
     .label { margin-top: auto; font-size: 24px; font-weight: 600; color: #a8421d; }
-    h1 { margin-top: 14px; font-weight: 300; font-size: ${long ? 54 : 68}px; line-height: 1.08; letter-spacing: -.02em; }
+    h1 { margin-top: 14px; font-weight: 400; font-size: ${long ? 54 : 68}px; line-height: 1.08; letter-spacing: -.02em; }
     h1 b { font-weight: 700; color: #4038f5; }
   </style></head><body>
     <div class="lane"></div><div class="chev"></div>

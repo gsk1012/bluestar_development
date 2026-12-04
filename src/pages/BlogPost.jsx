@@ -129,7 +129,7 @@ export default function BlogPost({ slug: slugProp }) {
               {b.back}
             </Link>
 
-            <h1 className="mt-6 text-[clamp(2.25rem,1.5rem+2.4vw,3.5rem)] font-light">{post.title}</h1>
+            <h1 className="mt-6 text-[clamp(2.25rem,1.5rem+2.4vw,3.5rem)] font-normal">{post.title}</h1>
 
             <p className="mt-5 text-[0.9375rem] text-ink-soft">
               <span className="font-semibold text-brand">{post.category}</span> ·{" "}

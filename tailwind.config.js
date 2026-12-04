@@ -37,7 +37,7 @@ export default {
         button: "var(--shadow-button)",
       },
       fontFamily: {
-        sans: ['"Bricolage Grotesque Variable"', '"Segoe UI"', "system-ui", "sans-serif"],
+        sans: ['"Schibsted Grotesk Variable"', '"Segoe UI"', "system-ui", "sans-serif"],
       },
       maxWidth: {
         container: "76rem",

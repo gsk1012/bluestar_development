@@ -52,67 +52,93 @@ export const contactPage = {
 
 export const aboutPage = {
   path: "/over-ons",
-  updatedAt: "2026-11-05",
+  updatedAt: "2026-12-04",
   nl: {
     breadcrumb: "Over ons",
     metaTitle: "Over ons | BlueStar Development",
     metaDescription:
-      "BlueStar Development bouwt snelle, vindbare websites en webapplicaties op maat voor ondernemers in heel Nederland. Lees hoe we werken en waar we voor staan.",
-    heading: ["Over ", "BlueStar Development"],
+      "Een website laten maken hoort geen gok te zijn. Lees hoe BlueStar Development werkt: vooraf duidelijke afspraken, een eigen ontwerp en één vast aanspreekpunt.",
+    heading: ["Een website laten maken hoort geen ", "gok", " te zijn"],
     lead:
-      "We bouwen websites en webapplicaties voor ondernemers die online professioneel willen overkomen en daar resultaat van willen zien. Geen templates en geen vage offertes, maar een eigen ontwerp, vooraf duidelijke afspraken en één vast aanspreekpunt van de eerste schets tot ver na de lancering.",
+      "Wat kost het? Wanneer is het klaar? En wie werkt er eigenlijk aan je site? Te vaak blijkt dat pas onderweg. Bij BlueStar weet je het voordat we beginnen, en praat je de hele tijd met dezelfde persoon.",
+    seeDifference: "Bekijk het verschil",
+    // Het paneel naast de kop beantwoordt de drie vragen uit de inleiding,
+    // met feiten die elders op de site staan (servicePages, vergelijking).
+    upfront: {
+      title: "Voordat we beginnen, weet je",
+      rows: [
+        { q: "Wat het kost", a: "Vooraf vastgelegd. Achteraf komt er niets bij." },
+        { q: "Wanneer het klaar is", a: "Vooraf gepland. Maatwerk staat meestal binnen 4 tot 8 weken live." },
+        { q: "Wie eraan werkt", a: "Gurpreet Singh, van het eerste gesprek tot na de lancering." },
+      ],
+    },
     founder: {
-      label: "Oprichter",
       name: "Gurpreet Singh",
+      role: "Oprichter",
       photo: "/team/gurpreet-singh.webp",
       photoAlt: "Gurpreet Singh, oprichter van BlueStar Development",
-      heading: ["Hoi, ik ben ", "Gurpreet"],
-      body: `Ik ben de oprichter van BlueStar Development en het vaste aanspreekpunt voor elk project. Na mijn MBO-opleiding Software Development studeer ik nu Software Engineering aan de Hogeschool van Amsterdam.\n\nBlueStar ben ik naast mijn studie begonnen, omdat ik zag hoeveel ondernemers een website hebben die traag is, slecht vindbaar of gewoon niet bij ze past. Ik bouw liever minder projecten met volle aandacht dan veel projecten op de automatische piloot. Je praat dus altijd met mij, van het eerste gesprek tot ver na de lancering.`,
+    },
+    compare: {
+      heading: ["Zo gaat het vaak. ", "Zo gaat het hier", "."],
+      lead: "Vijf momenten waarop een websiteproject vaak gaat schuren, en wat je op die momenten bij BlueStar kunt verwachten.",
+      caption: "Vergelijking: hoe een websiteproject vaak verloopt en hoe het bij BlueStar verloopt",
+      columns: { topic: "Moment", usual: "Zo gaat het vaak", ours: "Bij BlueStar" },
+      switchLabel: "Vergelijking tonen",
+      // Teksten in de illustraties per moment; ter illustratie, geen nieuwe beloftes.
+      visuals: {
+        quote: { title: "Offerte", extra: "+ meerwerk", total: "Totaal", stamp: "Vooraf bekend" },
+        contact: {
+          roles: ["Accountmanager", "Ontwerper", "Developer"],
+          again: "Nóg een keer uitleggen?",
+          name: "Gurpreet Singh",
+          role: "Vast aanspreekpunt",
+        },
+        design: { template: "Template", logo: "Logo", own: "Eigen ontwerp" },
+        speed: { loading: "Laden…", score: "Lighthouse" },
+        after: {
+          message: "Hoi, er klopt iets niet op de site…",
+          status: "Verzonden · geen reactie",
+          days: "30 dagen gratis support",
+          then: "Daarna vanaf €49 p/m",
+        },
+      },
+      rows: [
+        {
+          topic: "De offerte",
+          usual: "Een offerte die vaag blijft over wat je precies krijgt, en meerwerk dat pas achteraf op de factuur staat.",
+          ours: "Vooraf weet je wat je krijgt, wat het kost en wanneer het klaar is. Er komt achteraf niets bij.",
+        },
+        {
+          topic: "Het contact",
+          usual: "Eerst een accountmanager, dan een ontwerper, dan een developer. Elke keer leg je alles opnieuw uit.",
+          ours: "Eén vast aanspreekpunt dat je bedrijf en je site kent, van het eerste gesprek tot ver na de lancering.",
+        },
+        {
+          topic: "Het ontwerp",
+          usual: "Een template met jouw logo en kleuren erin. Netjes, maar niet van jou.",
+          ours: "Een eigen ontwerp, gebouwd rond je klanten en wat zij op je site moeten kunnen doen.",
+        },
+        {
+          topic: "De snelheid",
+          usual: "Mooi op het scherm van de maker, maar traag op een telefoon en lastig te vinden in Google.",
+          ours: "Vooraf opgebouwde pagina's die direct laden. Bij maatwerk halen we een Lighthouse-score van 100/100.",
+        },
+        {
+          topic: "Na de lancering",
+          usual: "De site staat live, de factuur is verstuurd en je bureau is uit beeld.",
+          ours: "30 dagen gratis support. Daarna houden we je site bij als je dat wilt, vanaf €49 per maand.",
+        },
+      ],
+    },
+    story: {
+      heading: ["Waarom ik ", "BlueStar", " ben begonnen"],
+      quote: ["Ik bouw liever minder projecten met ", "volle aandacht", " dan veel op de automatische piloot."],
+      body: `Software bouwen is mijn vak: eerst de MBO-opleiding Software Development, nu Software Engineering aan de Hogeschool van Amsterdam.\n\nNaast mijn studie zag ik steeds hetzelfde: ondernemers met een website die traag is, slecht te vinden of gewoon niet bij ze past. Zonde, want je website is vaak het eerste wat een nieuwe klant van je ziet. Daarom ben ik BlueStar begonnen, en daarom praat je bij ons altijd met mij.\n\nOnder de motorkap bouwen we met React en vooraf opgebouwde pagina's, op een snel CDN met SSL en dagelijkse back-ups. In ons blog lees je [waarom we voor React kiezen](/blog/waarom-wij-react-gebruiken). Na de oplevering zijn alle bestanden van jou.`,
+      signature: "Gurpreet Singh, oprichter",
       facts: [
         { label: "Opleiding", value: "Software Engineering, HvA" },
         { label: "Achtergrond", value: "MBO 4 Software Development" },
         { label: "Gevestigd in", value: "Amsterdam" },
-      ],
-    },
-    review: {
-      label: "Wat een klant zegt",
-    },
-    principles: {
-      heading: ["Waar we voor ", "staan"],
-      lead:
-        "Vier uitgangspunten die voor elk project gelden, klein of groot.",
-      items: [
-        {
-          icon: "pen",
-          title: "Een eigen ontwerp",
-          text: "Elke site begint bij het bedrijf erachter: wie zijn de klanten en wat moeten ze kunnen doen? Daar ontwerpen we omheen, nooit vanuit een template.",
-        },
-        {
-          icon: "chat",
-          title: "Eén vast aanspreekpunt",
-          text: "Je hebt steeds hetzelfde aanspreekpunt, dat je project en je site kent. Geen doorverwijzingen.",
-        },
-        {
-          icon: "list",
-          title: "Duidelijke afspraken",
-          text: "Vooraf weet je wat je krijgt, wat het kost en wanneer het klaar is. Er komt achteraf niets bij.",
-        },
-        {
-          icon: "lifebuoy",
-          title: "Ook na de lancering",
-          text: "30 dagen gratis support na de livegang. Daarna houden we je site bij als je dat wilt, vanaf €49 per maand.",
-        },
-      ],
-    },
-    stack: {
-      heading: ["Waarmee we ", "bouwen"],
-      body: `We bouwen met React en vooraf opgebouwde, statische pagina's. De browser krijgt direct een complete pagina en hoeft weinig code te laden, daardoor is je site snel en goed leesbaar voor Google. In ons blog lees je [waarom we voor React kiezen](/blog/waarom-wij-react-gebruiken) en wat [het verschil tussen SSG en SSR](/blog/ssg-vs-ssr-razendsnel-website) is.\n\nJe site draait op een snel CDN met een SSL-certificaat en dagelijkse back-ups. Na de oplevering dragen we alle bestanden aan je over.`,
-      tools: [
-        { icon: "react", name: "React", desc: "Moderne, snelle onderdelen die je site prettig laten werken" },
-        { icon: "pages", name: "Static Site Generation", desc: "Elke pagina staat vooraf klaar als complete HTML" },
-        { icon: "design", name: "Tailwind CSS", desc: "Een strak, consistent ontwerp zonder overbodige code" },
-        { icon: "globe", name: "CDN-hosting", desc: "Geladen vanaf servers dicht bij je bezoeker" },
-        { icon: "shield", name: "SSL en dagelijkse back-ups", desc: "Een veilige verbinding en altijd een werkende versie" },
       ],
     },
   },
@@ -120,45 +146,85 @@ export const aboutPage = {
     breadcrumb: "About us",
     metaTitle: "About us | BlueStar Development",
     metaDescription:
-      "BlueStar Development builds fast, findable custom websites and web applications for businesses across the Netherlands. Read how we work and what we stand for.",
-    heading: ["About ", "BlueStar Development"],
+      "Having a website built shouldn't be a gamble. Read how BlueStar Development works: clear agreements up front, a design of your own and one fixed point of contact.",
+    heading: ["Having a website built shouldn't be a ", "gamble"],
     lead:
-      "We build websites and web applications for businesses that want to come across professionally online and see results from it. No templates and no vague quotes, but a design of your own, clear agreements up front and one fixed point of contact from the first sketch until well after launch.",
+      "What does it cost? When will it be ready? And who is actually working on your site? Too often you only find out along the way. At BlueStar you know before we start, and you talk to the same person the whole time.",
+    seeDifference: "See the difference",
+    upfront: {
+      title: "Before we start, you know",
+      rows: [
+        { q: "What it costs", a: "Agreed up front. Nothing is added afterwards." },
+        { q: "When it's ready", a: "Planned up front. Custom sites usually go live within 4 to 8 weeks." },
+        { q: "Who works on it", a: "Gurpreet Singh, from the first conversation until after launch." },
+      ],
+    },
     founder: {
-      label: "Founder",
       name: "Gurpreet Singh",
+      role: "Founder",
       photo: "/team/gurpreet-singh.webp",
       photoAlt: "Gurpreet Singh, founder of BlueStar Development",
-      heading: ["Hi, I'm ", "Gurpreet"],
-      body: `I'm the founder of BlueStar Development and the fixed point of contact for every project. After my vocational degree in Software Development, I'm now studying Software Engineering at the Amsterdam University of Applied Sciences (HvA).\n\nI started BlueStar alongside my studies, because I saw how many business owners have a website that's slow, hard to find or simply doesn't suit them. I'd rather build fewer projects with full attention than many on autopilot. So you always talk to me, from the first conversation until well after launch.`,
+    },
+    compare: {
+      heading: ["How it often goes. ", "How it goes here", "."],
+      lead: "Five moments where a website project often starts to chafe, and what you can expect from BlueStar at those moments.",
+      caption: "Comparison: how a website project often goes and how it goes at BlueStar",
+      columns: { topic: "Moment", usual: "How it often goes", ours: "At BlueStar" },
+      switchLabel: "Show comparison",
+      visuals: {
+        quote: { title: "Quote", extra: "+ extra work", total: "Total", stamp: "Agreed up front" },
+        contact: {
+          roles: ["Account manager", "Designer", "Developer"],
+          again: "Explain it all again?",
+          name: "Gurpreet Singh",
+          role: "Fixed point of contact",
+        },
+        design: { template: "Template", logo: "Logo", own: "Own design" },
+        speed: { loading: "Loading…", score: "Lighthouse" },
+        after: {
+          message: "Hi, something's off on the site…",
+          status: "Sent · no reply",
+          days: "30 days of free support",
+          then: "Then from €49/month",
+        },
+      },
+      rows: [
+        {
+          topic: "The quote",
+          usual: "A quote that stays vague about what you actually get, and extra work that only shows up on the invoice afterwards.",
+          ours: "You know in advance what you get, what it costs and when it's ready. Nothing is added afterwards.",
+        },
+        {
+          topic: "Contact",
+          usual: "First an account manager, then a designer, then a developer. Every time you explain it all again.",
+          ours: "One fixed point of contact who knows your business and your site, from the first conversation until well after launch.",
+        },
+        {
+          topic: "The design",
+          usual: "A template with your logo and colours dropped in. Neat, but not yours.",
+          ours: "A design of your own, built around your customers and what they need to do on your site.",
+        },
+        {
+          topic: "Speed",
+          usual: "Looks great on the maker's screen, but slow on a phone and hard to find in Google.",
+          ours: "Prebuilt pages that load instantly. Custom sites reach a Lighthouse score of 100/100.",
+        },
+        {
+          topic: "After launch",
+          usual: "The site is live, the invoice is sent and your agency is out of the picture.",
+          ours: "30 days of free support. After that we keep your site up to date if you want, from €49 per month.",
+        },
+      ],
+    },
+    story: {
+      heading: ["Why I started ", "BlueStar"],
+      quote: ["I'd rather build fewer projects with ", "full attention", " than many on autopilot."],
+      body: `Building software is my craft: first a vocational degree in Software Development, now Software Engineering at the Amsterdam University of Applied Sciences (HvA).\n\nAlongside my studies I kept seeing the same thing: business owners with a website that's slow, hard to find or simply doesn't suit them. A shame, because your website is often the first thing a new customer sees of you. That's why I started BlueStar, and why you always talk to me.\n\nUnder the hood we build with React and prebuilt pages, on a fast CDN with SSL and daily backups. Our blog explains [why we choose React](/blog/waarom-wij-react-gebruiken). After delivery, all files are yours.`,
+      signature: "Gurpreet Singh, founder",
       facts: [
         { label: "Education", value: "Software Engineering, HvA" },
         { label: "Background", value: "Vocational degree in Software Development" },
         { label: "Based in", value: "Amsterdam" },
-      ],
-    },
-    review: {
-      label: "What a client says",
-    },
-    principles: {
-      heading: ["What we ", "stand for"],
-      lead: "Four principles that apply to every project, small or large.",
-      items: [
-        { icon: "pen", title: "A design of your own", text: "Every site starts with the business behind it: who are the customers and what do they need to do? We design around that, never from a template." },
-        { icon: "chat", title: "One fixed point of contact", text: "You always deal with the same point of contact, who knows your project and your site. No handoffs." },
-        { icon: "list", title: "Clear agreements", text: "You know in advance what you get, what it costs and when it's ready. Nothing is added afterwards." },
-        { icon: "lifebuoy", title: "Also after launch", text: "30 days of free support after going live. After that we keep your site up to date if you want, from €49 per month." },
-      ],
-    },
-    stack: {
-      heading: ["What we ", "build with"],
-      body: `We build with React and prebuilt, static pages. The browser receives a complete page straight away and has little code to load, which makes your site fast and easy for Google to read. Our blog explains [why we choose React](/blog/waarom-wij-react-gebruiken) and [the difference between SSG and SSR](/blog/ssg-vs-ssr-razendsnel-website).\n\nYour site runs on a fast CDN with an SSL certificate and daily backups. After delivery we hand over all files to you.`,
-      tools: [
-        { icon: "react", name: "React", desc: "Modern, fast building blocks that make your site pleasant to use" },
-        { icon: "pages", name: "Static Site Generation", desc: "Every page is ready in advance as complete HTML" },
-        { icon: "design", name: "Tailwind CSS", desc: "A clean, consistent design without unnecessary code" },
-        { icon: "globe", name: "CDN hosting", desc: "Served from servers close to your visitor" },
-        { icon: "shield", name: "SSL and daily backups", desc: "A secure connection and always a working version" },
       ],
     },
   },

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Analytics } from '@vercel/analytics/react'
 import { LanguageProvider } from './i18n/LanguageContext'
 import { MenuProvider } from './lib/menu'
-import '@fontsource-variable/bricolage-grotesque/index.css'
+import '@fontsource-variable/schibsted-grotesk/index.css'
 import './index.css'
 import App from './App.jsx'
 

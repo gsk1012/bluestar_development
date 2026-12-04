@@ -62,7 +62,7 @@ html.has-open-menu {
 
 body {
   margin: 0;
-  font-family: "Bricolage Grotesque Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Schibsted Grotesk Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--color-ink);
@@ -83,10 +83,10 @@ body {
   border-radius: 4px;
 }
 
-/* Grote koppen staan licht; nadruk krijgt precies één vette of indigo zinsnede. */
+/* Grote koppen staan regular (Schibsted heeft geen 300); nadruk krijgt precies één vette of indigo zinsnede. */
 h1,
 h2 {
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -859,5 +859,1047 @@ textarea.field {
 @keyframes typewriter-blink {
   50% {
     opacity: 0;
+  }
+}
+
+
+/* ── Over ons: "Voordat we beginnen, weet je" ───────────────────────────── */
+/*
+ * Het paneel naast de kop beantwoordt de drie vragen uit de inleiding. Elke
+ * rij begint als vraagteken in een bone rondje en wordt één voor één een
+ * indigo vinkje: de gok wordt zekerheid. Eén keer, bij het laden.
+ */
+.upfront__row {
+  position: relative;
+  padding: 0.875rem 0 0.875rem 3.125rem;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.upfront__row:last-child {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.upfront__badge {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.upfront__badge svg {
+  grid-area: 1 / 1;
+}
+
+.upfront__q {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .upfront__row {
+    --t: calc(750ms + var(--i, 0) * 320ms);
+  }
+
+  .upfront__badge {
+    animation: badge-settle 340ms var(--ease-out) var(--t) both;
+  }
+
+  .upfront__q {
+    animation: q-out 180ms var(--ease-out) var(--t) both;
+  }
+
+  .upfront__check {
+    animation: check-in 380ms var(--ease-out) calc(var(--t) + 70ms) both;
+  }
+}
+
+@keyframes badge-settle {
+  0% {
+    scale: 1;
+    background-color: var(--color-bone);
+    color: var(--color-ink-soft);
+  }
+  45% {
+    scale: 0.88;
+  }
+  100% {
+    scale: 1;
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+}
+
+@keyframes q-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(2px);
+  }
+}
+
+@keyframes check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ── Over ons: "Zo gaat het vaak / Bij BlueStar" als schakelaar ─────────── */
+/*
+ * Vijf kaarten met elk een illustratie uit code. De sectie krijgt .is-ours
+ * als de schakelaar op BlueStar staat; .u-only en .o-only wisselen dan met een
+ * korte vervaging, per kaart iets later (--c), zodat de omslag als één golf
+ * over het raster loopt.
+ */
+@property --num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.flip__head {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .flip__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* Smal: de schakelaar loopt onder de navigatie mee zolang de kaarten in beeld
+   zijn, zodat je bij elke kaart kunt omschakelen. */
+@media (max-width: 1023px) {
+  .flip__head {
+    display: contents;
+  }
+
+  .flip .flip-switch {
+    position: sticky;
+    top: calc(var(--header-height) + 0.25rem);
+    z-index: 5;
+    margin-top: 2rem;
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      var(--shadow-soft);
+  }
+}
+
+/* De schakelaar: twee knoppen met een duim die eronder doorschuift. */
+.flip-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-self: start;
+  padding: 0.3125rem;
+  border-radius: 999px;
+  background: var(--color-bone);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.flip-switch button {
+  position: relative;
+  z-index: 1;
+  min-height: 2.875rem;
+  padding: 0 1.375rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-ink-soft);
+  transition:
+    color 220ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.flip-switch button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.flip-switch button:not([aria-pressed="true"]):hover {
+  color: var(--color-ink);
+}
+
+.flip-switch button:active {
+  transform: scale(0.97);
+}
+
+.flip-switch__thumb {
+  position: absolute;
+  top: 0.3125rem;
+  bottom: 0.3125rem;
+  left: 0.3125rem;
+  width: calc(50% - 0.3125rem);
+  border-radius: 999px;
+  background: var(--color-ink);
+  box-shadow: 0 6px 16px -8px rgb(54 54 54 / 0.6);
+  transition:
+    transform 420ms cubic-bezier(0.77, 0, 0.175, 1),
+    background-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.flip.is-ours .flip-switch__thumb {
+  transform: translateX(100%);
+  background: var(--color-brand);
+  box-shadow: var(--shadow-button);
+}
+
+/* Het raster: breed–smal, dan drie gelijk. */
+.flip-grid {
+  display: grid;
+  gap: 1rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .flip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flip-card:first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .flip-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .flip-card {
+    grid-column: span 4;
+  }
+
+  .flip-card:first-child {
+    grid-column: span 7;
+  }
+
+  .flip-card:nth-child(2) {
+    grid-column: span 5;
+  }
+}
+
+.flip-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.625rem 0.625rem 1.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-ground);
+}
+
+.flip-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 14rem;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-bone);
+  transition: background-color 500ms var(--ease-out);
+  transition-delay: calc(var(--c, 0) * 70ms);
+}
+
+.flip.is-ours .flip-stage {
+  background: #e9e8fd;
+}
+
+.flip-card__topic {
+  margin: 1.375rem 1rem 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+.flip-card__text {
+  display: grid;
+  margin: 0.5rem 1rem 0;
+}
+
+.flip-card__text > p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.flip-card__usual {
+  color: var(--color-ink-soft);
+}
+
+.flip-card__ours {
+  color: var(--color-ink);
+}
+
+/* Wissel tussen de twee toestanden. */
+.u-only,
+.o-only {
+  transition:
+    opacity 280ms var(--ease-out),
+    filter 280ms var(--ease-out),
+    scale 280ms var(--ease-out);
+  transition-delay: calc(var(--c, 0) * 70ms);
+}
+
+.flip.is-ours .u-only,
+.flip:not(.is-ours) .o-only {
+  opacity: 0;
+  filter: blur(4px);
+  scale: 0.97;
+  pointer-events: none;
+}
+
+/* Twee toestanden op dezelfde plek. */
+.v-swap {
+  display: grid;
+  align-items: center;
+}
+
+.v-swap > * {
+  grid-area: 1 / 1;
+}
+
+.v-swap--end {
+  justify-items: end;
+}
+
+/* 01 De offerte: een offerteblad; meerwerk wordt een stempel "vooraf bekend". */
+.v-quote {
+  position: relative;
+}
+
+.v-quote__paper {
+  width: 16rem;
+  padding: 1rem 1.125rem 0.875rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.v-quote__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.v-quote__title i {
+  width: 3rem;
+  height: 0.375rem;
+  border-radius: 99px;
+  background: var(--color-line);
+}
+
+.v-quote__lines {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v-quote__lines li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 1.5rem;
+  margin: 0 -0.375rem;
+  padding: 0 0.375rem;
+  border-radius: 6px;
+  transition: background-color 400ms var(--ease-out);
+}
+
+.v-quote__lines li > i,
+.v-quote__lines .v-swap > i {
+  width: var(--w);
+  height: 0.4375rem;
+  border-radius: 99px;
+  background: var(--color-line);
+}
+
+.v-quote__lines .v-swap {
+  flex: 1;
+}
+
+.v-quote__lines b,
+.v-quote__known b {
+  width: 2.5rem;
+  height: 0.4375rem;
+  border-radius: 99px;
+  background: var(--color-line-strong);
+  transition: background-color 400ms var(--ease-out);
+}
+
+.v-quote__extra em {
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-accent-text);
+}
+
+.flip:not(.is-ours) .v-quote__extra {
+  background: var(--color-accent-tint);
+}
+
+.flip:not(.is-ours) .v-quote__extra b {
+  background: var(--color-accent-strong);
+}
+
+.v-quote__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 0 0;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.v-quote__unknown {
+  font-style: normal;
+  color: var(--color-accent-text);
+}
+
+.v-quote__known {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-brand);
+}
+
+.v-quote__known b {
+  background: var(--color-ink);
+}
+
+/* De stempel: komt met een klap van boven, iets scheef. */
+.v-quote__stamp {
+  position: absolute;
+  top: 2.25rem;
+  right: -2.25rem;
+  padding: 0.3125rem 0.625rem;
+  border: 2px solid var(--color-brand);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -9deg;
+}
+
+.flip.is-ours .v-quote__stamp {
+  transition:
+    opacity 200ms var(--ease-out) 360ms,
+    filter 200ms var(--ease-out) 360ms,
+    scale 340ms var(--ease-out) 360ms;
+}
+
+.flip:not(.is-ours) .v-quote__stamp {
+  scale: 1.7;
+}
+
+/* 02 Het contact: drie wisselende contactpersonen klappen in tot één. */
+.v-contact {
+  display: grid;
+  width: 16.5rem;
+}
+
+.v-contact > div {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.v-contact ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v-person {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.v-contact__many .v-person {
+  transition:
+    translate 360ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+  transition-delay: calc(var(--k) * 60ms);
+}
+
+/* Bij het omschakelen schuiven de drie in elkaar, naar de middelste. */
+.flip.is-ours .v-contact__many .v-person:first-child {
+  translate: 0 2.875rem;
+}
+
+.flip.is-ours .v-contact__many .v-person:last-child {
+  translate: 0 -2.875rem;
+}
+
+.v-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 999px;
+  background: var(--color-line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.v-avatar[data-tone="1"] {
+  background: var(--color-line-strong);
+}
+
+.v-avatar[data-tone="2"] {
+  background: var(--color-ink-soft);
+  color: #fff;
+}
+
+.v-avatar--brand {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-brand);
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+.v-person__text {
+  display: grid;
+  flex: 1;
+  gap: 0.3125rem;
+  min-width: 0;
+}
+
+.v-person__text b {
+  font-size: 0.8125rem;
+  line-height: 1.1;
+}
+
+.v-person__text i {
+  width: 70%;
+  height: 0.375rem;
+  border-radius: 99px;
+  background: var(--color-line);
+}
+
+.v-person__text small {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--color-ink-soft);
+}
+
+.v-person--one {
+  padding: 0.75rem 0.875rem;
+}
+
+.v-person--one b {
+  font-size: 0.9375rem;
+}
+
+.v-person__check {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.v-contact__again {
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.75rem;
+  padding: 0.4375rem 0.75rem;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  rotate: 3deg;
+  box-shadow: var(--shadow-soft);
+}
+
+.v-contact__many {
+  position: relative;
+}
+
+/* 03 Het ontwerp: een template wordt een eigen ontwerp. */
+.v-site {
+  width: 17.5rem;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.v-site__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.375rem;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.v-site__bar i {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.v-site__view {
+  position: relative;
+  display: grid;
+  height: 8.75rem;
+}
+
+.v-site__view > div {
+  grid-area: 1 / 1;
+  padding: 0.75rem;
+}
+
+.v-tpl__hero {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3.5rem;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  background: var(--color-line);
+}
+
+.v-tpl__hero i {
+  width: 45%;
+  height: 0.4375rem;
+  border-radius: 99px;
+  background: var(--color-line-strong);
+}
+
+.v-tpl__logo {
+  padding: 0.125rem 0.375rem;
+  border: 1px dashed var(--color-ink-soft);
+  border-radius: 4px;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.v-tpl__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.v-tpl__cols i {
+  height: 2.75rem;
+  border-radius: 6px;
+  background: var(--color-line);
+}
+
+.v-site__tag {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-ink-soft);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.v-site__tag--own {
+  background: var(--color-brand);
+}
+
+.v-own__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  height: 4.25rem;
+}
+
+.v-own__copy {
+  display: grid;
+  align-content: center;
+  gap: 0.3125rem;
+}
+
+.v-own__copy i {
+  width: 90%;
+  height: 0.5rem;
+  border-radius: 99px;
+  background: var(--color-ink);
+}
+
+.v-own__copy i + i {
+  width: 60%;
+}
+
+.v-own__copy b {
+  width: 2.75rem;
+  height: 0.75rem;
+  margin-top: 0.25rem;
+  border-radius: 99px;
+  background: var(--color-brand);
+}
+
+.v-own__chevron {
+  margin: -0.75rem -0.75rem 0 0;
+  background: var(--color-brand);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%, 0 50%);
+}
+
+.v-own__dot {
+  position: absolute;
+  right: 1.25rem;
+  bottom: -0.5rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.v-own__row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+
+.v-own__row i {
+  height: 2rem;
+  border-radius: 6px;
+  background: var(--color-bone);
+}
+
+.v-own__row i + i {
+  background: var(--color-accent-tint);
+}
+
+/* 04 De snelheid: een laadring wordt 100. */
+.v-speed {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+}
+
+.v-speed__dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8.5rem;
+  height: 8.5rem;
+}
+
+.v-speed__dial > * {
+  grid-area: 1 / 1;
+}
+
+.v-speed__gauge {
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+
+.v-speed__track,
+.v-speed__ring {
+  fill: none;
+  stroke-width: 9;
+}
+
+.v-speed__track {
+  stroke: rgb(54 54 54 / 0.1);
+}
+
+.v-speed__ring {
+  stroke: var(--color-accent-strong);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 64;
+  transition:
+    stroke-dashoffset 1100ms var(--ease-out) 200ms,
+    stroke 400ms var(--ease-out) 200ms;
+}
+
+.flip.is-ours .v-speed__ring {
+  stroke: var(--color-brand);
+  stroke-dashoffset: 0;
+}
+
+.v-speed__num {
+  --num: 0;
+  counter-reset: num var(--num);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  transition:
+    --num 1100ms var(--ease-out) 200ms,
+    opacity 280ms var(--ease-out),
+    filter 280ms var(--ease-out),
+    scale 280ms var(--ease-out);
+}
+
+.v-speed__num::after {
+  content: counter(num);
+}
+
+.flip.is-ours .v-speed__num {
+  --num: 100;
+}
+
+.v-speed__spin {
+  color: var(--color-accent-strong);
+}
+
+.flip:not(.is-ours) .v-speed__spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.v-speed__cap {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
+
+/* 05 Na de lancering: een bericht zonder antwoord wordt 30 dagen support. */
+.v-after {
+  display: grid;
+  width: 16rem;
+}
+
+.v-after > div {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.v-after__bubble {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  box-shadow: var(--shadow-soft);
+}
+
+.v-after__status {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.v-after__days {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.25rem;
+}
+
+.v-after__days i {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: rgb(54 54 54 / 0.1);
+}
+
+.flip.is-ours .v-after__days i {
+  background: var(--color-brand);
+  transition: background-color 200ms var(--ease-out);
+  transition-delay: calc(300ms + var(--d) * 22ms);
+}
+
+.v-after__label {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.v-after__label span {
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 420px) {
+  .v-contact__again {
+    right: -0.5rem;
+  }
+
+  .v-quote__stamp {
+    right: -1rem;
+  }
+}
+
+/* ── Over ons: het manifest, het enige terracotta vlak ──────────────────── */
+
+.manifest {
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  border-top-right-radius: var(--radius-big);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.manifest__figure {
+  margin: 0;
+}
+
+.manifest__quote {
+  max-width: 21ch;
+  margin: 0;
+  font-size: clamp(2rem, 1rem + 3.9vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.manifest__quote p {
+  position: relative;
+  margin: 0;
+}
+
+.manifest__quote strong {
+  font-weight: 700;
+}
+
+/* Nederlandse aanhalingstekens; het openingsteken hangt in de marge. */
+.manifest__quote p::before {
+  content: "\201E";
+  position: absolute;
+  right: 100%;
+  padding-right: 0.04em;
+}
+
+.manifest__quote p::after {
+  content: "\201D";
+}
+
+.manifest__by {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.manifest__by::before {
+  content: "";
+  width: 2.5rem;
+  height: 2px;
+  background: currentColor;
+}
+
+/* ── Over ons: het verhaal, met de enige foto ────────────────────────────── */
+
+.story-grid {
+  display: grid;
+  gap: clamp(3rem, 6vw, 6rem);
+}
+
+/* De foto in de chevron-uitsnede van het merk; een indigo kopie van dezelfde
+   vorm steekt links uit, zodat de punt een dubbele chevron wordt. */
+.portrait {
+  --chevron: polygon(22% 0, 100% 0, 100% 100%, 22% 100%, 0 50%);
+  position: relative;
+  isolation: isolate;
+  width: min(calc(100% - 2rem), 25rem);
+  margin: 0 0 0 2rem;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  translate: -2rem 0;
+  background: var(--color-brand);
+  clip-path: var(--chevron);
+}
+
+.portrait__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 18%;
+  clip-path: var(--chevron);
+}
+
+.portrait__plate {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 1.5rem;
+  max-width: 16rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 12px;
+  background: var(--color-ground);
+  box-shadow: var(--shadow-lift);
+}
+
+@media (min-width: 640px) {
+  .portrait__plate {
+    right: -1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+
+  .portrait {
+    justify-self: end;
   }
 }

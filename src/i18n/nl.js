@@ -321,7 +321,6 @@ const nl = {
     legalPdf: "Download als PDF",
     legalArticle: "Artikel",
     legalOnlyDutch: "",
-    aboutFacts: "In het kort",
   },
   notFound: {
     metaTitle: "Pagina niet gevonden | BlueStar Development",

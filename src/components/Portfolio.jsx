@@ -103,7 +103,7 @@ function Project({ project, translated, reversed }) {
       </div>
 
       <div className={`lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}>
-        <h3 className="text-[clamp(1.75rem,1.3rem+1.2vw,2.25rem)] font-light leading-tight tracking-[-0.02em]">
+        <h3 className="text-[clamp(1.75rem,1.3rem+1.2vw,2.25rem)] font-normal leading-tight tracking-[-0.02em]">
           {translated.title}
         </h3>
         <p className="mt-3 text-ink-soft">{translated.description}</p>

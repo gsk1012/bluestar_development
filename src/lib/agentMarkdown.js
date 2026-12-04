@@ -89,20 +89,23 @@ function servicePage(slug) {
 
 function about() {
   const p = getAboutPage("nl");
-  const f = p.founder;
+  const { compare: c, story: s } = p;
   return doc(
     `# ${heading(p.heading)}`,
     p.lead,
-    `## ${f.label}: ${f.name}`,
-    f.body,
-    f.facts.map((x) => `- **${x.label}:** ${x.value}`).join("\n"),
-    `## ${heading(p.principles.heading)}`,
-    p.principles.items.map((i) => `- **${i.title}**: ${i.text}`).join("\n"),
-    `## ${heading(p.stack.heading)}`,
-    p.stack.body,
-    p.stack.tools.map((tool) => `- **${tool.name}**: ${tool.desc}`).join("\n"),
+    `## ${heading(c.heading)}`,
+    c.lead,
+    [
+      `| ${c.columns.topic} | ${c.columns.usual} | ${c.columns.ours} |`,
+      "| --- | --- | --- |",
+      ...c.rows.map((r) => `| ${r.topic} | ${r.usual} | ${r.ours} |`),
+    ].join("\n"),
+    `## ${heading(s.heading)}`,
+    `> ${heading(s.quote)}\n>\n> ${s.signature}`,
+    s.body,
+    s.facts.map((x) => `- **${x.label}:** ${x.value}`).join("\n"),
     `## ${heading(nl.process.heading)}`,
-    nl.process.steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.description}`).join("\n"),
+    nl.process.steps.map((st, i) => `${i + 1}. **${st.title}**: ${st.description}`).join("\n"),
     footer()
   );
 }

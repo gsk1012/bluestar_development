@@ -31,7 +31,7 @@ export default function Testimonials() {
               key={item.name}
               className="flex flex-col rounded-card bg-ground p-[clamp(1.75rem,3vw,2.75rem)] shadow-soft"
             >
-              <blockquote className="mb-8 text-pretty text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] font-light leading-[1.45] tracking-[-0.01em]">
+              <blockquote className="mb-8 text-pretty text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] font-normal leading-[1.45] tracking-[-0.01em]">
                 “{item.quote}”
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-4 border-t border-line pt-6">

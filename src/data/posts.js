@@ -3,6 +3,106 @@
 
 const postData = [
   {
+    slug: "waarom-levert-mijn-website-geen-aanvragen-op",
+    publishedAt: "2026-11-17",
+    readingTime: 6,
+    image: "/logo.png",
+    nl: {
+      category: "Advies",
+      imageAlt: "Een website die geen aanvragen oplevert",
+      title: "Waarom levert mijn website geen aanvragen op?",
+      metaDescription:
+        "Je hebt een website, maar de telefoon blijft stil? Zeven oorzaken waardoor een website geen aanvragen oplevert, en hoe je elk ervan zelf controleert.",
+      excerpt:
+        "Je hebt een website, maar er komen geen telefoontjes, mails of offerteaanvragen binnen. Meestal ligt dat niet aan één ding. Dit zijn de zeven oorzaken die we het vaakst zien, en hoe je ze zelf controleert.",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Een website levert aanvragen op als drie dingen kloppen: de juiste mensen **vinden** je, ze **begrijpen** binnen een paar seconden wat je doet, en ze weten **hoe** ze contact opnemen. Gaat er bij een van die drie iets mis, dan blijft het stil, hoe mooi de site er ook uitziet.\n\nHieronder staan de zeven oorzaken die we het vaakst tegenkomen. Bij elke oorzaak staat hoe je het zelf controleert.`,
+        },
+        {
+          heading: "1. Bezoekers vinden je niet",
+          body: `Een site die niemand bezoekt, kan ook niets opleveren. Zoek in Google op wat een klant zou typen, bijvoorbeeld je vak en je plaats. Sta je niet op de eerste pagina, dan komen de meeste mensen je nooit tegen.\n\nControleer het zo:\n- Meld je site aan bij Google Search Console en kijk onder Prestaties bij welke zoekopdrachten je verschijnt\n- Maak een gratis Google Bedrijfsprofiel aan, zodat je ook in Google Maps staat\n- Kijk of elke dienst een eigen pagina heeft, met een duidelijke titel waar het zoekwoord in staat`,
+        },
+        {
+          heading: "2. De site laadt te traag",
+          body: `Mensen wachten niet. Volgens onderzoek van Google haakt **53% van de mobiele bezoekers** af als een pagina langer dan 3 seconden laadt ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Wie al weg is, vraagt ook geen offerte aan.\n\nTest je site gratis met PageSpeed Insights van Google. Een lage score op mobiel is meestal het eerste wat je moet oplossen. Wat Google precies meet, lees je in [Core Web Vitals uitgelegd](/blog/core-web-vitals-uitgelegd).`,
+        },
+        {
+          heading: "3. Het is niet meteen duidelijk wat je doet",
+          body: `Bezoekers beslissen in een paar seconden of ze op de goede plek zijn. Staat er bovenaan alleen een algemene slogan, dan haken ze af.\n\nDoe de vijfsecondentest: laat iemand die je bedrijf niet kent vijf seconden naar je homepage kijken en vraag daarna wat je doet, voor wie en in welke regio. Kan die persoon dat niet zeggen, pas dan de bovenste tekst aan. Noem concreet wat je doet, bijvoorbeeld "Schilderwerk binnen en buiten in Amsterdam" in plaats van "Kwaliteit en vakmanschap".`,
+        },
+        {
+          heading: "4. Er is geen duidelijke volgende stap",
+          body: `Veel sites vertellen goed wat het bedrijf doet, maar vergeten te zeggen wat de bezoeker nu moet doen. Elke pagina hoort te eindigen met één duidelijke actie: bellen, mailen of een offerte aanvragen.\n\nControleer het zo:\n- Staat er op elke pagina een knop of telefoonnummer, ook onderaan?\n- Is je telefoonnummer op mobiel aan te tikken, zodat de telefoon direct belt?\n- Staat de knop ook bovenaan in beeld, zonder dat je hoeft te scrollen?`,
+        },
+        {
+          heading: "5. Het formulier is te lang of werkt niet",
+          body: `Een contactformulier met tien verplichte velden schrikt af. Vraag alleen wat je echt nodig hebt om te reageren: meestal zijn naam, e-mail en een bericht genoeg.\n\nVul je eigen formulier eens per maand zelf in. Het gebeurt vaker dan je denkt dat berichten in de spam belanden of helemaal niet aankomen, bijvoorbeeld na een update of een verhuizing van je e-mail. Dan mis je aanvragen zonder het te weten.`,
+        },
+        {
+          heading: "6. Op mobiel werkt het slecht",
+          body: `De meeste bezoekers komen op hun telefoon. Is de tekst daar te klein, schuiven knoppen over elkaar of moet je inzoomen, dan gaan ze terug naar Google en kiezen ze een concurrent.\n\nOpen je site op je eigen telefoon en doorloop wat een klant doet: een dienst bekijken, je werk bekijken en contact opnemen. Lukt dat niet zonder te puzzelen, dan kost het je aanvragen.`,
+        },
+        {
+          heading: "7. Bezoekers vertrouwen het nog niet",
+          body: `Mensen die je niet kennen, willen zeker weten dat je betrouwbaar bent voordat ze contact opnemen. Zonder bewijs blijven ze twijfelen.\n\nDit helpt het meest:\n- Echte reviews van klanten, met naam\n- Foto's van je eigen werk en van jezelf, geen stockfoto's\n- Je KvK-nummer, adres of vestigingsplaats en een telefoonnummer\n- Een paar uitgewerkte projecten, zodat bezoekers zien wat je kunt`,
+        },
+        {
+          heading: "Zo pak je het aan",
+          body: `Begin bij de oorzaak die het makkelijkst te controleren is: test je formulier, kijk je site na op je telefoon en doe de vijfsecondentest. Dat kost een kwartier en levert vaak al de grootste winst op.\n\nBlijkt de basis niet te kloppen, bijvoorbeeld een trage, verouderde of slecht vindbare site, dan is een nieuwe website vaak sneller en goedkoper dan blijven repareren. Lees wat je krijgt bij [website laten maken](/website-laten-maken), of bekijk de [prijzen](/prijzen). Twijfel je waar het bij jouw site aan ligt? [Neem contact op](/contact), dan kijken we vrijblijvend mee.`,
+        },
+      ],
+    },
+    en: {
+      category: "Advice",
+      imageAlt: "A website that brings in no enquiries",
+      title: "Why isn't my website bringing in enquiries?",
+      metaDescription:
+        "You have a website, but the phone stays quiet? Seven reasons a website brings in no enquiries, and how to check each one yourself.",
+      excerpt:
+        "You have a website, but no calls, emails or quote requests come in. It's rarely just one thing. These are the seven causes we see most often, and how to check them yourself.",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `A website brings in enquiries when three things are right: the right people **find** you, they **understand** within a few seconds what you do, and they know **how** to get in touch. If one of the three goes wrong, it stays quiet, however good the site looks.\n\nBelow are the seven causes we come across most often. For each one you'll find how to check it yourself.`,
+        },
+        {
+          heading: "1. Visitors can't find you",
+          body: `A site nobody visits can't deliver anything. Search Google for what a customer would type, for example your trade and your town. If you're not on the first page, most people will never come across you.\n\nCheck it like this:\n- Add your site to Google Search Console and look under Performance to see which searches you appear for\n- Create a free Google Business Profile, so you also appear in Google Maps\n- Check that every service has its own page, with a clear title that contains the search term`,
+        },
+        {
+          heading: "2. The site loads too slowly",
+          body: `People don't wait. According to Google research, **53% of mobile visitors** leave if a page takes longer than 3 seconds to load ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Someone who has already left won't request a quote.\n\nTest your site for free with Google's PageSpeed Insights. A low mobile score is usually the first thing to fix. Read what Google measures exactly in [Core Web Vitals explained](/blog/core-web-vitals-uitgelegd).`,
+        },
+        {
+          heading: "3. It's not immediately clear what you do",
+          body: `A visitor decides within a few seconds whether they're in the right place. If the top of the page only shows a general slogan, they leave.\n\nDo the five-second test: let someone who doesn't know your business look at your homepage for five seconds, then ask what you do, for whom and in which area. If they can't say, change the text at the top. Be concrete about what you do, for example "Interior and exterior painting in Amsterdam" instead of "Quality and craftsmanship".`,
+        },
+        {
+          heading: "4. There's no clear next step",
+          body: `Many sites explain well what the business does, but forget to say what the visitor should do now. Every page should end with one clear action: call, email or request a quote.\n\nCheck it like this:\n- Is there a button or phone number on every page, including at the bottom?\n- Can your phone number be tapped on mobile, so the phone calls straight away?\n- Is the button visible at the top too, without scrolling?`,
+        },
+        {
+          heading: "5. The form is too long or doesn't work",
+          body: `A contact form with ten required fields puts people off. Only ask what you really need to reply: usually a name, email and message are enough.\n\nFill in your own form yourself once a month. It happens more often than you'd think that messages end up in spam or never arrive at all, for example after an update or an email move. Then you miss enquiries without knowing it.`,
+        },
+        {
+          heading: "6. It works poorly on mobile",
+          body: `Most visitors come on their phone. If the text is too small there, buttons overlap or you have to zoom in, they go back to Google and pick a competitor.\n\nOpen your site on your own phone and go through what a customer does: look at a service, look at your work and get in touch. If that doesn't work without puzzling, it's costing you enquiries.`,
+        },
+        {
+          heading: "7. Visitors don't trust it yet",
+          body: `Someone who doesn't know you wants to be sure you're reliable before getting in touch. Without proof, they keep hesitating.\n\nThis helps most:\n- Real customer reviews, with names\n- Photos of your own work and of yourself, not stock photos\n- Your Chamber of Commerce number, address or location and a phone number\n- A few worked-out projects, so visitors see what you can do`,
+        },
+        {
+          heading: "How to tackle it",
+          body: `Start with the cause that's easiest to check: test your form, look at your site on your phone and do the five-second test. That takes fifteen minutes and often brings the biggest gain.\n\nIf the basics turn out to be wrong, for example a slow, outdated or hard-to-find site, a new website is often faster and cheaper than continuing to patch it. Read what you get with a [custom website](/website-laten-maken), or see the [pricing](/prijzen). Not sure where your site falls short? [Get in touch](/contact) and we'll take a look, without obligation.`,
+        },
+      ],
+    },
+  },
+  {
     slug: "hoe-lang-duurt-website-laten-maken",
     publishedAt: "2026-11-04",
     readingTime: 5,
