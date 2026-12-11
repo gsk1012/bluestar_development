@@ -2004,3 +2004,28 @@ html.has-open-menu .message-tab {
   .message-tab,
   .message-tab[data-hidden] { transition: none; }
 }
+
+/* Footer: wit over de volle breedte, met het woordmerk groot en zacht onderin,
+   afgesneden door de onderrand van de pagina. */
+.site-footer__card {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-ground);
+  border-top: 1px solid var(--color-line);
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+.site-footer__wordmark {
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  /* Het woord vult de kaartbreedte; de onderkant valt weg achter de rand. */
+  font-size: 24.5cqi; /* "BlueStar" is ~3,83× zo breed als de korpsgrootte: zo vult het ~94% */
+  font-weight: 700;
+  line-height: 0.74;
+  letter-spacing: -0.055em;
+  text-align: center;
+  color: var(--color-bone);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  margin-bottom: -0.1em;
+}
