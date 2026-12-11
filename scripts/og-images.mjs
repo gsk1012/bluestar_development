@@ -10,7 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { getServicePages } from '../src/data/servicePages.js'
-import { getAboutPage, getCases, getContactPage, getPortfolioPage } from '../src/data/sitePages.js'
+import { getAboutPage, getCases, getContactPage, getPortfolioPage, getServicesPage } from '../src/data/sitePages.js'
 import { getLegalPages } from '../src/data/legalPages.js'
 import { getLocalizedPosts } from '../src/data/posts.js'
 import { ogImageName } from './og-name.js'
@@ -28,6 +28,7 @@ const logo = fs.readFileSync(path.join(root, 'public/logo-mark-tight.webp')).toS
 const cards = [
   { path: '/', label: 'Webdesign en webapplicaties', heading: ['Websites die je bedrijf ', 'laten groeien'] },
   { path: '/blog', label: 'Blog', heading: ['Webdevelopment ', 'tips', ' voor ondernemers'] },
+  { path: '/diensten', label: 'Diensten', heading: getServicesPage('nl').heading },
   ...getServicePages('nl').map((p) => ({ path: `/${p.slug}`, label: 'Diensten', heading: p.heading })),
   { path: '/contact', label: 'Contact', heading: getContactPage('nl').heading },
   { path: '/over-ons', label: 'Over ons', heading: getAboutPage('nl').heading },

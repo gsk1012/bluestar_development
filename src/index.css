@@ -2269,3 +2269,791 @@ html.has-open-menu .message-tab {
   pointer-events: none;
   margin-bottom: -0.1em;
 }
+
+/* ── Diensten: index naast de kop ─────────────────────────────────────────── */
+
+.svc-index__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+}
+
+
+/* ── Diensten: de vier rijen ──────────────────────────────────────────────── */
+
+.svc-row {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+@media (min-width: 1024px) {
+  .svc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Het bone vlak achter elke illustratie, met de merkchevron als uitsnede in de hoek. */
+.svc-art-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(20rem, 34vw, 26rem);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--color-bone);
+}
+
+.svc-art-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34%;
+  background: var(--color-brand);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%, 0 50%);
+}
+
+.svc-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-line-strong);
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.svc-facts > div {
+  padding: 1rem 0;
+}
+
+.svc-facts > div + div {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-line-strong);
+}
+
+.svc-facts dt {
+  font-size: 0.875rem;
+  color: var(--color-ink-soft);
+}
+
+.svc-facts dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ── Diensten: illustraties uit code ──────────────────────────────────────── */
+/*
+ * Vier kleine schermen in de huisstijl: een website, een planningsapp, een
+ * klantportaal en een statuspaneel. Ze tekenen zich één keer als de rij in
+ * beeld komt (.svc-row.is-in); zonder animatie staan ze er direct.
+ */
+
+.art-browser {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  padding: 0.875rem;
+  border-radius: 16px;
+  background: var(--color-ground);
+  box-shadow: var(--shadow-lift);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.art-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.art-browser__bar span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.art-browser__bar em {
+  flex: 1;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-bone);
+  font-style: normal;
+  font-size: 0.6875rem;
+  color: var(--color-ink-soft);
+}
+
+.art-line {
+  display: block;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+
+.art-line--l { width: 92%; height: 0.75rem; }
+.art-line--m { width: 70%; }
+.art-line--s { width: 46%; }
+.art-line--soft { background: var(--color-line-strong); }
+
+/* Website */
+.art-site {
+  padding-top: 0.75rem;
+}
+
+.art-site__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.art-site__nav b {
+  width: 1rem;
+  height: 1rem;
+  margin-right: auto;
+  border-radius: 4px;
+  background: var(--color-brand);
+}
+
+.art-site__nav i {
+  width: 1.75rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.art-site__hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+  padding: 0.875rem;
+  border-radius: 10px;
+  background: var(--color-bone);
+}
+
+.art-site__copy {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.art-site__cta {
+  justify-self: start;
+  margin-top: 0.375rem;
+  padding: 0.3rem 0.625rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.art-site__chevron {
+  aspect-ratio: 1;
+  background: var(--color-brand);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%, 0 50%);
+}
+
+.art-site__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.art-site__cards i {
+  height: 2.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.art-score {
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  display: grid;
+  justify-items: center;
+  padding: 0.625rem 0.75rem 0.5rem;
+  border-radius: 14px;
+  background: var(--color-ground);
+  box-shadow: var(--shadow-soft);
+}
+
+.art-score svg {
+  width: 3rem;
+  height: 3rem;
+  rotate: -90deg;
+}
+
+.art-score circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.art-score__track { stroke: var(--color-line); }
+
+.art-score__ring {
+  stroke: var(--color-brand);
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+}
+
+.art-score__num {
+  margin-top: -2.15rem;
+  height: 2.15rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.art-score__cap {
+  margin-top: 0.25rem;
+  font-size: 0.625rem;
+  color: var(--color-ink-soft);
+}
+
+/* Webapplicatie */
+.art-app {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.875rem;
+}
+
+.art-app__side {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.375rem;
+  border-radius: 10px;
+  background: var(--color-bone);
+}
+
+.art-app__side b {
+  height: 1.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: 6px;
+  background: var(--color-brand);
+}
+
+.art-app__side i {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.art-app__side i.is-on { background: var(--color-brand); }
+
+.art-app__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.art-app__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.art-app__stat {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.art-app__stat span {
+  display: block;
+  font-size: 0.625rem;
+  color: var(--color-ink-soft);
+}
+
+.art-app__stat strong { font-size: 0.9375rem; }
+
+.art-app__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.375rem;
+  height: 4.5rem;
+  margin-top: 0.625rem;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.art-app__chart i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-brand);
+  transform-origin: bottom;
+}
+
+.art-app__chart i:nth-child(odd) { background: var(--color-on-dark-soft); }
+
+.art-app__rows {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.625rem;
+}
+
+.art-app__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.art-pill {
+  width: 2.25rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-accent-tint);
+}
+
+.art-pill--done { background: var(--color-on-dark-soft); }
+
+/* Klantportaal */
+.art-portal__head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.art-portal__avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+}
+
+.art-portal__hello {
+  margin-bottom: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.art-portal__lock {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--color-bone);
+  color: var(--color-brand);
+}
+
+.art-portal__docs {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.art-portal__docs li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.art-portal__file {
+  width: 1.25rem;
+  height: 1.5rem;
+  border-radius: 3px;
+  background: var(--color-bone);
+  clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%);
+}
+
+.art-portal__name {
+  font-weight: 600;
+}
+
+.art-portal__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.art-portal__status.is-busy {
+  background: var(--color-accent-tint);
+  color: var(--color-accent-text);
+}
+
+/* Onderhoud */
+.art-care__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.art-care__rows {
+  margin-top: 0.5rem;
+}
+
+.art-care__rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.art-care__check {
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.art-care__value {
+  margin-left: auto;
+  color: var(--color-ink-soft);
+}
+
+.art-care__pulse {
+  display: block;
+  width: 100%;
+  height: 2.25rem;
+  margin-top: 0.375rem;
+}
+
+.art-care__pulse path {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-row .art-browser {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition: opacity 600ms var(--ease-out), translate 800ms var(--ease-out);
+  }
+
+  .svc-row.is-in .art-browser {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .svc-row .art-score__ring {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1200ms var(--ease-out) 450ms;
+  }
+
+  .svc-row.is-in .art-score__ring { stroke-dashoffset: 0; }
+
+  .svc-row .art-app__chart i {
+    transform: scaleY(0);
+    transition: transform 700ms var(--ease-out);
+    transition-delay: calc(350ms + var(--i) * 70ms);
+  }
+
+  .svc-row.is-in .art-app__chart i { transform: scaleY(1); }
+
+  .svc-row .art-portal__docs li,
+  .svc-row .art-care__rows li {
+    opacity: 0;
+    translate: -0.5rem 0;
+    transition: opacity 450ms var(--ease-out), translate 450ms var(--ease-out);
+    transition-delay: calc(350ms + var(--i) * 140ms);
+  }
+
+  .svc-row.is-in .art-portal__docs li,
+  .svc-row.is-in .art-care__rows li {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .svc-row .art-care__pulse path {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 1400ms var(--ease-out) 900ms;
+  }
+
+  .svc-row.is-in .art-care__pulse path { stroke-dashoffset: 0; }
+}
+
+/* ── Diensten: keuzehulp ──────────────────────────────────────────────────── */
+
+.chooser__options {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chooser__option {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--color-ground);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.chooser__option:hover {
+  border-color: var(--color-line-strong);
+}
+
+.chooser__option:has(input:checked) {
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-soft);
+}
+
+.chooser__option:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.chooser__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-line-strong);
+  border-radius: 999px;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.chooser__dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  scale: 0;
+  transition: scale 220ms var(--ease-out);
+}
+
+.chooser__option:has(input:checked) .chooser__dot { border-color: var(--color-brand); }
+.chooser__option:has(input:checked) .chooser__dot::after { scale: 1; }
+
+/* Het advies op indigo, met de chevron als uitsnede rechtsonder. */
+.chooser__result {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: 24px;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.chooser__result::after {
+  content: "";
+  position: absolute;
+  right: -2.5rem;
+  bottom: -2.5rem;
+  width: 9rem;
+  height: 9rem;
+  background: var(--color-brand-deep);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%, 0 50%);
+  pointer-events: none;
+}
+
+.chooser__body {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chooser__body {
+    animation: chooser-in 420ms var(--ease-out) both;
+  }
+}
+
+@keyframes chooser-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.chooser__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.chooser__link:hover { text-decoration-thickness: 2px; }
+
+/* ── Diensten: bij elke dienst, de bon ────────────────────────────────────── */
+/*
+ * Een bon die uit een terracotta printer komt (het enige terracotta op de
+ * pagina): elke post "inbegrepen", onderaan de meerprijs van nul. De
+ * kartelrand onderaan is een masker, de schaduw een drop-shadow op de
+ * doorvoer, zodat hij de kartels volgt.
+ */
+.receipt {
+  width: 100%;
+  max-width: 36rem;
+  justify-self: center;
+}
+
+@media (min-width: 1024px) {
+  .receipt {
+    justify-self: end;
+  }
+}
+
+.receipt__slot {
+  position: relative;
+  z-index: 1;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: inset 0 -3px 0 var(--color-accent-strong);
+}
+
+/* De sleuf waar de bon uit komt. */
+.receipt__slot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 3px;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background: var(--color-on-accent);
+  opacity: 0.55;
+}
+
+.receipt__feed {
+  margin-top: -0.6875rem;
+  padding: 0 clamp(0.75rem, 2.5vw, 1.25rem) 2.5rem;
+  overflow: hidden;
+  filter: drop-shadow(0 18px 24px rgb(54 54 54 / 0.14));
+}
+
+.receipt__paper {
+  --zig: 1.125rem;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2rem) calc(1.75rem + var(--zig) / 2);
+  background: var(--color-ground);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zig) 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zig) 100%;
+}
+
+.receipt__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px dashed var(--color-line-strong);
+  font-weight: 700;
+}
+
+.receipt__head span + span {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
+.receipt__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.875rem;
+  padding: 1rem 0;
+}
+
+.receipt__row + .receipt__row {
+  border-top: 1px solid var(--color-line);
+}
+
+.receipt__incl {
+  padding-top: 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand);
+  white-space: nowrap;
+}
+
+/* Smal scherm: "Inbegrepen" onder de tekst in plaats van ernaast. */
+@media (max-width: 30rem) {
+  .receipt__row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .receipt__incl {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}
+
+.receipt__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.125rem;
+  border-top: 2px dashed var(--color-line-strong);
+  font-weight: 600;
+}
+
+.receipt__total strong {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt__paper {
+    translate: 0 -100%;
+    transition: translate 1500ms var(--ease-out);
+  }
+
+  .receipt.is-in .receipt__paper {
+    translate: 0 0;
+  }
+
+  .receipt__row,
+  .receipt__total {
+    opacity: 0;
+    transition: opacity 450ms var(--ease-out);
+    transition-delay: calc(450ms + var(--i, 0) * 110ms);
+  }
+
+  .receipt__total {
+    --i: 6;
+  }
+
+  .receipt.is-in .receipt__row,
+  .receipt.is-in .receipt__total {
+    opacity: 1;
+  }
+}

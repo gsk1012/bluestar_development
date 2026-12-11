@@ -22,8 +22,9 @@ function NavItem({ link, className, onClick, style, active }) {
 
 // Welke link hoort bij de pagina waar de bezoeker nu is? Home alleen op "/",
 // de rest ook op onderliggende pagina's (/blog/…, /portfolio/…). Een
-// dienstpagina valt onder "Diensten", behalve /prijzen: die heeft een eigen link.
-const SERVICE_PATHS = SERVICE_SLUGS.filter((slug) => slug !== "prijzen").map((slug) => `/${slug}`);
+// dienstpagina valt onder "Diensten" (net als /diensten zelf), behalve /prijzen:
+// die heeft een eigen link.
+const SERVICE_PATHS = ["/diensten", ...SERVICE_SLUGS.filter((slug) => slug !== "prijzen").map((slug) => `/${slug}`)];
 
 function isActive(link, pathname) {
   if (link.key === "home") return pathname === "/";
@@ -241,7 +242,7 @@ export default function Navbar() {
   const navLinks = [
     // Het logo leidt ook naar home; op smallere desktops wijkt deze link.
     { key: "home", label: t.nav.home, href: "/", external: true, wideOnly: true },
-    { key: "services", label: t.nav.services, href: anchor("#diensten") },
+    { key: "services", label: t.nav.services, href: "/diensten", external: true },
     { label: t.nav.work, href: "/portfolio", external: true },
     { label: t.nav.about, href: "/over-ons", external: true },
     { label: t.nav.pricing, href: "/prijzen", external: true },

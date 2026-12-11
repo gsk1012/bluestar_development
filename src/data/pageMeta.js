@@ -1,8 +1,8 @@
-// Meta en JSON-LD voor de overige subpagina's (contact, over ons, portfolio,
+// Meta en JSON-LD voor de overige subpagina's (contact, diensten, over ons, portfolio,
 // cases en juridisch), voor scripts/prerender.js. De dienstpagina's hebben hun
 // eigen builder in servicePages.js.
 
-import { aboutPage, contactPage, getCases, pageJsonLd, portfolioPage } from "./sitePages.js";
+import { aboutPage, contactPage, getCases, pageJsonLd, portfolioPage, servicesPage } from "./sitePages.js";
 import { getLegalPages } from "./legalPages.js";
 
 const BASE = "https://bluestardevelopment.nl";
@@ -15,6 +15,7 @@ export function getExtraPages() {
   const contact = nl(contactPage);
   const about = nl(aboutPage);
   const portfolio = nl(portfolioPage);
+  const services = nl(servicesPage);
   const cases = getCases("nl");
 
   const page = (path, p, type, crumbs, extra) => ({
@@ -27,6 +28,18 @@ export function getExtraPages() {
 
   return [
     page("/contact", contact, "ContactPage", [{ name: contact.breadcrumb, path: "/contact" }]),
+    page("/diensten", services, "CollectionPage", [{ name: services.breadcrumb, path: "/diensten" }], [
+      {
+        "@type": "ItemList",
+        "@id": `${BASE}/diensten#diensten`,
+        itemListElement: services.services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: s.title,
+          url: `${BASE}/${s.slug}`,
+        })),
+      },
+    ]),
     page("/over-ons", about, "AboutPage", [{ name: about.breadcrumb, path: "/over-ons" }], [
       {
         "@type": "Person",

@@ -264,7 +264,7 @@ function generateSitemap() {
     <loc>${BASE}${p.path}</loc>
     <lastmod>${p.updatedAt}</lastmod>
     <changefreq>${p.path.startsWith('/portfolio') ? 'monthly' : 'yearly'}</changefreq>
-    <priority>${p.path.startsWith('/portfolio') || p.path === '/contact' || p.path === '/over-ons' ? '0.7' : '0.3'}</priority>
+    <priority>${p.path.startsWith('/portfolio') || p.path === '/contact' || p.path === '/over-ons' ? '0.7' : p.path === '/diensten' ? '0.9' : '0.3'}</priority>
   </url>`).join('\n')
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -338,7 +338,7 @@ async function prerender() {
     renderPage(`/${slug}`, path.join(root, `dist/${slug}/index.html`))
   }
 
-  // Contact, over ons, portfolio, cases en juridisch
+  // Contact, diensten, over ons, portfolio, cases en juridisch
   for (const { path: p } of EXTRA_PAGES) {
     renderPage(p, path.join(root, `dist${p}/index.html`))
   }

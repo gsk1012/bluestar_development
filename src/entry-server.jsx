@@ -23,6 +23,7 @@ import { SERVICE_SLUGS } from './data/servicePages'
 import ContactPage from './pages/ContactPage'
 import AboutPage from './pages/AboutPage'
 import PortfolioPage from './pages/PortfolioPage'
+import DienstenPage from './pages/DienstenPage'
 import CasePage from './pages/CasePage'
 import LegalPage from './pages/LegalPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -59,6 +60,8 @@ function ServerApp({ url }) {
     content = <NotFoundPage />
   } else if (url === '/contact') {
     content = <ContactPage />
+  } else if (url === '/diensten') {
+    content = <DienstenPage />
   } else if (url === '/over-ons') {
     content = <AboutPage />
   } else if (url === '/portfolio') {

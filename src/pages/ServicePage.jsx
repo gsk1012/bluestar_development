@@ -52,7 +52,7 @@ function PageHeader({ page, ui }) {
 
   return (
     <PageIntro
-      crumbs={page.serviceType ? [{ label: ui.services, href: "/#diensten" }] : []}
+      crumbs={page.serviceType ? [{ label: ui.services, href: "/diensten" }] : []}
       current={page.breadcrumb}
       heading={page.heading}
       lead={page.lead}

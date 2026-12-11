@@ -230,6 +230,229 @@ export const aboutPage = {
   },
 };
 
+// /diensten: het overzicht van alle diensten. Prijzen en links komen uit
+// servicePages.js (zie DienstenPage.jsx), zodat ze maar op één plek staan.
+// `services` volgt de volgorde van de pagina; `slug` verwijst naar de dienstpagina.
+export const servicesPage = {
+  path: "/diensten",
+  updatedAt: "2026-12-11",
+  nl: {
+    breadcrumb: "Diensten",
+    metaTitle: "Diensten: websites, webapplicaties en onderhoud | BlueStar Development",
+    metaDescription:
+      "Website laten maken, een webapplicatie of klantportaal op maat, of onderhoud en hosting: bekijk alle diensten van BlueStar Development, met prijzen en doorlooptijden.",
+    heading: ["Alles voor je website, ", "onder één dak"],
+    lead:
+      "Een nieuwe bedrijfswebsite, software rond je werkproces of iemand die je huidige site bijhoudt: we ontwerpen, bouwen en onderhouden het zelf. Je weet vooraf wat het kost en hebt één aanspreekpunt, van het eerste gesprek tot ver na de lancering.",
+    chooserLink: "Welke dienst past bij mij?",
+    index: { title: "In één oogopslag", from: "vanaf" },
+    catalog: {
+      heading: ["Vier diensten, ", "één aanspreekpunt"],
+      lead: "Elke dienst heeft een eigen pagina met alle details. Hier zie je in het kort wat je krijgt, wat het kost en hoe lang het duurt.",
+      priceLabel: "Prijs",
+      termLabel: "Doorlooptijd",
+      discuss: "Bespreek dit",
+      more: "Alles over",
+    },
+    services: [
+      {
+        id: "website",
+        slug: "website-laten-maken",
+        title: "Website op maat",
+        tagline: "Een snelle, vindbare bedrijfswebsite met een eigen ontwerp, gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen.",
+        points: ["Eigen ontwerp, geen template", "Lighthouse-score 100/100", "Vindbaar in Google en toegankelijk (WCAG AA)", "30 dagen gratis support na de lancering"],
+        term: "4 tot 8 weken",
+        note: { text: "Alleen een eenvoudige one-pager nodig? Een basiswebsite kan vanaf €495.", link: "Bekijk de prijzen", href: "/prijzen" },
+      },
+      {
+        id: "webapplicatie",
+        slug: "webapplicatie-laten-maken",
+        title: "Webapplicatie",
+        tagline: "Maatwerk software in de browser die spreadsheets, losse mails en handwerk vervangt door één overzichtelijk systeem.",
+        points: ["Gebouwd rond hoe jij nu werkt", "Planning, bestellingen of dashboards", "Werkt op computer, tablet en telefoon", "Klein beginnen en uitbreiden kan"],
+        term: "Afhankelijk van de omvang",
+      },
+      {
+        id: "klantportaal",
+        slug: "klantportaal-laten-maken",
+        title: "Klantportaal",
+        tagline: "Een beveiligde omgeving waar klanten zelf hun documenten, facturen en de status van hun opdracht vinden.",
+        points: ["Veilig inloggen, ook met tweestapsverificatie", "In je eigen huisstijl", "Volgens de AVG ingericht", "Minder vragen per mail en telefoon"],
+        term: "Afhankelijk van de omvang",
+      },
+      {
+        id: "onderhoud",
+        slug: "website-onderhoud",
+        title: "Onderhoud & hosting",
+        tagline: "Je site blijft veilig, snel en actueel. Wij houden de software bij en jij hebt één vast aanspreekpunt bij vragen.",
+        points: ["Software-updates en beveiligingspatches", "Dagelijkse back-ups, gecontroleerd", "Hosting op een snel CDN met SSL", "Technische hulp bij vragen"],
+        term: "Doorlopend, per maand",
+      },
+    ],
+    // Teksten in de illustraties; ter illustratie, geen nieuwe beloftes.
+    visuals: {
+      website: { url: "jouwbedrijf.nl", cta: "Offerte aanvragen", score: "Lighthouse" },
+      webapplicatie: { title: "Planning", stats: ["Open", "Vandaag", "Klaar"], rows: ["Opdracht", "Status"] },
+      klantportaal: { hello: "Welkom terug", docs: ["Offerte", "Factuur", "Oplevering"], status: ["Getekend", "Betaald", "Bezig"] },
+      onderhoud: { title: "Status van je site", rows: ["Updates", "Back-up", "SSL-certificaat", "Online"], values: ["Bijgewerkt", "Vannacht", "Geldig", "Ja"] },
+    },
+    chooser: {
+      heading: ["Welke dienst ", "past bij jou", "?"],
+      lead: "Kies wat het meest op jouw situatie lijkt. Twijfel je tussen twee? Dan zoeken we het in een kort gesprek samen uit.",
+      groupLabel: "Jouw situatie",
+      resultLabel: "Ons advies",
+      view: "Bekijk deze dienst",
+      options: [
+        {
+          service: "website",
+          situation: "Ik wil meer klanten via mijn website",
+          why: "Een website op maat is gebouwd om gevonden te worden en bezoekers te laten bellen, mailen of een offerte aanvragen. Heb je nog geen site, of past de huidige niet meer bij je bedrijf? Dan begin je hier.",
+        },
+        {
+          service: "webapplicatie",
+          situation: "Ons werk loopt vast in spreadsheets en mails",
+          why: "Een webapplicatie brengt planning, bestellingen of cijfers samen in één systeem dat je team in de browser gebruikt. We beginnen bij hoe je nu werkt en bouwen alleen wat je echt nodig hebt.",
+        },
+        {
+          service: "klantportaal",
+          situation: "Klanten vragen steeds naar documenten of status",
+          why: "Met een klantportaal vinden klanten zelf hun offertes, facturen en de stand van hun opdracht, op elk moment. Dat scheelt jou mails en telefoontjes.",
+        },
+        {
+          service: "onderhoud",
+          situation: "Mijn site staat er, maar niemand houdt hem bij",
+          why: "Verouderde software is de meest voorkomende oorzaak van een gehackte of trage website. Met onderhoud houden wij alles bij, en kun je altijd bij ons terecht met een vraag.",
+        },
+      ],
+    },
+    always: {
+      heading: ["Bij elke dienst, ", "zonder meerprijs"],
+      lead: "Wat je ook laat maken, dit zit er standaard in. Je hoeft er niet om te vragen en het komt nooit als meerwerk op de factuur.",
+      body: [
+        "Bij veel aanbieders zijn hosting, een beveiligde verbinding of de overdracht van je bestanden losse posten. Of je merkt pas na de lancering dat je vastzit aan hun systeem. Bij ons hoort het er gewoon bij, of het nu om een website, een webapplicatie of onderhoud gaat.",
+        "Wat de prijs wél bepaalt, is wat er gebouwd wordt: het aantal pagina's, de functies die je nodig hebt en of je teksten en beelden al klaar zijn. Dat spreken we vooraf af, zodat je precies weet waar je aan toe bent voordat we beginnen.",
+      ],
+      link: { label: "Bekijk de prijzen", href: "/prijzen" },
+      receipt: { title: "Standaard inbegrepen", lines: "posten", included: "Inbegrepen", total: "Meerprijs", amount: "€ 0,00" },
+      items: [
+        { title: "Vooraf een vaste prijs", text: "Je weet wat je krijgt en wat het kost voordat we beginnen. Achteraf komt er niets bij." },
+        { title: "Eén vast aanspreekpunt", text: "Je praat met Gurpreet, van het eerste gesprek tot na de lancering. Geen doorverwijzingen." },
+        { title: "Hosting met SSL", text: "Je site draait op een snel, wereldwijd netwerk met een beveiligde verbinding." },
+        { title: "Alles is van jou", text: "Na de oplevering krijg je alle bestanden en toegangen. Je zit nergens aan vast." },
+        { title: "Werkt op elk scherm", text: "Wat we bouwen werkt op telefoon, tablet en computer, voor elke bezoeker." },
+        { title: "Snel antwoord", text: "Een vraag of bericht? Je krijgt binnen 24 uur een reactie." },
+      ],
+    },
+  },
+  en: {
+    breadcrumb: "Services",
+    metaTitle: "Services: websites, web applications and maintenance | BlueStar Development",
+    metaDescription:
+      "A custom website, a web application or client portal, or maintenance and hosting: see all services from BlueStar Development, with prices and timelines.",
+    heading: ["Everything for your website, ", "under one roof"],
+    lead:
+      "A new business website, software built around your workflow or someone to look after your current site: we design, build and maintain it ourselves. You know the cost up front and have one point of contact, from the first conversation until well after launch.",
+    chooserLink: "Which service suits me?",
+    index: { title: "At a glance", from: "from" },
+    catalog: {
+      heading: ["Four services, ", "one point of contact"],
+      lead: "Each service has its own page with all the details. Here you see in short what you get, what it costs and how long it takes.",
+      priceLabel: "Price",
+      termLabel: "Timeline",
+      discuss: "Discuss this",
+      more: "All about",
+    },
+    services: [
+      {
+        id: "website",
+        slug: "website-laten-maken",
+        title: "Custom website",
+        tagline: "A fast, findable business website with a design of its own, made to get visitors to call, email or request a quote.",
+        points: ["Own design, no template", "Lighthouse score 100/100", "Findable in Google and accessible (WCAG AA)", "30 days of free support after launch"],
+        term: "4 to 8 weeks",
+        note: { text: "Only need a simple one-pager? A basic website starts at €495.", link: "See pricing", href: "/prijzen" },
+      },
+      {
+        id: "webapplicatie",
+        slug: "webapplicatie-laten-maken",
+        title: "Web application",
+        tagline: "Custom software in the browser that replaces spreadsheets, loose emails and manual work with one clear system.",
+        points: ["Built around how you work today", "Scheduling, ordering or dashboards", "Works on computer, tablet and phone", "Start small and expand later"],
+        term: "Depends on the scope",
+      },
+      {
+        id: "klantportaal",
+        slug: "klantportaal-laten-maken",
+        title: "Client portal",
+        tagline: "A secure environment where customers find their own documents, invoices and the status of their job.",
+        points: ["Secure login, including two-factor authentication", "In your own branding", "Set up in line with the GDPR", "Fewer questions by email and phone"],
+        term: "Depends on the scope",
+      },
+      {
+        id: "onderhoud",
+        slug: "website-onderhoud",
+        title: "Maintenance & hosting",
+        tagline: "Your site stays secure, fast and up to date. We keep the software current and you have one fixed point of contact for questions.",
+        points: ["Software updates and security patches", "Daily backups, checked", "Hosting on a fast CDN with SSL", "Technical help with questions"],
+        term: "Ongoing, monthly",
+      },
+    ],
+    visuals: {
+      website: { url: "yourbusiness.com", cta: "Request a quote", score: "Lighthouse" },
+      webapplicatie: { title: "Schedule", stats: ["Open", "Today", "Done"], rows: ["Job", "Status"] },
+      klantportaal: { hello: "Welcome back", docs: ["Quote", "Invoice", "Delivery"], status: ["Signed", "Paid", "In progress"] },
+      onderhoud: { title: "Your site's status", rows: ["Updates", "Backup", "SSL certificate", "Online"], values: ["Up to date", "Last night", "Valid", "Yes"] },
+    },
+    chooser: {
+      heading: ["Which service ", "suits you", "?"],
+      lead: "Pick what sounds most like your situation. Torn between two? Then we'll work it out together in a short call.",
+      groupLabel: "Your situation",
+      resultLabel: "Our advice",
+      view: "View this service",
+      options: [
+        {
+          service: "website",
+          situation: "I want more customers through my website",
+          why: "A custom website is built to be found and to get visitors to call, email or request a quote. No site yet, or does your current one no longer fit your business? Start here.",
+        },
+        {
+          service: "webapplicatie",
+          situation: "Our work gets stuck in spreadsheets and email",
+          why: "A web application brings scheduling, orders or figures together in one system your team uses in the browser. We start from how you work today and only build what you really need.",
+        },
+        {
+          service: "klantportaal",
+          situation: "Customers keep asking about documents or status",
+          why: "With a client portal, customers find their own quotes, invoices and job status, at any time. That saves you emails and phone calls.",
+        },
+        {
+          service: "onderhoud",
+          situation: "My site is live, but nobody looks after it",
+          why: "Outdated software is the most common cause of a hacked or slow website. With maintenance we keep everything current, and you can always come to us with a question.",
+        },
+      ],
+    },
+    always: {
+      heading: ["With every service, ", "at no extra cost"],
+      lead: "Whatever you have built, this comes as standard. You don't have to ask for it and it never shows up as extra work on the invoice.",
+      body: [
+        "With many providers, hosting, a secure connection or the handover of your files are separate line items. Or you only find out after launch that you're locked into their system. With us it's simply part of the deal, whether it's a website, a web application or maintenance.",
+        "What does determine the price is what gets built: the number of pages, the features you need and whether your copy and images are ready. We agree on that up front, so you know exactly where you stand before we start.",
+      ],
+      link: { label: "See pricing", href: "/prijzen" },
+      receipt: { title: "Included as standard", lines: "items", included: "Included", total: "Extra cost", amount: "€0.00" },
+      items: [
+        { title: "A fixed price up front", text: "You know what you get and what it costs before we start. Nothing is added afterwards." },
+        { title: "One point of contact", text: "You talk to Gurpreet, from the first conversation until after launch. No handoffs." },
+        { title: "Hosting with SSL", text: "Your site runs on a fast, worldwide network with a secure connection." },
+        { title: "Everything is yours", text: "After delivery you get all files and access. You're never locked in." },
+        { title: "Works on every screen", text: "What we build works on phone, tablet and computer, for every visitor." },
+        { title: "Quick replies", text: "A question or message? You get a response within 24 hours." },
+      ],
+    },
+  },
+};
+
 export const portfolioPage = {
   path: "/portfolio",
   updatedAt: "2026-11-05",
@@ -378,6 +601,7 @@ function localize(item, lang) {
 export const getContactPage = (lang = "nl") => localize(contactPage, lang);
 export const getAboutPage = (lang = "nl") => localize(aboutPage, lang);
 export const getPortfolioPage = (lang = "nl") => localize(portfolioPage, lang);
+export const getServicesPage = (lang = "nl") => localize(servicesPage, lang);
 export const getCases = (lang = "nl") => caseData.map((c) => localize(c, lang));
 export function getCase(slug, lang = "nl") {
   const item = caseData.find((c) => c.slug === slug);

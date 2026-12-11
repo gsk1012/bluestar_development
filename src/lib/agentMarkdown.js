@@ -5,14 +5,14 @@
 
 import nl from "../i18n/nl.js";
 import { getServicePage, getServicePages, SERVICE_SLUGS } from "../data/servicePages.js";
-import { EMAIL, PHONE, getAboutPage, getCase, getCases, getContactPage, getPortfolioPage } from "../data/sitePages.js";
+import { EMAIL, PHONE, getAboutPage, getCase, getCases, getContactPage, getPortfolioPage, getServicesPage } from "../data/sitePages.js";
 import { getLegalPage, LEGAL_SLUGS } from "../data/legalPages.js";
 import { getLocalizedPostBySlug, getLocalizedPosts } from "../data/posts.js";
 
 const BASE = "https://bluestardevelopment.nl";
 
 // Gangbare Engelse paden die agents proberen, naar de Nederlandse pagina.
-const ALIASES = { "/about": "/over-ons", "/privacy": "/privacybeleid", "/terms": "/algemene-voorwaarden" };
+const ALIASES = { "/services": "/diensten", "/about": "/over-ons", "/privacy": "/privacybeleid", "/terms": "/algemene-voorwaarden" };
 
 const heading = (parts) => parts.join("").trim();
 
@@ -85,6 +85,37 @@ function servicePage(slug) {
   blocks.push(...p.sections.map((s) => `## ${s.heading}\n\n${s.body}`));
   blocks.push(faqBlock(p.faq.items, heading(p.faq.heading)), `Bijgewerkt: ${p.updatedAt}`, footer());
   return doc(...blocks);
+}
+
+function services() {
+  const p = getServicesPage("nl");
+  const rows = p.services.map((s) => {
+    const sp = getServicePage(s.slug, "nl");
+    const price = sp.panel.price;
+    const priceLine = price.from ? `vanaf ${price.value} (${price.unit})` : `${price.value} (${price.unit})`;
+    return [
+      `## [${s.title}](/${s.slug})`,
+      s.tagline,
+      s.points.map((x) => `- ${x}`).join("\n"),
+      `**${p.catalog.priceLabel}:** ${priceLine} · **${p.catalog.termLabel}:** ${s.term}`,
+      s.note ? `${s.note.text} [${s.note.link}](${s.note.href})` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+  });
+  const titles = Object.fromEntries(p.services.map((s) => [s.id, s.title]));
+  return doc(
+    `# ${heading(p.heading)}`,
+    p.lead,
+    ...rows,
+    `## ${heading(p.chooser.heading)}`,
+    p.chooser.options.map((o) => `- **${o.situation}**: ${titles[o.service]}. ${o.why}`).join("\n"),
+    `## ${heading(p.always.heading)}`,
+    p.always.lead,
+    ...p.always.body,
+    p.always.items.map((i) => `- **${i.title}**: ${i.text}`).join("\n"),
+    footer()
+  );
 }
 
 function about() {
@@ -204,6 +235,7 @@ export function markdownFor(pathname) {
   const slug = path.slice(1);
   if (SERVICE_SLUGS.includes(slug)) return { status: 200, body: servicePage(slug) };
   if (LEGAL_SLUGS.includes(slug)) return { status: 200, body: legal(slug) };
+  if (path === "/diensten") return { status: 200, body: services() };
   if (path === "/over-ons") return { status: 200, body: about() };
   if (path === "/contact") return { status: 200, body: contact() };
   if (path === "/portfolio") return { status: 200, body: portfolio() };

@@ -76,6 +76,11 @@ export default function Services() {
             );
           })}
         </div>
+
+        <Link to="/diensten" className="text-link mt-10 inline-flex items-center gap-1.5">
+          {s.all}
+          <ArrowRight size={15} weight="bold" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

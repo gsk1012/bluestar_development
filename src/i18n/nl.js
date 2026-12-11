@@ -36,6 +36,7 @@ const nl = {
       "Een goede website is meer dan een mooi ontwerp. Hij moet snel laden, gevonden worden in Google en bezoekers laten doen wat jij wilt: bellen, mailen of een offerte aanvragen. Daarom regelen we alles onder één dak, van ontwerp en bouw tot hosting en onderhoud. Jij hebt één aanspreekpunt en hoeft je nergens zorgen over te maken.",
     termLabel: "Doorlooptijd",
     readMore: "Lees meer",
+    all: "Bekijk alle diensten",
     items: {
       website: {
         title: "Website op maat",
@@ -348,7 +349,7 @@ const nl = {
     privacy: "Privacybeleid",
     disclaimer: "Disclaimer",
     navLinks: [
-      { label: "Diensten", href: "#diensten" },
+      { label: "Diensten", href: "/diensten", external: true },
       { label: "Werk", href: "/portfolio", external: true },
       { label: "Aanpak", href: "#aanpak" },
       { label: "FAQ", href: "#faq" },

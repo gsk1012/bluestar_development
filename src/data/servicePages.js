@@ -845,7 +845,7 @@ export function buildServicePageJsonLd(page) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
-          ...(page.serviceType ? [{ "@type": "ListItem", position: 2, name: "Diensten", item: `${BASE}/#diensten` }] : []),
+          ...(page.serviceType ? [{ "@type": "ListItem", position: 2, name: "Diensten", item: `${BASE}/diensten` }] : []),
           { "@type": "ListItem", position: page.serviceType ? 3 : 2, name: page.breadcrumb, item: url },
         ],
       },

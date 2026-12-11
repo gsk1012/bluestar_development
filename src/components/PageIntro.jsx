@@ -50,7 +50,7 @@ export default function PageIntro({
           <ol className="flex flex-wrap items-center gap-1.5 text-[0.9375rem] text-ink-soft">
             {[{ label: ui.home, href: "/" }, ...crumbs].map((crumb) => (
               <li key={crumb.label} className="flex items-center gap-1.5">
-                {/* Ankers als /#diensten zijn een gewone link; paginalinks gaan via de router. */}
+                {/* Ankers als /#contact zijn een gewone link; paginalinks gaan via de router. */}
                 {crumb.href.includes("#") ? (
                   <a href={crumb.href} className="transition-colors duration-150 hover:text-brand">
                     {crumb.label}

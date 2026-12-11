@@ -34,6 +34,7 @@ const en = {
       "A good website is more than a nice design. It has to load fast, be found on Google and get visitors to do what you want: call, email or request a quote. That's why we handle everything under one roof, from design and build to hosting and maintenance. You have one point of contact and nothing to worry about.",
     termLabel: "Turnaround",
     readMore: "Read more",
+    all: "See all services",
     items: {
       website: {
         title: "Custom website",
@@ -343,7 +344,7 @@ const en = {
     privacy: "Privacy policy",
     disclaimer: "Disclaimer",
     navLinks: [
-      { label: "Services", href: "#diensten" },
+      { label: "Services", href: "/diensten", external: true },
       { label: "Work", href: "/portfolio", external: true },
       { label: "Approach", href: "#aanpak" },
       { label: "FAQ", href: "#faq" },

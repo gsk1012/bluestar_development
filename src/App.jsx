@@ -21,6 +21,7 @@ const BlogPost     = lazy(() => import("./pages/BlogPost"));
 const ServicePage  = lazy(() => import("./pages/ServicePage"));
 const ContactPage  = lazy(() => import("./pages/ContactPage"));
 const AboutPage    = lazy(() => import("./pages/AboutPage"));
+const DienstenPage = lazy(() => import("./pages/DienstenPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const CasePage     = lazy(() => import("./pages/CasePage"));
 const LegalPage    = lazy(() => import("./pages/LegalPage"));
@@ -212,6 +213,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/diensten" element={<DienstenPage />} />
           <Route path="/over-ons" element={<AboutPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/portfolio/:slug" element={<CasePage />} />
