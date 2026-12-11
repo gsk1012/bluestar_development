@@ -3,6 +3,471 @@
 
 const postData = [
   {
+    slug: "wat-kost-een-website-per-jaar",
+    publishedAt: "2026-12-11",
+    readingTime: 7,
+    image: "/logo.png",
+    related: ["website-laten-maken-of-zelf-bouwen", "website-laten-maken-zzp"],
+    nl: {
+      category: "Advies",
+      imageAlt: "Een overzicht van de kosten van een website",
+      title: "Wat kost een website per jaar? Alle vaste kosten op een rij",
+      metaDescription:
+        "Wat kost een website per jaar of per maand? Domeinnaam, hosting, SSL, onderhoud en licenties op een rij, met indicaties per soort website en tips om te besparen.",
+      excerpt:
+        "Na de bouw is een website niet gratis. Je betaalt elk jaar voor je domeinnaam, hosting en onderhoud, en soms voor licenties. Hier lees je welke kosten er zijn, wat gangbaar is en waar je op let.",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Een eenvoudige bedrijfswebsite kost na de bouw meestal **tussen de €100 en €300 per jaar** voor domeinnaam en hosting. Laat je de site ook onderhouden, dan komt daar vaak **€300 tot €1.200 per jaar** bij. Een webshop of een site met veel koppelingen en licenties kost meer.\n\nDe bouw zelf betaal je één keer. Wat die kost, lees je op onze pagina over [wat een website laten maken kost](/prijzen). Hieronder gaat het om de kosten die elk jaar terugkomen.`,
+        },
+        {
+          heading: "De vaste kosten van een website",
+          body: `| Kostenpost | Wat het is | Indicatie |\n|---|---|---|\n| Domeinnaam | Je adres op internet, zoals jouwbedrijf.nl | €5 tot €20 per jaar |\n| Hosting | De server waar je website op staat | €5 tot €30 per maand |\n| SSL-certificaat | Het slotje in de browser, voor een beveiligde verbinding | Vaak gratis bij de hosting |\n| Zakelijke e-mail | Een adres als info@jouwbedrijf.nl | €2 tot €7 per gebruiker per maand |\n| Onderhoud | Updates, beveiliging, back-ups en hulp | €25 tot €150 per maand |\n| Licenties | Betaalde plugins, thema's of software | €0 tot enkele honderden euro's per jaar |\n\nDit zijn ruwe indicaties van gangbare tarieven in Nederland, exclusief btw. De echte bedragen verschillen per aanbieder en per website.`,
+        },
+        {
+          heading: "Domeinnaam",
+          body: `Een .nl-domein kost meestal een paar euro tot een tientje per jaar. Andere extensies, zoals .com of .io, zijn vaak duurder. Let op de prijs na het eerste jaar: sommige aanbieders geven korting op het eerste jaar en verhogen de prijs daarna.\n\nZorg dat de domeinnaam op naam van jouw bedrijf staat, niet op naam van je webbouwer. Dan blijf je de eigenaar, ook als je later overstapt.`,
+        },
+        {
+          heading: "Hosting",
+          body: `Hosting is de plek waar je website draait. Er zijn grofweg drie soorten:\n\n- **Gedeelde hosting**: je site staat met veel andere sites op één server. Goedkoop, maar soms traag als het druk is\n- **Beheerde hosting**: de aanbieder zorgt voor updates, back-ups en snelheid. Duurder, maar je hebt er weinig omkijken naar\n- **Statische hosting via een CDN**: geschikt voor snelle, vooraf opgebouwde websites. De site wordt verspreid over servers wereldwijd en laadt daardoor snel\n\nGoedkope hosting kan duur uitvallen als je site traag wordt. Bezoekers haken dan af, en Google ziet het terug in de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
+        },
+        {
+          heading: "Onderhoud",
+          body: `Onderhoud is de post die het vaakst wordt vergeten. Toch is hij nodig: software, plugins en servers krijgen updates, vaak om beveiligingslekken te dichten. Een site die jaren niet is bijgewerkt, is een makkelijk doelwit.\n\nGoed onderhoud bevat meestal:\n\n- Software- en beveiligingsupdates\n- Controle van de back-ups\n- Een check of formulieren en koppelingen nog werken\n- Hulp bij technische vragen\n\nHoeveel onderhoud nodig is, hangt af van hoe je site gebouwd is. Een WordPress-site met veel plugins vraagt meer dan een eenvoudige, statische site. Bij ons begint [onderhoud en support](/website-onderhoud) bij €49 per maand.`,
+        },
+        {
+          heading: "Indicatie per soort website",
+          body: `| Soort website | Kosten per jaar, na de bouw |\n|---|---|\n| Websitebouwer (abonnement) | Ongeveer €100 tot €400, alles in één abonnement |\n| Eenvoudige bedrijfswebsite zonder onderhoud | Ongeveer €100 tot €300 |\n| Bedrijfswebsite met onderhoud | Ongeveer €400 tot €1.500 |\n| Webshop of site met koppelingen | Vaak €1.000 of meer |\n\nBij een websitebouwer betaal je een vast bedrag per maand, maar je blijft betalen zolang de site bestaat, en je kunt hem meestal niet meenemen. Lees meer in [website laten maken of zelf bouwen](/blog/website-laten-maken-of-zelf-bouwen).`,
+        },
+        {
+          heading: "Zo bespaar je zonder risico",
+          body: `- **Vraag naar alle jaarlijkse kosten** voordat je een website laat bouwen, niet alleen naar de bouwprijs\n- **Let op het tweede jaar**: welkomstkortingen op domein en hosting vervallen vaak\n- **Vermijd onnodige plugins en licenties**: elke plugin kost onderhoud, en soms geld\n- **Kies een lichte, snelle site**: die heeft minder onderhoud nodig en lagere hostingkosten\n- **Houd het eigendom bij jezelf**: domeinnaam en bestanden op jouw naam, zodat je vrij bent om over te stappen\n\nWil je weten wat een website voor jouw bedrijf kost, inclusief de jaarlijkse kosten? Bekijk onze [prijzen](/prijzen) of [neem contact op](/contact).`,
+        },
+        {
+          heading: "Veelgestelde vragen",
+          body: `**Wat kost een website per maand?**\n\nVoor een eenvoudige bedrijfswebsite zonder onderhoud ben je meestal €10 tot €30 per maand kwijt aan domein en hosting. Met onderhoud is het vaak €35 tot €150 per maand.\n\n**Moet ik elk jaar opnieuw betalen voor mijn website?**\n\nDe bouw betaal je één keer. Domeinnaam en hosting betaal je zolang de website online is. Onderhoud is meestal optioneel, maar wel verstandig.\n\n**Wat gebeurt er als ik niet meer betaal voor hosting?**\n\nDan gaat je website offline. Bij sommige aanbieders kan je dan ook je bestanden kwijtraken. Zorg daarom dat je altijd een kopie van je website hebt.`,
+        },
+      ],
+    },
+    en: {
+      category: "Advice",
+      imageAlt: "An overview of the costs of a website",
+      title: "What does a website cost per year? All recurring costs listed",
+      metaDescription:
+        "What does a website cost per year or per month? Domain name, hosting, SSL, maintenance and licences listed, with indications per type of website and tips to save.",
+      excerpt:
+        "After it's built, a website isn't free. Every year you pay for your domain name, hosting and maintenance, and sometimes for licences. Here's what the costs are, what's common and what to watch out for.",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `After the build, a simple business website usually costs **between €100 and €300 per year** for domain name and hosting. If you also have the site maintained, that often adds **€300 to €1,200 per year**. A webshop or a site with many integrations and licences costs more.\n\nYou pay for the build itself once. What that costs is on our page about [what a website costs](/prijzen). Below is about the costs that come back every year.`,
+        },
+        {
+          heading: "The recurring costs of a website",
+          body: `| Cost item | What it is | Indication |\n|---|---|---|\n| Domain name | Your address on the internet, such as yourcompany.nl | €5 to €20 per year |\n| Hosting | The server your website runs on | €5 to €30 per month |\n| SSL certificate | The padlock in the browser, for a secure connection | Often free with hosting |\n| Business email | An address like info@yourcompany.nl | €2 to €7 per user per month |\n| Maintenance | Updates, security, backups and support | €25 to €150 per month |\n| Licences | Paid plugins, themes or software | €0 to a few hundred euros per year |\n\nThese are rough indications of common rates in the Netherlands, excluding VAT. Real amounts differ per provider and per website.`,
+        },
+        {
+          heading: "Domain name",
+          body: `A .nl domain usually costs a few euros to about ten euros per year. Other extensions, such as .com or .io, are often more expensive. Watch the price after the first year: some providers discount the first year and raise the price afterwards.\n\nMake sure the domain name is registered to your business, not to your web developer. Then you stay the owner, even if you switch later.`,
+        },
+        {
+          heading: "Hosting",
+          body: `Hosting is where your website runs. There are roughly three kinds:\n\n- **Shared hosting**: your site sits on one server with many other sites. Cheap, but sometimes slow when it's busy\n- **Managed hosting**: the provider handles updates, backups and speed. More expensive, but little to worry about\n- **Static hosting via a CDN**: suited to fast, pre-built websites. The site is spread across servers worldwide and loads quickly\n\nCheap hosting can turn out expensive if your site gets slow. Visitors leave, and Google sees it in the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
+        },
+        {
+          heading: "Maintenance",
+          body: `Maintenance is the cost most often forgotten. Yet it's needed: software, plugins and servers get updates, often to close security holes. A site that hasn't been updated for years is an easy target.\n\nGood maintenance usually includes:\n\n- Software and security updates\n- Checking the backups\n- Checking that forms and integrations still work\n- Help with technical questions\n\nHow much maintenance is needed depends on how your site is built. A WordPress site with many plugins needs more than a simple, static site. With us, [maintenance and support](/website-onderhoud) starts at €49 per month.`,
+        },
+        {
+          heading: "Indication per type of website",
+          body: `| Type of website | Cost per year, after the build |\n|---|---|\n| Website builder (subscription) | Roughly €100 to €400, all in one subscription |\n| Simple business website without maintenance | Roughly €100 to €300 |\n| Business website with maintenance | Roughly €400 to €1,500 |\n| Webshop or site with integrations | Often €1,000 or more |\n\nWith a website builder you pay a fixed monthly amount, but you keep paying as long as the site exists, and you usually can't take it with you. Read more in [have a website built or build it yourself](/blog/website-laten-maken-of-zelf-bouwen).`,
+        },
+        {
+          heading: "How to save without risk",
+          body: `- **Ask about all yearly costs** before having a website built, not just the build price\n- **Watch the second year**: introductory discounts on domain and hosting often expire\n- **Avoid unnecessary plugins and licences**: every plugin costs maintenance, and sometimes money\n- **Choose a light, fast site**: it needs less maintenance and cheaper hosting\n- **Keep ownership yourself**: domain name and files in your name, so you're free to switch\n\nWant to know what a website costs for your business, including the yearly costs? See our [pricing](/prijzen) or [get in touch](/contact).`,
+        },
+        {
+          heading: "Frequently asked questions",
+          body: `**What does a website cost per month?**\n\nFor a simple business website without maintenance you usually spend €10 to €30 per month on domain and hosting. With maintenance it's often €35 to €150 per month.\n\n**Do I have to pay for my website again every year?**\n\nYou pay for the build once. Domain name and hosting you pay for as long as the website is online. Maintenance is usually optional, but wise.\n\n**What happens if I stop paying for hosting?**\n\nThen your website goes offline. With some providers you may also lose your files. So make sure you always have a copy of your website.`,
+        },
+      ],
+    },
+  },
+  {
+    slug: "website-vindbaar-maken-in-google",
+    publishedAt: "2026-12-11",
+    readingTime: 9,
+    image: "/logo.png",
+    related: ["waarom-levert-mijn-website-geen-aanvragen-op", "core-web-vitals-uitgelegd"],
+    nl: {
+      category: "Vindbaarheid",
+      imageAlt: "Zoekresultaten in Google op een laptop",
+      title: "Website vindbaar maken in Google: een stappenplan",
+      metaDescription:
+        "Zo maak je je website beter vindbaar in Google: Search Console, Bedrijfsprofiel, titels, snelheid en content. Tien stappen die je grotendeels gratis zelf doet.",
+      excerpt:
+        "Een website die niemand vindt, levert niets op. Met deze tien stappen maak je je site beter vindbaar in Google. De meeste kun je zelf en gratis doen, zonder technische kennis.",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Google laat de pagina's zien die het best antwoord geven op wat iemand zoekt, en die technisch goed in elkaar zitten. Je website wordt beter vindbaar als drie dingen kloppen:\n\n- **Google kan je site vinden en lezen**: de techniek is in orde\n- **Je pagina's sluiten aan op wat mensen zoeken**: per dienst een eigen pagina, met de woorden die klanten gebruiken\n- **Andere sites en klanten vertrouwen je**: reviews, vermeldingen en links\n\nHieronder staan tien stappen, van snel en gratis tot iets meer werk.`,
+        },
+        {
+          heading: "1. Meld je site aan bij Google Search Console",
+          body: `Google Search Console is een gratis tool van Google. Je ziet er bij welke zoekopdrachten je site verschijnt, op welke positie, en of Google problemen vindt.\n\nMeld je site aan, dien je sitemap in (meestal jouwsite.nl/sitemap.xml) en kijk onder **Pagina's** of al je belangrijke pagina's geïndexeerd zijn. Staat een pagina er niet in, dan kan hij ook niet gevonden worden.`,
+        },
+        {
+          heading: "2. Maak een Google Bedrijfsprofiel aan",
+          body: `Zoekt iemand een dienst in de buurt, dan toont Google vaak eerst een kaart met bedrijven. Daar kom je alleen in met een gratis **Google Bedrijfsprofiel**.\n\nVul het volledig in: juiste categorie, openingstijden, werkgebied, foto's van je werk en een link naar je website. Vraag tevreden klanten om een review. Voor lokale bedrijven is dit vaak de snelste winst.`,
+        },
+        {
+          heading: "3. Geef elke dienst een eigen pagina",
+          body: `Een veelgemaakte fout: alle diensten op één pagina. Google kan dan niet goed zien waar je voor gevonden wilt worden.\n\nMaak voor elke belangrijke dienst een eigen pagina, gericht op één zoekvraag. Een schilder maakt bijvoorbeeld aparte pagina's voor binnenschilderwerk, buitenschilderwerk en houtrot herstellen. Elke pagina legt uit wat je doet, voor wie, wat het ongeveer kost en hoe iemand contact opneemt.`,
+        },
+        {
+          heading: "4. Gebruik de woorden van je klanten",
+          body: `Je klant zoekt niet op jouw vakjargon, maar op zijn eigen woorden. Typ je dienst eens in Google en kijk naar de suggesties onder de zoekbalk en de vragen bij "Mensen vragen ook". Dat zijn de woorden die mensen echt gebruiken.\n\nVerwerk die woorden op een natuurlijke manier in je pagina. Stop er niet tien keer hetzelfde woord in: Google begrijpt synoniemen, en bezoekers haken af op onleesbare tekst.`,
+        },
+        {
+          heading: "5. Schrijf een goede titel en omschrijving",
+          body: `De paginatitel en de omschrijving zijn wat mensen in Google zien. Ze bepalen of iemand klikt.\n\n- **Titel**: zet het belangrijkste zoekwoord vooraan, en houd hem onder de 60 tekens. Bijvoorbeeld "Buitenschilderwerk in Utrecht, vaste prijs vooraf"\n- **Omschrijving**: vertel in ongeveer 150 tekens wat de bezoeker vindt en waarom hij moet klikken\n- **Eén H1 per pagina**: de grote kop bovenaan, die zegt waar de pagina over gaat\n\nElke pagina krijgt een eigen titel en omschrijving. Dubbele titels maken het Google moeilijk om te kiezen.`,
+        },
+        {
+          heading: "6. Zorg dat je site snel is, ook op mobiel",
+          body: `De meeste zoekopdrachten gebeuren op een telefoon. Een trage site kost bezoekers, en Google weegt de gebruikservaring mee via de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest je site gratis met PageSpeed Insights. De grootste boosdoeners zijn meestal te grote afbeeldingen, te veel plugins en goedkope hosting. Lees ook [wat een Lighthouse-score is](/blog/wat-is-een-lighthouse-score).`,
+        },
+        {
+          heading: "7. Schrijf content die vragen beantwoordt",
+          body: `Mensen zoeken niet alleen naar een dienst, maar ook naar antwoorden: wat kost het, hoe lang duurt het, wat is beter? Wie die vragen goed beantwoordt, wordt gevonden door mensen die zich aan het oriënteren zijn.\n\nBeantwoord de vragen die je klanten je in het echt stellen, in een blog of in een FAQ op je dienstpagina. Geef een eerlijk, concreet antwoord, met voorbeelden uit je eigen praktijk. Dat is precies wat Google wil laten zien.`,
+        },
+        {
+          heading: "8. Link je pagina's slim aan elkaar",
+          body: `Interne links helpen Google om je site te begrijpen, en bezoekers om verder te lezen. Link vanuit een blog naar de bijbehorende dienstpagina, en vanuit je homepage naar je belangrijkste diensten.\n\nGebruik een beschrijvende linktekst, zoals "buitenschilderwerk laten doen", in plaats van "klik hier".`,
+        },
+        {
+          heading: "9. Verzamel reviews en vermeldingen",
+          body: `Google vertrouwt een site meer als anderen ernaar verwijzen. Dat hoeven geen honderden links te zijn. Begin bij wat logisch is:\n\n- Reviews op je Google Bedrijfsprofiel\n- Een vermelding bij je branchevereniging of keurmerk\n- Een link vanaf de site van een samenwerkingspartner of leverancier\n- Lokale bedrijvengidsen en het ondernemersnetwerk in je regio\n\nKoop geen links. Dat levert op zijn best niets op, en op zijn slechtst een straf van Google.`,
+        },
+        {
+          heading: "10. Meet, verbeter en wees geduldig",
+          body: `Vindbaarheid is geen knop die je omzet. Nieuwe pagina's hebben vaak een paar weken tot maanden nodig om hun plek te vinden.\n\nKijk elke maand in Search Console:\n\n- Bij welke zoekopdrachten verschijn je, maar klikt bijna niemand? Verbeter dan je titel en omschrijving\n- Op welke zoekopdrachten sta je op pagina 2? Daar levert een betere pagina vaak het meest op\n- Welke pagina's zijn niet geïndexeerd? Zoek uit waarom`,
+        },
+        {
+          heading: "Wanneer schakel je hulp in?",
+          body: `Veel van deze stappen kun je zelf doen. Hulp is slim als de techniek van je site in de weg zit: een trage site, pagina's die niet geïndexeerd worden, of een site die niet goed werkt op mobiel. Dan is repareren soms duurder dan opnieuw beginnen.\n\nElke [website op maat](/website-laten-maken) die we bouwen, is technisch klaar voor Google: snel, met een duidelijke structuur, eigen titels per pagina en een sitemap. [Neem contact op](/contact) als je wilt dat we vrijblijvend naar je huidige site kijken.`,
+        },
+      ],
+    },
+    en: {
+      category: "Findability",
+      imageAlt: "Search results in Google on a laptop",
+      title: "Making your website findable in Google: a step-by-step plan",
+      metaDescription:
+        "How to make your website easier to find in Google: from Search Console and your Business Profile to titles, speed and good content. Ten steps you can mostly do yourself, for free.",
+      excerpt:
+        "A website nobody finds delivers nothing. With these ten steps you make your site easier to find in Google. Most of them you can do yourself, for free, without technical knowledge.",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `Google shows the pages that best answer what someone is looking for, and that are technically sound. Your website becomes easier to find when three things are right:\n\n- **Google can find and read your site**: the technology is in order\n- **Your pages match what people search for**: a page per service, using the words customers use\n- **Other sites and customers trust you**: reviews, mentions and links\n\nBelow are ten steps, from quick and free to a bit more work.`,
+        },
+        {
+          heading: "1. Add your site to Google Search Console",
+          body: `Google Search Console is a free tool from Google. It shows which searches your site appears for, in which position, and whether Google finds problems.\n\nAdd your site, submit your sitemap (usually yoursite.nl/sitemap.xml) and check under **Pages** whether all your important pages are indexed. If a page isn't there, it can't be found.`,
+        },
+        {
+          heading: "2. Create a Google Business Profile",
+          body: `When someone searches for a service nearby, Google often shows a map with businesses first. You only appear there with a free **Google Business Profile**.\n\nFill it in completely: the right category, opening hours, service area, photos of your work and a link to your website. Ask satisfied customers for a review. For local businesses this is often the quickest win.`,
+        },
+        {
+          heading: "3. Give every service its own page",
+          body: `A common mistake: all services on one page. Google can't see clearly what you want to be found for.\n\nCreate a separate page for each important service, aimed at one search. A painter, for example, makes separate pages for interior painting, exterior painting and wood rot repair. Each page explains what you do, for whom, roughly what it costs and how to get in touch.`,
+        },
+        {
+          heading: "4. Use your customers' words",
+          body: `Your customer doesn't search for your jargon, but in their own words. Type your service into Google and look at the suggestions below the search bar and the questions under "People also ask". Those are the words people really use.\n\nWork those words into your page naturally. Don't repeat the same word ten times: Google understands synonyms, and visitors leave unreadable text.`,
+        },
+        {
+          heading: "5. Write a good title and description",
+          body: `The page title and description are what people see in Google. They decide whether someone clicks.\n\n- **Title**: put the main search term first, and keep it under 60 characters. For example "Exterior painting in Utrecht, fixed price up front"\n- **Description**: in about 150 characters, say what the visitor will find and why they should click\n- **One H1 per page**: the large heading at the top, saying what the page is about\n\nEvery page gets its own title and description. Duplicate titles make it hard for Google to choose.`,
+        },
+        {
+          heading: "6. Make sure your site is fast, on mobile too",
+          body: `Most searches happen on a phone. A slow site costs visitors, and Google takes the user experience into account through the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest your site for free with PageSpeed Insights. The biggest culprits are usually oversized images, too many plugins and cheap hosting. Also read [what a Lighthouse score is](/blog/wat-is-een-lighthouse-score).`,
+        },
+        {
+          heading: "7. Write content that answers questions",
+          body: `People don't only search for a service, but also for answers: what does it cost, how long does it take, which is better? If you answer those questions well, you're found by people who are still exploring.\n\nAnswer the questions your customers ask you in real life, in a blog or in an FAQ on your service page. Give an honest, concrete answer, with examples from your own work. That's exactly what Google wants to show.`,
+        },
+        {
+          heading: "8. Link your pages together",
+          body: `Internal links help Google understand your site, and help visitors read on. Link from a blog to the related service page, and from your homepage to your main services.\n\nUse descriptive link text, such as "exterior painting service", instead of "click here".`,
+        },
+        {
+          heading: "9. Collect reviews and mentions",
+          body: `Google trusts a site more when others refer to it. That doesn't need to be hundreds of links. Start with what makes sense:\n\n- Reviews on your Google Business Profile\n- A listing with your trade association or quality mark\n- A link from a partner's or supplier's site\n- Local business directories and the business network in your region\n\nDon't buy links. At best it does nothing, at worst Google penalises you.`,
+        },
+        {
+          heading: "10. Measure, improve and be patient",
+          body: `Findability isn't a switch you flip. New pages often need a few weeks to months to find their place.\n\nCheck Search Console every month:\n\n- Which searches do you appear for, but hardly anyone clicks? Improve your title and description\n- Which searches are you on page 2 for? A better page often delivers most there\n- Which pages aren't indexed? Find out why`,
+        },
+        {
+          heading: "When to get help",
+          body: `You can do many of these steps yourself. Help makes sense when your site's technology gets in the way: a slow site, pages that don't get indexed, or a site that doesn't work well on mobile. Then repairing is sometimes more expensive than starting over.\n\nEvery [custom website](/website-laten-maken) we build is technically ready for Google: fast, with a clear structure, its own titles per page and a sitemap. [Get in touch](/contact) if you'd like us to look at your current site, without obligation.`,
+        },
+      ],
+    },
+  },
+  {
+    slug: "website-laten-maken-met-ai",
+    publishedAt: "2026-12-11",
+    readingTime: 7,
+    image: "/logo.png",
+    related: ["website-laten-maken-of-zelf-bouwen", "website-vindbaar-maken-in-google"],
+    nl: {
+      category: "Advies",
+      imageAlt: "Een website die door AI wordt opgebouwd",
+      title: "Website laten maken met AI: slim of niet?",
+      metaDescription:
+        "Kun je een website laten maken met AI of ChatGPT? Wat AI-websitebouwers goed doen, waar ze tekortschieten en wanneer je beter een webbouwer inschakelt.",
+      excerpt:
+        "Met AI heb je in een paar minuten een website. Dat klinkt te mooi om waar te zijn, en dat is het soms ook. Wat AI goed doet, waar het misgaat en wanneer het een slimme keuze is.",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Ja, je kunt een website laten maken met AI. Veel websitebouwers hebben een AI-functie die op basis van een paar vragen een complete site neerzet, met teksten en afbeeldingen. Ook ChatGPT en vergelijkbare tools kunnen code voor een website schrijven.\n\nVoor een eerste versie, een tijdelijke pagina of een hobbyproject is dat prima. Moet je website klanten opleveren, dan loop je tegen grenzen aan: algemene teksten, matige vindbaarheid en een site die je niet echt in handen hebt.`,
+        },
+        {
+          heading: "Hoe werkt een website maken met AI?",
+          body: `Er zijn grofweg twee manieren:\n\n- **Een AI-websitebouwer**: je beantwoordt een paar vragen over je bedrijf, en de bouwer zet een site neer op basis van een sjabloon. Je past daarna teksten en kleuren aan in de editor. De site draait op het platform van de aanbieder, tegen een maandelijks abonnement\n- **AI die code schrijft**: je beschrijft wat je wilt, en een tool als ChatGPT of een AI-codeassistent schrijft de HTML, CSS en code. Daarna moet je die code zelf online zetten en onderhouden\n\nDe eerste manier is makkelijk maar beperkt. De tweede is flexibel, maar vraagt technische kennis om het goed te doen.`,
+        },
+        {
+          heading: "Wat AI goed doet",
+          body: `- **Snelheid**: in een paar minuten staat er iets, waar je vroeger dagen mee bezig was\n- **Een startpunt**: handig om ideeën te ordenen en te zien wat je wel en niet wilt\n- **Lage drempel**: je hebt geen ontwerper of programmeur nodig voor een eerste versie\n- **Teksten op gang helpen**: AI geeft je een eerste opzet, die je daarna met je eigen verhaal invult`,
+        },
+        {
+          heading: "Waar AI tekortschiet",
+          body: `- **Algemene teksten**: AI schrijft wat gemiddeld past bij jouw branche. Daardoor lijkt je site op die van concurrenten, en mist hij wat jou anders maakt\n- **Vindbaarheid**: een site goed vindbaar maken vraagt keuzes per pagina: welke zoekvraag, welke titel, welke structuur. Dat doet een AI-bouwer niet vanzelf. Lees [hoe je je website vindbaar maakt](/blog/website-vindbaar-maken-in-google)\n- **Fouten met zelfvertrouwen**: AI verzint soms dingen, zoals diensten die je niet aanbiedt of cijfers die niet kloppen. Alles moet je zelf nalezen\n- **Toegankelijkheid**: AI-sites missen vaak goede alt-teksten, contrast en toetsenbordbediening. Daarmee sluit je bezoekers uit, zie [WCAG uitgelegd](/blog/wcag-toegankelijkheid-website)\n- **Eigendom**: een site in een AI-websitebouwer kun je meestal niet meenemen naar een andere aanbieder\n- **Onderhoud**: code die AI schrijft, moet ook onderhouden worden. Wie de code niet begrijpt, kan een fout niet oplossen`,
+        },
+        {
+          heading: "AI-websitebouwer of webbouwer?",
+          body: `| | AI-websitebouwer | Website laten maken |\n|---|---|---|\n| Tijd tot eerste versie | Minuten | Enkele weken |\n| Kosten | Maandabonnement | Eenmalige bouw, plus hosting en eventueel onderhoud |\n| Teksten | Algemeen, zelf aanpassen | Op jouw bedrijf en klanten afgestemd |\n| Ontwerp | Sjabloon | Eigen ontwerp rond je merk |\n| Vindbaar in Google | Basis | Per pagina ingericht op een zoekvraag |\n| Eigendom | Bij het platform | Bestanden en domein van jou |\n| Hulp bij problemen | Helpdesk van het platform | Een vast aanspreekpunt |`,
+        },
+        {
+          heading: "Wanneer is AI een goede keuze?",
+          body: `Een website met AI maken is een prima keuze als:\n\n- Je net begint en eerst wilt testen of er vraag is naar je dienst\n- Je een tijdelijke pagina nodig hebt, bijvoorbeeld voor een evenement\n- Je website vooral een visitekaartje is, en klanten via andere kanalen komen\n- Je zelf tijd hebt om teksten te herschrijven en alles na te lopen\n\nWil je dat je website klanten oplevert, goed vindbaar is en jaren meegaat, dan is een webbouwer meestal de betere investering. Je kunt AI-teksten dan prima als startpunt gebruiken.`,
+        },
+        {
+          heading: "Tips als je toch met AI begint",
+          body: `1. **Herschrijf alle teksten** in je eigen woorden, met concrete voorbeelden uit je werk\n2. **Controleer elk feit**: diensten, prijzen, werkgebied en contactgegevens\n3. **Gebruik eigen foto's** in plaats van gegenereerde of stockbeelden\n4. **Zorg dat de domeinnaam op jouw naam staat**, zodat je later kunt overstappen\n5. **Meld je site aan bij Google Search Console** en kijk na een paar weken of hij gevonden wordt\n\nTwijfel je tussen zelf bouwen en laten maken? Lees [website laten maken of zelf bouwen](/blog/website-laten-maken-of-zelf-bouwen), of bekijk wat je krijgt bij een [website op maat](/website-laten-maken).`,
+        },
+      ],
+    },
+    en: {
+      category: "Advice",
+      imageAlt: "A website being built by AI",
+      title: "Having a website built with AI: smart or not?",
+      metaDescription:
+        "Can you have a website built with AI or ChatGPT? What AI website builders do well, where they fall short and when you're better off with a web developer.",
+      excerpt:
+        "With AI you have a website in a few minutes. That sounds too good to be true, and sometimes it is. What AI does well, where it goes wrong and when it's a smart choice.",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `Yes, you can have a website built with AI. Many website builders have an AI feature that sets up a complete site with text and images based on a few questions. ChatGPT and similar tools can also write the code for a website.\n\nFor a first version, a temporary page or a hobby project that's fine. If your website needs to bring in customers, you'll run into limits: generic text, mediocre findability and a site you don't really own.`,
+        },
+        {
+          heading: "How does building a website with AI work?",
+          body: `There are roughly two ways:\n\n- **An AI website builder**: you answer a few questions about your business, and the builder sets up a site based on a template. You then adjust text and colours in the editor. The site runs on the provider's platform, for a monthly subscription\n- **AI that writes code**: you describe what you want, and a tool like ChatGPT or an AI coding assistant writes the HTML, CSS and code. Then you have to put that code online and maintain it yourself\n\nThe first way is easy but limited. The second is flexible, but takes technical knowledge to do well.`,
+        },
+        {
+          heading: "What AI does well",
+          body: `- **Speed**: in a few minutes there's something, where it used to take days\n- **A starting point**: useful to organise ideas and see what you do and don't want\n- **Low threshold**: you don't need a designer or developer for a first version\n- **Getting text started**: AI gives you a first draft, which you then fill in with your own story`,
+        },
+        {
+          heading: "Where AI falls short",
+          body: `- **Generic text**: AI writes what fits your industry on average. Your site ends up looking like your competitors', missing what makes you different\n- **Findability**: making a site findable takes decisions per page: which search, which title, which structure. An AI builder doesn't do that by itself. Read [how to make your website findable](/blog/website-vindbaar-maken-in-google)\n- **Confident mistakes**: AI sometimes makes things up, such as services you don't offer or numbers that are wrong. You have to check everything yourself\n- **Accessibility**: AI sites often lack good alt text, contrast and keyboard support. That excludes visitors, see [WCAG explained](/blog/wcag-toegankelijkheid-website)\n- **Ownership**: a site in an AI website builder usually can't be moved to another provider\n- **Maintenance**: code written by AI needs maintenance too. If you don't understand the code, you can't fix a bug`,
+        },
+        {
+          heading: "AI website builder or web developer?",
+          body: `| | AI website builder | Having a website built |\n|---|---|---|\n| Time to first version | Minutes | A few weeks |\n| Costs | Monthly subscription | One-off build, plus hosting and optional maintenance |\n| Text | Generic, adjust yourself | Tailored to your business and customers |\n| Design | Template | Your own design around your brand |\n| Findable in Google | Basic | Each page set up for a search |\n| Ownership | With the platform | Files and domain are yours |\n| Help with problems | The platform's helpdesk | One point of contact |`,
+        },
+        {
+          heading: "When is AI a good choice?",
+          body: `Building a website with AI is a fine choice if:\n\n- You're just starting and want to test whether there's demand for your service\n- You need a temporary page, for example for an event\n- Your website is mainly a business card, and customers come through other channels\n- You have time yourself to rewrite text and check everything\n\nIf you want your website to bring in customers, be easy to find and last for years, a web developer is usually the better investment. You can still use AI text as a starting point.`,
+        },
+        {
+          heading: "Tips if you start with AI anyway",
+          body: `1. **Rewrite all text** in your own words, with concrete examples from your work\n2. **Check every fact**: services, prices, service area and contact details\n3. **Use your own photos** instead of generated or stock images\n4. **Make sure the domain name is in your name**, so you can switch later\n5. **Add your site to Google Search Console** and check after a few weeks whether it's being found\n\nTorn between building it yourself and having it built? Read [have a website built or build it yourself](/blog/website-laten-maken-of-zelf-bouwen), or see what you get with a [custom website](/website-laten-maken).`,
+        },
+      ],
+    },
+  },
+  {
+    slug: "website-laten-maken-zzp",
+    publishedAt: "2026-12-11",
+    readingTime: 7,
+    image: "/logo.png",
+    related: ["wat-kost-een-website-per-jaar", "waarom-levert-mijn-website-geen-aanvragen-op"],
+    nl: {
+      category: "Advies",
+      imageAlt: "Een zzp'er aan het werk achter een laptop",
+      title: "Website laten maken als zzp'er: wat heb je nodig?",
+      metaDescription:
+        "Website laten maken als zzp'er? Welke pagina's je nodig hebt, wat er wettelijk op moet, wat het kost en hoe je ervoor zorgt dat je site opdrachten oplevert.",
+      excerpt:
+        "Als zzp'er is je website vaak de eerste indruk die een opdrachtgever van je krijgt. Je hebt geen grote site nodig, wel een goede. Dit moet erop, dit mag je overslaan en dit kost het.",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Als zzp'er heb je genoeg aan een compacte website die drie dingen goed doet: laten zien **wat je doet en voor wie**, **bewijzen dat je het kunt**, en het **makkelijk maken om contact op te nemen**.\n\nVoor veel zzp'ers volstaat een one-pager of een site met vier tot zes pagina's. Een eenvoudige one-pager laten maken kan bij ons vanaf €495 excl. btw. Moet je site ook goed gevonden worden in Google, dan is een website op maat met een pagina per dienst de betere keuze.`,
+        },
+        {
+          heading: "Heb je als zzp'er wel een website nodig?",
+          body: `Je kunt opdrachten krijgen via je netwerk, LinkedIn of een platform. Toch zoeken de meeste opdrachtgevers je even op voordat ze contact opnemen. Vinden ze dan niets, of een verouderde site, dan kiezen ze makkelijk iemand anders.\n\nEen eigen website:\n\n- Maakt je zichtbaar voor mensen die je nog niet kennen\n- Laat zien dat je serieus bent, met je eigen domeinnaam en e-mailadres\n- Is van jou, in tegenstelling tot een profiel op een platform\n- Werkt dag en nacht door, ook als je druk bent met een opdracht`,
+        },
+        {
+          heading: "Welke pagina's heb je nodig?",
+          body: `| Pagina | Wat erop staat |\n|---|---|\n| Home | In één zin wat je doet, voor wie en waar, plus een duidelijke knop om contact op te nemen |\n| Diensten | Per dienst wat je doet, wat de klant ervan merkt en eventueel een prijsindicatie |\n| Werk of cases | Een paar projecten met het resultaat, liefst met foto's |\n| Over mij | Wie je bent, je ervaring en waarom je doet wat je doet, met een echte foto |\n| Contact | Telefoon, e-mail, een kort formulier en je werkgebied |\n\nBegin je net, dan kan dit allemaal op één pagina, als secties onder elkaar. Wil je gevonden worden op meerdere diensten, geef dan elke dienst een eigen pagina.`,
+        },
+        {
+          heading: "Wat moet er wettelijk op je website?",
+          body: `Als ondernemer moet je een paar gegevens op je website zetten:\n\n- Je bedrijfsnaam en je KvK-nummer\n- Je adres of vestigingsplaats, en een e-mailadres waarop je bereikbaar bent\n- Je btw-identificatienummer, als je diensten via internet aanbiedt. Gebruik je **btw-id**, niet je omzetbelastingnummer\n- Een **privacyverklaring** als je via je site persoonsgegevens verzamelt, bijvoorbeeld met een contactformulier\n\nGebruik je cookies die bezoekers volgen, zoals voor advertenties, dan moet je daar eerst toestemming voor vragen. Voor eenvoudige statistieken die bezoekers niet volgen is dat vaak niet nodig. Twijfel je, kijk dan op de site van de KvK of de Autoriteit Persoonsgegevens.`,
+        },
+        {
+          heading: "Wat kost een website voor een zzp'er?",
+          body: `Een indicatie van de mogelijkheden:\n\n| Optie | Eenmalig | Per jaar |\n|---|---|---|\n| Zelf bouwen met een websitebouwer | Je eigen tijd | Ongeveer €100 tot €400 abonnement |\n| Eenvoudige one-pager laten maken | Bij ons vanaf €495 excl. btw | Hosting en SSL inbegrepen |\n| Website op maat met meerdere pagina's | Offerte op maat | Hosting inbegrepen, onderhoud optioneel |\n\nReken naast de bouw ook op jaarlijkse kosten voor domeinnaam, e-mail en eventueel onderhoud. Lees [wat een website per jaar kost](/blog/wat-kost-een-website-per-jaar), of bekijk direct onze [prijzen](/prijzen).`,
+        },
+        {
+          heading: "Zo levert je website opdrachten op",
+          body: `- **Wees specifiek**: "Boekhouding voor zzp'ers in de bouw" werkt beter dan "Administratieve dienstverlening"\n- **Laat resultaat zien**: een korte case met het probleem, wat je deed en wat het opleverde\n- **Gebruik echte reviews**: met naam en, als het mag, het bedrijf van de klant\n- **Maak contact opnemen makkelijk**: een klikbaar telefoonnummer, een kort formulier en een reactietermijn\n- **Zorg dat je gevonden wordt**: een Google Bedrijfsprofiel en per dienst een pagina. Lees [hoe je je website vindbaar maakt](/blog/website-vindbaar-maken-in-google)\n\nLevert je huidige site niets op? Lees [waarom een website geen aanvragen oplevert](/blog/waarom-levert-mijn-website-geen-aanvragen-op).`,
+        },
+        {
+          heading: "Zelf bouwen of laten maken?",
+          body: `Met een websitebouwer of [AI](/blog/website-laten-maken-met-ai) heb je snel iets online, maar het kost je tijd, en die tijd kun je als zzp'er ook declareren. Een gemaakte site is vaak sneller, beter vindbaar en echt van jou.\n\nEen goede middenweg om mee te beginnen: een professionele one-pager, die je later uitbreidt als je bedrijf groeit. Bekijk wat je krijgt bij [website laten maken](/website-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek.`,
+        },
+      ],
+    },
+    en: {
+      category: "Advice",
+      imageAlt: "A freelancer working on a laptop",
+      title: "Having a website built as a freelancer: what do you need?",
+      metaDescription:
+        "Having a website built as a freelancer? Which pages you need, what's legally required, what it costs and how to make sure your site brings in work.",
+      excerpt:
+        "As a freelancer, your website is often the first impression a client gets of you. You don't need a big site, but you do need a good one. This must be on it, this you can skip and this is what it costs.",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `As a freelancer, a compact website that does three things well is enough: showing **what you do and for whom**, **proving you can do it**, and making it **easy to get in touch**.\n\nFor many freelancers a one-pager or a site with four to six pages is enough. A simple one-pager starts at €495 excl. VAT with us. If your site also needs to be found in Google, a custom website with a page per service is the better choice.`,
+        },
+        {
+          heading: "Do you need a website as a freelancer?",
+          body: `You can get work through your network, LinkedIn or a platform. Still, most clients look you up before getting in touch. If they find nothing, or an outdated site, they easily pick someone else.\n\nA website of your own:\n\n- Makes you visible to people who don't know you yet\n- Shows you're serious, with your own domain name and email address\n- Is yours, unlike a profile on a platform\n- Keeps working day and night, even when you're busy with a job`,
+        },
+        {
+          heading: "Which pages do you need?",
+          body: `| Page | What's on it |\n|---|---|\n| Home | In one sentence what you do, for whom and where, plus a clear button to get in touch |\n| Services | Per service what you do, what the client notices and optionally a price indication |\n| Work or cases | A few projects with the result, preferably with photos |\n| About me | Who you are, your experience and why you do what you do, with a real photo |\n| Contact | Phone, email, a short form and your service area |\n\nIf you're just starting, this can all go on one page, as sections below each other. If you want to be found for several services, give each service its own page.`,
+        },
+        {
+          heading: "What's legally required on your website?",
+          body: `As a business owner in the Netherlands you need to put a few details on your website:\n\n- Your business name and Chamber of Commerce (KvK) number\n- Your address or location, and an email address where you can be reached\n- Your VAT identification number, if you offer services online. Use your **VAT ID**, not your turnover tax number\n- A **privacy statement** if you collect personal data through your site, for example with a contact form\n\nIf you use cookies that track visitors, such as for advertising, you need to ask for consent first. For simple statistics that don't track visitors, that's often not needed. If in doubt, check the website of the KvK or the Dutch Data Protection Authority.`,
+        },
+        {
+          heading: "What does a website cost for a freelancer?",
+          body: `An indication of the options:\n\n| Option | One-off | Per year |\n|---|---|---|\n| Build it yourself with a website builder | Your own time | Roughly €100 to €400 subscription |\n| Have a simple one-pager built | With us from €495 excl. VAT | Hosting and SSL included |\n| Custom website with several pages | Custom quote | Hosting included, maintenance optional |\n\nOn top of the build, count on yearly costs for domain name, email and optional maintenance. Read [what a website costs per year](/blog/wat-kost-een-website-per-jaar), or go straight to our [pricing](/prijzen).`,
+        },
+        {
+          heading: "How your website brings in work",
+          body: `- **Be specific**: "Bookkeeping for freelancers in construction" works better than "Administrative services"\n- **Show results**: a short case with the problem, what you did and what it delivered\n- **Use real reviews**: with a name and, if allowed, the client's company\n- **Make getting in touch easy**: a tappable phone number, a short form and a response time\n- **Make sure you're found**: a Google Business Profile and a page per service. Read [how to make your website findable](/blog/website-vindbaar-maken-in-google)\n\nIs your current site delivering nothing? Read [why a website brings in no enquiries](/blog/waarom-levert-mijn-website-geen-aanvragen-op).`,
+        },
+        {
+          heading: "Build it yourself or have it built?",
+          body: `With a website builder or [AI](/blog/website-laten-maken-met-ai) you have something online quickly, but it costs you time, and as a freelancer you can bill that time too. A built site is often faster, easier to find and truly yours.\n\nA good middle ground to start with: a professional one-pager, which you expand later as your business grows. See what you get with a [custom website](/website-laten-maken), or [get in touch](/contact) for a no-obligation call.`,
+        },
+      ],
+    },
+  },
+  {
+    slug: "wat-is-een-webapplicatie",
+    publishedAt: "2026-12-11",
+    readingTime: 7,
+    image: "/logo.png",
+    related: ["wat-is-een-klantportaal", "app-laten-maken-of-webapplicatie"],
+    nl: {
+      category: "Webapplicaties",
+      imageAlt: "Een webapplicatie met een dashboard op een laptop",
+      title: "Wat is een webapplicatie? Betekenis en voorbeelden",
+      metaDescription:
+        "Wat is een webapplicatie? De betekenis in gewone taal, bekende voorbeelden, het verschil met een website en een app, en wanneer je er een laat maken.",
+      excerpt:
+        "Je gebruikt ze elke dag, vaak zonder het te weten: webapplicaties. Wat is het precies, hoe verschilt het van een website of een app, en wanneer is een webapplicatie op maat de moeite waard?",
+      sections: [
+        {
+          heading: "Kort antwoord",
+          body: `Een **webapplicatie** (of web-app) is software die je via de browser gebruikt. Je installeert niets: je opent een adres, logt in en gaat aan de slag. Anders dan een gewone website doe je er echt iets mee: gegevens invoeren, opzoeken, bewerken of delen.\n\nWebmail, internetbankieren en online samenwerken aan documenten zijn allemaal webapplicaties. Ze werken op elk apparaat met een browser, en een update staat direct voor iedereen klaar.`,
+        },
+        {
+          heading: "Voorbeelden van webapplicaties",
+          body: `Bekende webapplicaties die je waarschijnlijk zelf gebruikt:\n\n- **Webmail**, zoals Gmail of Outlook in de browser\n- **Internetbankieren** in de browser\n- **Online documenten**, zoals Google Docs of Microsoft 365 online\n- **Plannen en samenwerken**, zoals Trello of een online agenda\n- **Ontwerpen**, zoals Canva\n\nOok veel bedrijven hebben hun eigen webapplicaties, gebouwd voor hun eigen werk:\n\n- Een [klantportaal](/blog/wat-is-een-klantportaal) waar klanten hun documenten en facturen vinden\n- Een planningstool voor monteurs of medewerkers\n- Een bestelomgeving voor zakelijke klanten\n- Een dashboard met de cijfers uit verschillende systemen\n- Een boekings- of reserveringssysteem`,
+        },
+        {
+          heading: "Webapplicatie, website of app?",
+          body: `| | Website | Webapplicatie | App |\n|---|---|---|---|\n| Doel | Informeren en overtuigen | Iets doen: invoeren, bekijken, beheren | Iets doen, vaak op de telefoon |\n| Inloggen | Meestal niet | Meestal wel | Vaak wel |\n| Installeren | Nee | Nee, werkt in de browser | Ja, via App Store of Google Play |\n| Werkt op | Elk apparaat | Elk apparaat | iPhone of Android, per platform |\n| Updates | Direct | Direct | Via de app store |\n\nDe grens is niet altijd scherp. Veel websites hebben een webapplicatie achter een inlogknop, en een web-app kun je ook op het beginscherm van je telefoon zetten. Twijfel je tussen een app en een webapplicatie? Lees [app laten maken: native app, web-app of PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+        },
+        {
+          heading: "Hoe werkt een webapplicatie?",
+          body: `Een webapplicatie bestaat uit drie lagen:\n\n- **De voorkant (frontend)**: wat je in de browser ziet, zoals schermen, knoppen en formulieren\n- **De achterkant (backend)**: de logica op de server, die bepaalt wie wat mag zien, berekeningen doet en koppelt met andere systemen\n- **De database**: waar alle gegevens veilig worden opgeslagen\n\nAls je iets doet in de applicatie, stuurt de browser een verzoek naar de server. Die controleert of je dat mag, haalt de gegevens op of slaat ze op, en stuurt het antwoord terug. Daardoor werken alle gebruikers altijd met dezelfde, actuele gegevens.`,
+        },
+        {
+          heading: "Standaardsoftware of een webapplicatie op maat?",
+          body: `Voor de meeste taken bestaat er al software die je per maand kunt huren. Dat is vaak een prima begin. Een webapplicatie op maat wordt interessant als:\n\n- Je team om het pakket heen werkt, met spreadsheets en dubbel invoerwerk\n- Je gegevens uit meerdere systemen op één plek wilt hebben\n- Je klanten iets wilt bieden wat een standaardpakket niet kan\n- De licentiekosten per gebruiker hard oplopen naarmate je groeit\n\nMaatwerk past zich aan jouw werkproces aan, in plaats van andersom. Je betaalt voor de bouw, en daarna voor hosting en onderhoud, maar niet per gebruiker.`,
+        },
+        {
+          heading: "Waar let je op bij het laten maken?",
+          body: `- **Begin klein**: bouw eerst de onderdelen die direct tijd besparen, en breid daarna uit\n- **Veiligheid**: iedere gebruiker ziet alleen wat hij mag zien, en gegevens zijn goed beveiligd volgens de AVG\n- **Gebruiksgemak**: een applicatie die niemand graag gebruikt, levert niets op\n- **Mobiel en toegankelijk**: hij werkt op elk scherm en voor iedereen\n- **Onderhoud**: spreek vooraf af wie de applicatie na de lancering bijhoudt\n\nWil je weten wat een webapplicatie voor jouw bedrijf kan doen? Lees meer bij [webapplicatie laten maken](/webapplicatie-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek.`,
+        },
+      ],
+    },
+    en: {
+      category: "Web applications",
+      imageAlt: "A web application with a dashboard on a laptop",
+      title: "What is a web application? Meaning and examples",
+      metaDescription:
+        "What is a web application? The meaning in plain language, well-known examples, the difference from a website and an app, and when to have one built.",
+      excerpt:
+        "You use them every day, often without knowing: web applications. What exactly are they, how do they differ from a website or an app, and when is a custom web application worth it?",
+      sections: [
+        {
+          heading: "Short answer",
+          body: `A **web application** (or web app) is software you use through the browser. You don't install anything: you open an address, log in and get to work. Unlike an ordinary website, you actually do something with it: enter, look up, edit or share data.\n\nWebmail, online banking and working together on documents online are all web applications. They work on any device with a browser, and an update is immediately available to everyone.`,
+        },
+        {
+          heading: "Examples of web applications",
+          body: `Well-known web applications you probably use yourself:\n\n- **Webmail**, such as Gmail or Outlook in the browser\n- **Online banking** in the browser\n- **Online documents**, such as Google Docs or Microsoft 365 online\n- **Planning and collaboration**, such as Trello or an online calendar\n- **Design**, such as Canva\n\nMany businesses also have their own web applications, built for their own work:\n\n- A [client portal](/blog/wat-is-een-klantportaal) where customers find their documents and invoices\n- A planning tool for technicians or staff\n- An ordering environment for business customers\n- A dashboard with numbers from different systems\n- A booking or reservation system`,
+        },
+        {
+          heading: "Web application, website or app?",
+          body: `| | Website | Web application | App |\n|---|---|---|---|\n| Purpose | Inform and convince | Do something: enter, view, manage | Do something, often on the phone |\n| Login | Usually not | Usually yes | Often yes |\n| Installing | No | No, works in the browser | Yes, via App Store or Google Play |\n| Works on | Any device | Any device | iPhone or Android, per platform |\n| Updates | Immediately | Immediately | Via the app store |\n\nThe line isn't always sharp. Many websites have a web application behind a login button, and you can add a web app to your phone's home screen too. Torn between an app and a web application? Read [Building an app: native app, web app or PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+        },
+        {
+          heading: "How does a web application work?",
+          body: `A web application consists of three layers:\n\n- **The front end**: what you see in the browser, such as screens, buttons and forms\n- **The back end**: the logic on the server, which decides who may see what, does calculations and connects to other systems\n- **The database**: where all data is stored securely\n\nWhen you do something in the application, the browser sends a request to the server. The server checks whether you're allowed, fetches or stores the data, and sends the answer back. That way all users always work with the same, up-to-date data.`,
+        },
+        {
+          heading: "Off-the-shelf software or a custom web application?",
+          body: `For most tasks there's already software you can rent per month. That's often a fine start. A custom web application becomes interesting when:\n\n- Your team works around the package, with spreadsheets and duplicate data entry\n- You want data from several systems in one place\n- You want to offer customers something a standard package can't\n- Licence costs per user rise steeply as you grow\n\nCustom software adapts to your process, instead of the other way round. You pay for the build, and then for hosting and maintenance, but not per user.`,
+        },
+        {
+          heading: "What to look out for when having one built",
+          body: `- **Start small**: first build the parts that save time right away, then expand\n- **Security**: every user only sees what they're allowed to, and data is properly secured under the GDPR\n- **Ease of use**: an application nobody likes using delivers nothing\n- **Mobile and accessible**: it works on every screen and for everyone\n- **Maintenance**: agree up front who looks after the application after launch\n\nWant to know what a web application could do for your business? Read more on [web application development](/webapplicatie-laten-maken), or [get in touch](/contact) for a no-obligation call.`,
+        },
+      ],
+    },
+  },
+  {
     slug: "app-laten-maken-of-webapplicatie",
     publishedAt: "2026-12-11",
     readingTime: 8,

@@ -232,7 +232,7 @@ const pageData = [
         },
         {
           heading: "Website of webapplicatie: wat is het verschil?",
-          body: `Een website vertelt bezoekers wie je bent en wat je doet; meestal is het doel dat ze contact opnemen. Een webapplicatie is gereedschap: gebruikers loggen in, voeren gegevens in en halen informatie op. Denk aan een klantportaal, een boekingssysteem of een intern dashboard.\n\nDe twee gaan goed samen. Veel bedrijven beginnen met een [website op maat](/website-laten-maken) en voegen later een portaal of tool toe voor hun klanten of hun eigen team.\n\nTwijfel je tussen een app uit de App Store en een webapplicatie? Lees [app laten maken: native app, web-app of PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+          body: `Een website vertelt bezoekers wie je bent en wat je doet; meestal is het doel dat ze contact opnemen. Een webapplicatie is gereedschap: gebruikers loggen in, voeren gegevens in en halen informatie op. Denk aan een klantportaal, een boekingssysteem of een intern dashboard. Meer voorbeelden lees je in [wat is een webapplicatie?](/blog/wat-is-een-webapplicatie)\n\nDe twee gaan goed samen. Veel bedrijven beginnen met een [website op maat](/website-laten-maken) en voegen later een portaal of tool toe voor hun klanten of hun eigen team.\n\nTwijfel je tussen een app uit de App Store en een webapplicatie? Lees [app laten maken: native app, web-app of PWA?](/blog/app-laten-maken-of-webapplicatie)`,
         },
         {
           heading: "Welke webapplicaties laten ondernemers maken?",
@@ -323,7 +323,7 @@ const pageData = [
         },
         {
           heading: "Website or web application: what's the difference?",
-          body: `A website tells visitors who you are and what you do; usually the goal is for them to get in touch. A web application is a tool: users log in, enter data and retrieve information. Think of a client portal, a booking system or an internal dashboard.\n\nThe two work well together. Many businesses start with a [custom website](/website-laten-maken) and later add a portal or tool for their customers or their own team.\n\nTorn between an App Store app and a web application? Read [Building an app: native app, web app or PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+          body: `A website tells visitors who you are and what you do; usually the goal is for them to get in touch. A web application is a tool: users log in, enter data and retrieve information. Think of a client portal, a booking system or an internal dashboard. More examples in [what is a web application?](/blog/wat-is-een-webapplicatie)\n\nThe two work well together. Many businesses start with a [custom website](/website-laten-maken) and later add a portal or tool for their customers or their own team.\n\nTorn between an App Store app and a web application? Read [Building an app: native app, web app or PWA?](/blog/app-laten-maken-of-webapplicatie)`,
         },
         {
           heading: "Which web applications do businesses have built?",
@@ -670,10 +670,10 @@ const pageData = [
   },
   {
     slug: "prijzen",
-    updatedAt: "2026-11-05", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "pricing",
     blocks: ["pricing", "sections", "faq", "related"],
-    sectionIcons: ["compare", "sliders", "cycle", "scales"],
+    sectionIcons: ["compare", "calculator", "sliders", "cycle", "scales"],
     nl: {
       breadcrumb: "Prijzen",
       metaTitle: "Wat kost een website laten maken? | BlueStar Development",
@@ -698,6 +698,10 @@ const pageData = [
         {
           heading: "Basiswebsite of website op maat?",
           body: `Het verschil zit in wat je website moet doen. Wil je vooral online te vinden zijn met je gegevens, dan volstaat een basiswebsite. Moet je site klanten binnenhalen, dan kies je een website op maat.\n\n| | Basiswebsite | Website op maat |\n|---|---|---|\n| Prijs | Vanaf €495, eenmalig | In overleg, offerte op maat |\n| Pagina's | Eén pagina (one-pager) | Zoveel als je nodig hebt |\n| Ontwerp | Eenvoudig, in je huisstijl | Uniek ontwerp rond jouw merk |\n| Vindbaar in Google | Niet geoptimaliseerd | Geoptimaliseerd voor zoekmachines |\n| Support na lancering | Niet inbegrepen | 30 dagen inbegrepen |\n| Doorlooptijd | Kort traject | 4 tot 8 weken |`,
+        },
+        {
+          heading: "Wat kost een website gemiddeld?",
+          body: `Wat je betaalt, hangt vooral af van wie de site bouwt. Ruwe indicaties van gangbare prijzen in Nederland, exclusief btw:\n\n| Aanbieder | Eenmalig | Past bij |\n|---|---|---|\n| Websitebouwer, zelf bouwen | Geen bouwkosten, wel een abonnement van ongeveer €10 tot €35 per maand | Een eenvoudige site, als je zelf tijd hebt |\n| Freelancer met een template | Ongeveer €500 tot €2.500 | Een eenvoudige site met een paar pagina's |\n| Webbureau, maatwerk | Ongeveer €3.000 tot €15.000 of meer | Een site met eigen ontwerp, meer pagina's en functies |\n\nBij ons begint een basiswebsite bij €495. Voor een website op maat krijg je na een kort gesprek een offerte. Naast de bouw betaal je doorlopende kosten voor domein, hosting en onderhoud. Die staan op een rij in [wat kost een website per jaar](/blog/wat-kost-een-website-per-jaar).`,
         },
         {
           heading: "Wat bepaalt de prijs van een website?",
@@ -771,6 +775,10 @@ const pageData = [
         {
           heading: "Basic website or custom website?",
           body: `The difference lies in what your website needs to do. If you mainly want to be findable online with your details, a basic website is enough. If your site needs to bring in customers, choose a custom website.\n\n| | Basic website | Custom website |\n|---|---|---|\n| Price | From €495, one-off | By arrangement, custom quote |\n| Pages | One page (one-pager) | As many as you need |\n| Design | Simple, in your brand style | Unique design around your brand |\n| Findable in Google | Not optimised | Search engine optimised |\n| Support after launch | Not included | 30 days included |\n| Turnaround | Short project | 4 to 8 weeks |`,
+        },
+        {
+          heading: "What does a website cost on average?",
+          body: `What you pay mainly depends on who builds the site. Rough indications of common prices in the Netherlands, excluding VAT:\n\n| Provider | One-off | Suits |\n|---|---|---|\n| Website builder, build it yourself | No build costs, but a subscription of roughly €10 to €35 per month | A simple site, if you have time yourself |\n| Freelancer with a template | Roughly €500 to €2,500 | A simple site with a few pages |\n| Web agency, custom | Roughly €3,000 to €15,000 or more | A site with its own design, more pages and features |\n\nWith us a basic website starts at €495. For a custom website you get a quote after a short call. On top of the build you pay recurring costs for domain, hosting and maintenance. They're listed in [what a website costs per year](/blog/wat-kost-een-website-per-jaar).`,
         },
         {
           heading: "What determines the price of a website?",
