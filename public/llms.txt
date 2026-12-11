@@ -35,6 +35,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 
 - [Website laten maken](https://bluestardevelopment.nl/website-laten-maken): website op maat, prijs in overleg, meestal binnen 4 tot 8 weken live. Een eenvoudige basiswebsite (one-pager) kan vanaf €495 (excl. btw).
 - [Webapplicatie laten maken](https://bluestardevelopment.nl/webapplicatie-laten-maken): klantportalen, planningstools en interne dashboards, offerte na een scopinggesprek.
+- [Klantportaal laten maken](https://bluestardevelopment.nl/klantportaal-laten-maken): een beveiligd klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken, offerte na een scopinggesprek.
 - [Website onderhoud en hosting](https://bluestardevelopment.nl/website-onderhoud): onderhoud vanaf €49 per maand (excl. btw), hosting met SSL en dagelijkse back-ups.
 - [Prijzen](https://bluestardevelopment.nl/prijzen): alle pakketten en wat de prijs van een website bepaalt.
 

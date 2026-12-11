@@ -65,7 +65,7 @@ function getMetaForUrl(url) {
               description: post.metaDescription,
               image: `${BASE}${post.image}`,
               datePublished: post.publishedAt,
-              dateModified: post.publishedAt,
+              dateModified: post.updatedAt,
               author: {
                 '@type': 'Person',
                 '@id': `${BASE}/over-ons#gurpreet-singh`,
@@ -244,11 +244,11 @@ function injectMeta(html, meta) {
 function generateSitemap() {
   const posts = getLocalizedPosts('nl')
   // Het blogoverzicht verandert als er een artikel bijkomt.
-  const latestPost = posts.map(p => p.publishedAt).sort().at(-1)
+  const latestPost = posts.map(p => p.updatedAt).sort().at(-1)
 
   const postUrls = posts.map(p => `  <url>
     <loc>${BASE}/blog/${p.slug}</loc>
-    <lastmod>${p.publishedAt}</lastmod>
+    <lastmod>${p.updatedAt}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`).join('\n')

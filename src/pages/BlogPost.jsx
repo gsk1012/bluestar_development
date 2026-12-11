@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
-import { getLocalizedPostBySlug, getLocalizedPosts, postMetaTitle } from "../data/posts";
+import { getLocalizedPostBySlug, getRelatedPosts, postMetaTitle } from "../data/posts";
 import { useLanguage } from "../i18n/LanguageContext";
 import NotFoundPage from "./NotFoundPage";
 import Navbar from "../components/Navbar";
@@ -78,7 +78,7 @@ export default function BlogPost({ slug: slugProp }) {
             description: post.imageAlt,
           },
           datePublished: post.publishedAt,
-          dateModified: post.publishedAt,
+          dateModified: post.updatedAt,
           author: { '@type': 'Person', '@id': `${BASE}/over-ons#gurpreet-singh`, name: 'Gurpreet Singh', url: `${BASE}/over-ons` },
           publisher: {
             '@type': 'Organization',
@@ -116,7 +116,7 @@ export default function BlogPost({ slug: slugProp }) {
 
   if (!post) return <NotFoundPage />;
 
-  const otherPosts = getLocalizedPosts(lang).filter((p) => p.slug !== slug).slice(0, 2);
+  const otherPosts = getRelatedPosts(post, lang);
 
   return (
     <>
@@ -139,7 +139,19 @@ export default function BlogPost({ slug: slugProp }) {
                   month: "long",
                   year: "numeric",
                 })}
-              </time>{" "}
+              </time>
+              {post.updatedAt !== post.publishedAt && (
+                <>
+                  {" "}· {t.servicePage.updated}{" "}
+                  <time dateTime={post.updatedAt}>
+                    {new Date(post.updatedAt).toLocaleDateString(lang === "en" ? "en-GB" : "nl-NL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                </>
+              )}{" "}
               · {post.readingTime} {b.readingTime} · {b.by}{" "}
               <Link to="/over-ons" className="font-semibold text-ink underline-offset-4 hover:text-brand hover:underline">
                 Gurpreet Singh

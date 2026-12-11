@@ -16,6 +16,7 @@ import {
   Signpost,
   SlidersHorizontal,
   Tag,
+  UserCircle,
   UsersThree,
   Wrench,
 } from "@phosphor-icons/react";
@@ -36,7 +37,7 @@ import PageIntro from "../components/PageIntro";
 import Prose from "../components/Prose";
 import usePageMeta from "../lib/usePageMeta";
 
-const ICONS = { website: Browser, webapp: Code, maintenance: Wrench, pricing: Tag };
+const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance: Wrench, pricing: Tag };
 
 /*
  * Eén sjabloon voor alle dienstpagina's. De inhoud komt uit
@@ -230,7 +231,7 @@ function Related({ page, lang, ui }) {
     <section className="section">
       <div className="wrap">
         <Heading parts={ui.relatedHeading} />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {others.map((p) => {
             const Icon = ICONS[p.icon];
             return (

@@ -174,11 +174,11 @@ const pageData = [
   },
   {
     slug: "webapplicatie-laten-maken",
-    updatedAt: "2026-11-05", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "webapp",
     serviceType: "Webapplicatie laten maken",
     blocks: ["included", "sections", "process", "faq", "related"],
-    sectionIcons: ["signpost", "compare", "calculator"],
+    sectionIcons: ["signpost", "compare", "sliders", "shield", "calculator"],
     nl: {
       breadcrumb: "Webapplicatie laten maken",
       metaTitle: "Webapplicatie laten maken op maat | BlueStar Development",
@@ -186,7 +186,7 @@ const pageData = [
         "Webapplicatie laten maken die past bij jouw werkproces: klantportalen, planningstools en interne dashboards. Maatwerk in de browser, offerte op maat.",
       heading: ["", "Webapplicatie laten maken", " rond jouw werkproces"],
       lead:
-        "Loopt je bedrijf vast in spreadsheets, losse mails en handwerk? Een webapplicatie op maat brengt dat samen in één overzichtelijk systeem dat je team en je klanten gewoon in de browser gebruiken. We bouwen wat jouw proces nodig heeft, zonder overbodige functies.",
+        "Loopt je bedrijf vast in spreadsheets, losse mails en handwerk? Een webapplicatie op maat brengt dat samen in één overzichtelijk systeem dat je team en je klanten gewoon in de browser gebruiken. We bouwen wat jouw proces nodig heeft, zonder overbodige functies, voor ondernemers in Amsterdam en de rest van Nederland.",
       intent: "Ik wil graag een webapplicatie laten maken.",
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
@@ -232,7 +232,15 @@ const pageData = [
         },
         {
           heading: "Website of webapplicatie: wat is het verschil?",
-          body: `Een website vertelt bezoekers wie je bent en wat je doet; meestal is het doel dat ze contact opnemen. Een webapplicatie is gereedschap: gebruikers loggen in, voeren gegevens in en halen informatie op. Denk aan een klantportaal, een boekingssysteem of een intern dashboard.\n\nDe twee gaan goed samen. Veel bedrijven beginnen met een [website op maat](/website-laten-maken) en voegen later een portaal of tool toe voor hun klanten of hun eigen team.`,
+          body: `Een website vertelt bezoekers wie je bent en wat je doet; meestal is het doel dat ze contact opnemen. Een webapplicatie is gereedschap: gebruikers loggen in, voeren gegevens in en halen informatie op. Denk aan een klantportaal, een boekingssysteem of een intern dashboard.\n\nDe twee gaan goed samen. Veel bedrijven beginnen met een [website op maat](/website-laten-maken) en voegen later een portaal of tool toe voor hun klanten of hun eigen team.\n\nTwijfel je tussen een app uit de App Store en een webapplicatie? Lees [app laten maken: native app, web-app of PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+        },
+        {
+          heading: "Welke webapplicaties laten ondernemers maken?",
+          body: `De meeste webapplicaties die we bouwen, vallen in een van deze groepen:\n\n- **Klantportalen**: klanten loggen in en vinden zelf hun documenten, facturen en de status van hun opdracht. Lees meer bij [klantportaal laten maken](/klantportaal-laten-maken)\n- **Planning en roosters**: afspraken, diensten of projecten op één plek, met meldingen als er iets verandert\n- **Bestel- en aanvraagomgevingen**: zakelijke klanten bestellen opnieuw of vragen een offerte aan, met hun eigen prijsafspraken\n- **Interne dashboards**: de cijfers uit verschillende systemen samen in één overzicht\n- **Gastenapps**: voor een vakantiepark, hotel of evenement, met informatie en reserveringen\n\nWat ze gemeen hebben: ze vervangen losse spreadsheets, mails en handwerk door één systeem dat iedereen gebruikt.`,
+        },
+        {
+          heading: "Waar let je op bij een webapplicatie-ontwikkelaar?",
+          body: `Een webapplicatie gebruik je jaren. Kijk daarom verder dan de prijs van de eerste versie:\n\n- **Begrijpt de ontwikkelaar je proces?** Goede software begint bij vragen over hoe je nu werkt, niet bij een lijst met functies\n- **Kun je klein beginnen?** Een eerste versie met de kernfuncties is sneller in gebruik en voorkomt dat je betaalt voor wat niemand gebruikt\n- **Hoe zit het met veiligheid en de AVG?** Vraag hoe inloggen, rechten en opslag van gegevens geregeld zijn\n- **Wie onderhoudt de applicatie?** Na de lancering zijn updates en beveiliging nodig. Spreek vooraf af wie dat doet\n- **Werkt het op elk apparaat en voor iedereen?** Ook op een telefoon, en toegankelijk volgens [WCAG](/blog/wcag-toegankelijkheid-website)\n\nBij ons heb je één aanspreekpunt, van het eerste gesprek tot het onderhoud na de lancering.`,
         },
         {
           heading: "Hoe komt de prijs tot stand?",
@@ -266,6 +274,16 @@ const pageData = [
             question: "Wie host en onderhoudt de applicatie?",
             answer:
               "Dat kunnen wij voor je regelen, zodat de applicatie snel, veilig en up-to-date blijft. Je hebt dan één aanspreekpunt voor de bouw en het beheer.",
+          },
+          {
+            question: "Is een webapplicatie hetzelfde als een app?",
+            answer:
+              "Bijna. Een webapplicatie werkt in de browser en hoeft niet uit een app store te komen. Gebruikers kunnen hem wel als app op hun beginscherm zetten. Alleen als je diep in de hardware van een telefoon moet, is een native app nodig. Lees meer in [app laten maken: native app, web-app of PWA?](/blog/app-laten-maken-of-webapplicatie)",
+          },
+          {
+            question: "Werken jullie ook voor bedrijven buiten Amsterdam?",
+            answer:
+              "Ja. BlueStar Development is gevestigd in Amsterdam en werkt voor ondernemers in heel Nederland.",
           },
         ],
       },
@@ -305,7 +323,15 @@ const pageData = [
         },
         {
           heading: "Website or web application: what's the difference?",
-          body: `A website tells visitors who you are and what you do; usually the goal is for them to get in touch. A web application is a tool: users log in, enter data and retrieve information. Think of a client portal, a booking system or an internal dashboard.\n\nThe two work well together. Many businesses start with a [custom website](/website-laten-maken) and later add a portal or tool for their customers or their own team.`,
+          body: `A website tells visitors who you are and what you do; usually the goal is for them to get in touch. A web application is a tool: users log in, enter data and retrieve information. Think of a client portal, a booking system or an internal dashboard.\n\nThe two work well together. Many businesses start with a [custom website](/website-laten-maken) and later add a portal or tool for their customers or their own team.\n\nTorn between an App Store app and a web application? Read [Building an app: native app, web app or PWA?](/blog/app-laten-maken-of-webapplicatie)`,
+        },
+        {
+          heading: "Which web applications do businesses have built?",
+          body: `Most web applications we build fall into one of these groups:\n\n- **Client portals**: customers log in and find their own documents, invoices and job status. Read more on [client portal development](/klantportaal-laten-maken)\n- **Planning and scheduling**: appointments, shifts or projects in one place, with notifications when something changes\n- **Ordering and request environments**: business customers reorder or request a quote, with their own price agreements\n- **Internal dashboards**: numbers from different systems together in one overview\n- **Guest apps**: for a holiday park, hotel or event, with information and bookings\n\nWhat they have in common: they replace separate spreadsheets, emails and manual work with one system everyone uses.`,
+        },
+        {
+          heading: "What to look for in a web application developer",
+          body: `You'll use a web application for years. So look beyond the price of the first version:\n\n- **Does the developer understand your process?** Good software starts with questions about how you work today, not with a list of features\n- **Can you start small?** A first version with the core features is in use sooner and keeps you from paying for what nobody uses\n- **What about security and the GDPR?** Ask how login, permissions and data storage are handled\n- **Who maintains the application?** After launch, updates and security are needed. Agree up front who does that\n- **Does it work on every device and for everyone?** On a phone too, and accessible according to [WCAG](/blog/wcag-toegankelijkheid-website)\n\nWith us you have one point of contact, from the first call to maintenance after launch.`,
         },
         {
           heading: "How is the price determined?",
@@ -320,6 +346,174 @@ const pageData = [
           { question: "Does a web application work on mobile too?", answer: "Yes. A web application runs in the browser, so you use it on a computer, tablet or phone without installing anything. We build the screens to work well at every size." },
           { question: "Can the application connect to other software?", answer: "Often yes, but it depends on the software you use. Whether and how an integration is possible is something we figure out in the scoping call." },
           { question: "Who hosts and maintains the application?", answer: "We can arrange that for you, so the application stays fast, secure and up to date. You then have one point of contact for both development and management." },
+          { question: "Is a web application the same as an app?", answer: "Almost. A web application works in the browser and doesn't need to come from an app store. Users can still add it to their home screen as an app. Only if you need deep access to a phone's hardware is a native app required. Read more in [Building an app: native app, web app or PWA?](/blog/app-laten-maken-of-webapplicatie)" },
+          { question: "Do you work for businesses outside Amsterdam?", answer: "Yes. BlueStar Development is based in Amsterdam and works for businesses across the Netherlands." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "klantportaal-laten-maken",
+    updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "portal",
+    serviceType: "Klantportaal laten maken",
+    blocks: ["included", "sections", "process", "faq", "related"],
+    sectionIcons: ["signpost", "shield", "compare", "calculator"],
+    nl: {
+      breadcrumb: "Klantportaal laten maken",
+      metaTitle: "Klantportaal laten maken op maat | BlueStar Development",
+      metaDescription:
+        "Klantportaal laten maken of ontwikkelen? Een veilig klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken. Gebouwd rond jouw proces.",
+      heading: ["", "Klantportaal laten maken", " waar je klanten zelf alles vinden"],
+      lead:
+        "Beantwoord je steeds dezelfde vragen over de status van een opdracht, een factuur of een document? Met een klantportaal op maat loggen klanten in en vinden ze het zelf, op elk moment en op elk apparaat. Jij houdt tijd over voor het echte werk.",
+      intent: "Ik wil graag een klantportaal laten maken.",
+      secondary: { label: "Wat is een klantportaal?", href: "/blog/wat-is-een-klantportaal" },
+      panel: {
+        price: { from: false, value: "Op aanvraag", unit: "offerte op maat" },
+        facts: ["Offerte na een scopinggesprek", "In je eigen huisstijl", "Veilig inloggen, ook met tweestapsverificatie", "Werkt op computer, tablet en telefoon"],
+      },
+      card: { title: "Klantportaal", desc: "Een beveiligde omgeving waar klanten zelf hun gegevens en documenten vinden." },
+      included: {
+        heading: ["Wat een klantportaal ", "kan doen"],
+        lead:
+          "Elk portaal is anders, omdat elk bedrijf anders werkt. Dit zijn de onderdelen waar ondernemers het vaakst om vragen. We beginnen met wat jou nu de meeste tijd kost.",
+        items: [
+          {
+            title: "Documenten delen",
+            text: "Offertes, contracten, rapporten en tekeningen per klant op één plek, in plaats van als bijlage in de mail.",
+          },
+          {
+            title: "Status en voortgang",
+            text: "Klanten zien hoe ver hun opdracht, aanvraag of levering is, zonder te hoeven bellen.",
+          },
+          {
+            title: "Facturen en betalingen",
+            text: "Openstaande en betaalde facturen inzien, en waar dat past direct online betalen.",
+          },
+          {
+            title: "Afspraken en meldingen",
+            text: "Zelf een afspraak inplannen of een storing, vraag of wijziging doorgeven, met foto's of bijlagen.",
+          },
+          {
+            title: "Rollen en rechten",
+            text: "Meerdere mensen per klant, elk met hun eigen rechten. En een beheeromgeving voor jouw team.",
+          },
+          {
+            title: "Koppelingen",
+            text: "Waar het kan koppelen we met je boekhouding, CRM of planning, zodat gegevens vanzelf kloppen.",
+          },
+        ],
+      },
+      sections: [
+        {
+          heading: "Wanneer loont een klantportaal?",
+          body: `Een klantportaal betaalt zich terug als er veel informatie heen en weer gaat tussen jou en je klanten. Herken je een of meer van deze situaties, dan is het de moeite waard:\n\n- Je team beantwoordt dagelijks vragen over de status van een opdracht of een factuur\n- Je mailt steeds documenten rond, en klanten kunnen ze later niet meer vinden\n- Klantinformatie staat verspreid over mailboxen, mappen en spreadsheets\n- Klanten willen meer inzicht in wat je voor ze doet\n\nTwijfel je of een portaal iets voor jou is? Lees eerst [wat een klantportaal is en wat het oplevert](/blog/wat-is-een-klantportaal).`,
+        },
+        {
+          heading: "Veilig en volgens de AVG",
+          body: `In een klantportaal staan persoonsgegevens en vertrouwelijke documenten. Daarom bouwen we elk portaal met dezelfde uitgangspunten:\n\n- Elke klant ziet alleen zijn eigen gegevens, gecontroleerd op de server\n- Veilig inloggen, met tweestapsverificatie of een inloglink per mail\n- Al het verkeer versleuteld via HTTPS\n- Niet meer gegevens bewaren dan nodig\n\nHosten wij het portaal, dan sluiten we een verwerkersovereenkomst met je af.`,
+        },
+        {
+          heading: "Standaardportaal of maatwerk?",
+          body: `Veel CRM- en boekhoudpakketten hebben een ingebouwd portaal. Werk je precies zoals dat pakket het bedoelt, dan kan dat volstaan.\n\nMaatwerk is de betere keuze als je om het pakket heen werkt, als je gegevens uit meerdere systemen wilt samenbrengen, of als het portaal in je eigen huisstijl moet passen. Je betaalt dan geen licentie per gebruiker, en het portaal groeit mee met je bedrijf.`,
+        },
+        {
+          heading: "Hoe komt de prijs tot stand?",
+          body: `De prijs hangt af van het aantal functies, de koppelingen en het aantal soorten gebruikers. Daarom beginnen we met een kort scopinggesprek. Daarna krijg je een offerte op maat met een duidelijke planning.\n\nWe raden aan klein te beginnen: eerst het onderdeel dat direct de meeste vragen wegneemt, daarna uitbreiden op basis van wat je klanten echt gebruiken. Een klantportaal is een vorm van een [webapplicatie op maat](/webapplicatie-laten-maken).`,
+        },
+      ],
+      faq: {
+        heading: ["Vragen over ", "klantportalen"],
+        items: [
+          {
+            question: "Wat kost een klantportaal laten maken?",
+            answer:
+              "Dat hangt af van de functies, de koppelingen met andere systemen en het aantal soorten gebruikers. Na een kort scopinggesprek krijg je een offerte op maat, zonder verrassingen achteraf. Wil je klein beginnen, dan bouwen we eerst de onderdelen die direct het meeste opleveren.",
+          },
+          {
+            question: "Hoe lang duurt het om een klantportaal te ontwikkelen?",
+            answer:
+              "Dat verschilt per project. Na het scopinggesprek krijg je een concrete planning. Een eerste versie met een paar kernfuncties is veel sneller klaar dan een compleet portaal.",
+          },
+          {
+            question: "Moeten mijn klanten een app installeren?",
+            answer:
+              "Nee. Het portaal werkt in de browser, op computer, tablet en telefoon. Klanten kunnen het wel als app op hun beginscherm zetten.",
+          },
+          {
+            question: "Kan het portaal koppelen met mijn boekhouding of CRM?",
+            answer:
+              "Vaak wel, maar dat hangt af van de software die je gebruikt. Of en hoe een koppeling mogelijk is, zoeken we uit in het scopinggesprek.",
+          },
+          {
+            question: "Is een klantportaal veilig?",
+            answer:
+              "Ja, als het goed gebouwd is. Klanten zien alleen hun eigen gegevens, inloggen kan met tweestapsverificatie, en alle verkeer is versleuteld. We houden ons aan de AVG.",
+          },
+          {
+            question: "Wie host en onderhoudt het portaal?",
+            answer:
+              "Dat kunnen wij voor je regelen, zodat het portaal snel, veilig en up-to-date blijft. Je hebt dan één aanspreekpunt voor de bouw en het beheer.",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Client portal development",
+      metaTitle: "Custom client portal development | BlueStar Development",
+      metaDescription:
+        "A secure custom client portal where customers view their own documents, invoices and status. Built around your process, in your own branding.",
+      heading: ["", "Client portal development", " where customers find everything themselves"],
+      lead:
+        "Do you keep answering the same questions about the status of a job, an invoice or a document? With a custom client portal, customers log in and find it themselves, at any time and on any device. You keep time for the real work.",
+      intent: "I'd like to have a client portal built.",
+      secondary: { label: "What is a client portal?", href: "/blog/wat-is-een-klantportaal" },
+      panel: {
+        price: { from: false, value: "On request", unit: "custom quote" },
+        facts: ["Quote after a scoping call", "In your own branding", "Secure login, including two-factor authentication", "Works on computer, tablet and phone"],
+      },
+      card: { title: "Client portal", desc: "A secure environment where customers find their own details and documents." },
+      included: {
+        heading: ["What a client portal ", "can do"],
+        lead:
+          "Every portal is different, because every business works differently. These are the parts business owners ask for most. We start with what costs you the most time today.",
+        items: [
+          { title: "Sharing documents", text: "Quotes, contracts, reports and drawings per customer in one place, instead of as email attachments." },
+          { title: "Status and progress", text: "Customers see how far along their job, request or delivery is, without calling." },
+          { title: "Invoices and payments", text: "View open and paid invoices, and pay online where that fits." },
+          { title: "Appointments and requests", text: "Book an appointment or report a fault, question or change, with photos or attachments." },
+          { title: "Roles and permissions", text: "Several people per customer, each with their own rights. And an admin area for your team." },
+          { title: "Integrations", text: "Where possible we connect to your accounting, CRM or planning, so data stays correct by itself." },
+        ],
+      },
+      sections: [
+        {
+          heading: "When does a client portal pay off?",
+          body: `A client portal pays for itself when a lot of information goes back and forth between you and your customers. If you recognise one or more of these situations, it's worth it:\n\n- Your team answers questions about the status of a job or invoice every day\n- You keep emailing documents around, and customers can't find them later\n- Customer information is scattered across inboxes, folders and spreadsheets\n- Customers want more insight into what you do for them\n\nNot sure whether a portal is for you? First read [what a client portal is and what it delivers](/blog/wat-is-een-klantportaal).`,
+        },
+        {
+          heading: "Secure and GDPR-compliant",
+          body: `A client portal holds personal data and confidential documents. That's why we build every portal on the same principles:\n\n- Every customer only sees their own data, checked on the server\n- Secure login, with two-factor authentication or a login link by email\n- All traffic encrypted via HTTPS\n- No more data stored than needed\n\nIf we host the portal, we sign a data processing agreement with you.`,
+        },
+        {
+          heading: "Off-the-shelf or custom?",
+          body: `Many CRM and accounting packages include a portal. If you work exactly the way that package intends, it may be enough.\n\nCustom is the better choice if you work around the package, want to bring data from several systems together, or need the portal to match your own branding. You don't pay a licence per user, and the portal grows with your business.`,
+        },
+        {
+          heading: "How is the price determined?",
+          body: `The price depends on the number of features, the integrations and the kinds of users. That's why we start with a short scoping call. After that you get a custom quote with a clear schedule.\n\nWe recommend starting small: first the part that removes the most questions right away, then expanding based on what your customers actually use. A client portal is a kind of [custom web application](/webapplicatie-laten-maken).`,
+        },
+      ],
+      faq: {
+        heading: ["Questions about ", "client portals"],
+        items: [
+          { question: "What does a client portal cost?", answer: "That depends on the features, integrations with other systems and the kinds of users. After a short scoping call you get a custom quote, with no surprises afterwards. If you want to start small, we first build the parts that deliver the most right away." },
+          { question: "How long does it take to build a client portal?", answer: "That varies per project. After the scoping call you get a concrete schedule. A first version with a few core features is ready much sooner than a complete portal." },
+          { question: "Do my customers need to install an app?", answer: "No. The portal works in the browser, on computer, tablet and phone. Customers can add it to their home screen as an app if they like." },
+          { question: "Can the portal connect to my accounting or CRM?", answer: "Often, yes, but it depends on the software you use. Whether and how an integration is possible is something we work out in the scoping call." },
+          { question: "Is a client portal secure?", answer: "Yes, if it's built well. Customers only see their own data, login can use two-factor authentication, and all traffic is encrypted. We comply with the GDPR." },
+          { question: "Who hosts and maintains the portal?", answer: "We can arrange that for you, so the portal stays fast, secure and up to date. You then have one point of contact for both the build and the management." },
         ],
       },
     },

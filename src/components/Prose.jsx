@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { Check } from "@phosphor-icons/react";
+import { inline } from "./inline";
 
 /*
  * Lopende tekst uit de data-bestanden. Alinea's worden gescheiden door een
@@ -7,26 +7,6 @@ import { Check } from "@phosphor-icons/react";
  * "|" beginnen een tabel (eerste rij = kop, tweede rij = scheiding), en **vet**
  * en [tekst](/pad) werken inline. Interne paden worden een router-link.
  */
-
-function inline(text, dark = false) {
-  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
-    const bold = part.match(/^\*\*(.+)\*\*$/);
-    if (bold) return <strong key={i} className={`font-semibold ${dark ? "text-white" : "text-ink"}`}>{bold[1]}</strong>;
-    const link = part.match(/^\[(.+)\]\((.+)\)$/);
-    if (link) {
-      const [, label, href] = link;
-      const cls = dark ? "text-link !text-white" : "text-link";
-      if (href.startsWith("/")) return <Link key={i} to={href} className={cls}>{label}</Link>;
-      const external = /^https?:/.test(href);
-      return (
-        <a key={i} href={href} className={cls} {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
-          {label}
-        </a>
-      );
-    }
-    return part;
-  });
-}
 
 // Een vergelijkingstabel. Tabellen zijn voor AI-zoekmachines het makkelijkst
 // te citeren. Op een telefoon past een tabel met drie kolommen niet, daar wordt
@@ -141,6 +121,30 @@ export default function Prose({ body, dark = false, plain = false }) {
                 </li>
               ))}
             </ul>
+          );
+        }
+        // Stappenplan: elke regel begint met "1. ", "2. ", … (minstens twee regels,
+        // zodat losse genummerde alinea's, zoals in de voorwaarden, alinea's blijven).
+        if (lines.length > 1 && lines.every((l) => /^\d+\. /.test(l))) {
+          return (
+            <ol key={i} className="flex flex-col gap-3">
+              {lines.map((l) => {
+                const [, n, text] = l.match(/^(\d+)\. (.*)$/);
+                return (
+                  <li key={l} className="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-[0.2rem] flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-semibold ${
+                        dark ? "bg-white text-brand" : "bg-brand text-white"
+                      }`}
+                    >
+                      {n}
+                    </span>
+                    <span>{inline(text, dark)}</span>
+                  </li>
+                );
+              })}
+            </ol>
           );
         }
         return <p key={i}>{inline(block, dark)}</p>;

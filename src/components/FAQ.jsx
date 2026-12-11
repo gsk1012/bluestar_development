@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CaretDown } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import Heading from "./Heading";
+import { inline } from "./inline";
 
 // useLayoutEffect waarschuwt tijdens de prerender; op de server is er niets te meten.
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -70,7 +71,7 @@ function FAQItem({ item, index, open, onToggle }) {
         className="overflow-hidden"
         style={{ height: open ? "auto" : 0 }}
       >
-        <p className="max-w-[60ch] px-6 pb-6 text-ink-soft sm:px-7">{item.answer}</p>
+        <p className="max-w-[60ch] px-6 pb-6 text-ink-soft sm:px-7">{inline(item.answer)}</p>
       </div>
     </div>
   );

@@ -13,6 +13,7 @@
   "rewrites": [
     { "source": "/website-laten-maken", "destination": "/website-laten-maken/index.html" },
     { "source": "/webapplicatie-laten-maken", "destination": "/webapplicatie-laten-maken/index.html" },
+    { "source": "/klantportaal-laten-maken", "destination": "/klantportaal-laten-maken/index.html" },
     { "source": "/website-onderhoud", "destination": "/website-onderhoud/index.html" },
     { "source": "/prijzen", "destination": "/prijzen/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
