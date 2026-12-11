@@ -357,6 +357,12 @@ const nl = {
       { label: "Contact", href: "/contact", external: true },
     ],
   },
+  messageTab: {
+    label: "Stuur ons een WhatsApp",
+    short: "WhatsApp",
+    aria: "Stuur ons een WhatsApp (opent WhatsApp in een nieuw venster)",
+    prefill: "Hoi BlueStar Development, ik heb een vraag:",
+  },
   cookie: {
     bannerText:
       "We gebruiken cookies om de website goed te laten werken en uw ervaring te verbeteren. Lees ons",

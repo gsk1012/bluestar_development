@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "re
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import CookieBanner from "./components/CookieBanner";
+import MessageTab from "./components/MessageTab";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 
@@ -224,6 +225,7 @@ function App() {
         </Routes>
       </Suspense>
       {/* Op elke pagina, zodat het cookie-icoon en de voorkeuren overal bereikbaar zijn. */}
+      <MessageTab />
       <CookieBanner />
       <Analytics />
     </BrowserRouter>

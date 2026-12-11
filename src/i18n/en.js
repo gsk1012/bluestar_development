@@ -352,6 +352,12 @@ const en = {
       { label: "Contact", href: "/contact", external: true },
     ],
   },
+  messageTab: {
+    label: "Message us on WhatsApp",
+    short: "WhatsApp",
+    aria: "Message us on WhatsApp (opens WhatsApp in a new window)",
+    prefill: "Hi BlueStar Development, I have a question:",
+  },
   cookie: {
     bannerText:
       "We use cookies to keep the website running properly and to improve your experience. Read our",
