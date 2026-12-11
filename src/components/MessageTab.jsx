@@ -3,23 +3,10 @@ import { useLocation } from "react-router-dom";
 import { WhatsappLogo } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { PHONE } from "../data/sitePages";
+import { isDarkAt } from "../lib/isDarkAt";
 
 // Internationaal formaat zonder plus of nul: 0686477249 → 31686477249.
 const WHATSAPP_NUMBER = `31${PHONE.tel.slice(1)}`;
-
-// Ligt het tabblad op een donker vlak (de indigo hero, de skyline-koppen)?
-// Dan wordt het wit, anders lost indigo op indigo op. We nemen de eerste
-// ondoorzichtige achtergrond onder het punt, het tabblad zelf niet meegerekend.
-function isDarkAt(x, y) {
-  for (const el of document.elementsFromPoint(x, y)) {
-    if (el.closest(".message-tab")) continue;
-    const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
-    if (!m || (m.length === 4 && +m[3] === 0)) continue;
-    const [r, g, b] = m.map(Number);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140;
-  }
-  return false;
-}
 
 // Een tabblad aan de linkerrand, op elke pagina zodra je voorbij de hero bent, dat een WhatsApp-gesprek
 // opent met een voorgeschreven eerste zin. Het zit in het midden van de rand,
@@ -37,7 +24,8 @@ export default function MessageTab() {
       // De hero blijft schoon: pas als de bezoeker verder scrolt, schuift het
       // tabblad binnen (en terug naar boven weer weg).
       setEntered(window.scrollY > window.innerHeight * 0.6);
-      setOnDark(isDarkAt(8, window.innerHeight / 2));
+      // Op een donker vlak (de indigo hero) wordt het tabblad wit.
+      setOnDark(isDarkAt(8, window.innerHeight / 2, ".message-tab"));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);

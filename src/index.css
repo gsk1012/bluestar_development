@@ -43,9 +43,11 @@
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-gap: clamp(4.5rem, 9vw, 7.5rem);
-  /* Hoogte van de zwevende balk plus de ruimte erboven: alles wat onder de
-     balk moet beginnen (hero, blogpagina's, scroll-ankers) rekent hiermee. */
-  --header-height: 5.5rem;
+  /* Hoogte van de vaste balk: alles wat onder de balk moet beginnen (hero,
+     blogpagina's, scroll-ankers) rekent hiermee. */
+  --nav-bar: 4.75rem;
+  --nav-top: 2rem;
+  --header-height: calc(var(--nav-bar) + var(--nav-top));
 }
 
 html {
@@ -251,9 +253,14 @@ h3 {
   color: var(--color-brand);
 }
 
-.brand--inverse .brand__icon {
-  padding: 0.3rem 0.4rem;
-  background: #fff;
+.brand__icon img {
+  transition: filter 250ms var(--ease-out);
+}
+
+/* Op indigo wordt het beeldmerk egaal wit: zelfde maat, geen blok erachter,
+   zodat het logo niet verspringt als de balk van kleur wisselt. */
+.brand--inverse .brand__icon img {
+  filter: brightness(0) invert(1);
 }
 
 .brand--inverse .brand__text,
@@ -263,23 +270,235 @@ h3 {
 
 /* ── Koptekst ────────────────────────────────────────────────────────────── */
 
-.site-nav__pill {
+.site-header {
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-speed: 550ms;
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  /* Alles met dezelfde duur en curve, zodat schuiven, krimpen en de witte
+     achtergrond als één beweging voelen. */
+  transition:
+    background-color var(--nav-speed) var(--nav-ease),
+    border-color var(--nav-speed) var(--nav-ease),
+    box-shadow var(--nav-speed) var(--nav-ease);
+}
+
+/* Bovenaan hangt de balk wat lager. Dat doet een transform (vloeiend, geen
+   herberekening van de layout) op de nav, niet op de header: een transform
+   op de header zou het volschermmenu erin mee laten verschuiven. */
+.site-nav {
+  transform: translateY(var(--nav-top));
+  transition: transform var(--nav-speed) var(--nav-ease);
+}
+
+.site-header.is-solid {
+  background: var(--color-ground);
+  border-bottom-color: var(--color-line);
+  box-shadow: 0 10px 30px -24px rgb(54 54 54 / 0.35);
+}
+
+.site-header.is-solid .site-nav {
+  transform: none;
+}
+
+/* Na scrollen: een ruime witte balk van 90px. */
+.site-header.is-solid .site-nav__bar {
+  height: 5.625rem;
+}
+
+@media (max-width: 1023px) {
+  .site-header.is-solid .site-nav__bar {
+    height: var(--nav-bar);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-nav,
+  .site-nav__bar {
+    transition: none;
+  }
+}
+
+/* Mobiel: de ruime versie, bovenaan en na scrollen even hoog. De lucht
+   erboven is hier padding (geen transform), zodat de witte achtergrond na
+   scrollen het hele vlak bedekt en er niets verschuift of krimpt. */
+@media (max-width: 1023px) {
+  :root {
+    --nav-bar: 4.25rem;
+    --nav-top: 1rem;
+  }
+
+  .site-header {
+    padding-top: var(--nav-top);
+  }
+
+  .site-nav,
+  .site-header.is-solid .site-nav {
+    transform: none;
+  }
+}
+
+.site-nav__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  height: 4.25rem;
-  padding: 0 0.625rem 0 1.375rem;
-  border-radius: 999px;
-  background: var(--color-ground);
-  box-shadow: var(--shadow-lift);
+  height: var(--nav-bar);
+  transition: height var(--nav-speed) var(--nav-ease);
 }
 
-@media (max-width: 640px) {
-  .site-nav__pill {
-    height: 3.75rem;
-    padding: 0 0.5rem 0 1rem;
+/* Brede schermen: logo links, links precies in het midden, knoppen rechts.
+   De buitenkolommen zijn even breed, dus het midden is echt het midden.
+   Smaller past dat niet; dan verdelen de drie groepen de ruimte gewoon. */
+@media (min-width: 1360px) {
+  .site-nav__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
   }
+
+  .site-nav__bar > .brand {
+    justify-self: start;
+  }
+}
+
+/* Taalkeuze: een knop met wereldbol en een klein wit menu eronder. */
+.lang-menu {
+  position: relative;
+}
+
+.lang-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition:
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+.lang-menu__button:hover,
+.lang-menu.is-open .lang-menu__button {
+  color: var(--color-brand);
+  background: rgb(64 56 245 / 0.07);
+}
+
+.lang-menu__caret {
+  transition: transform 250ms var(--ease-out);
+}
+
+.lang-menu.is-open .lang-menu__caret {
+  transform: rotate(180deg);
+}
+
+.site-header.is-dark .lang-menu__button {
+  color: #fff;
+}
+
+.site-header.is-dark .lang-menu__button:hover,
+.site-header.is-dark .lang-menu.is-open .lang-menu__button {
+  color: #fff;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.lang-menu__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.lang-menu__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 12rem;
+  padding: 0.375rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-ground);
+  box-shadow: var(--shadow-lift);
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.97);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0s linear 180ms;
+}
+
+.lang-menu.is-open .lang-menu__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s;
+}
+
+.lang-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-align: left;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.lang-menu__item:hover,
+.lang-menu__item:focus-visible {
+  background: var(--color-bone);
+  outline: none;
+}
+
+.lang-menu__code {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.lang-menu__check {
+  color: var(--color-brand);
+  visibility: hidden;
+}
+
+.lang-menu__item[aria-checked="true"] {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.lang-menu__item[aria-checked="true"] .lang-menu__check {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-menu__panel,
+  .lang-menu__caret {
+    transition: none;
+  }
+}
+
+/* Taalknop en knop even hoog, zodat de rechterkant één lijn is. */
+.site-nav__bar .btn {
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
 }
 
 .nav-link {
@@ -301,12 +520,12 @@ h3 {
     padding-inline: 0.5rem;
   }
 
-  .site-nav__pill .btn {
+  .site-nav__bar .btn {
     padding-inline: 1rem;
   }
 }
 
-/* De streep loopt tegen de onderrand van de balk, niet vlak onder de letters. */
+/* De streep hangt vlak onder de tekst, niet tegen de onderrand. */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -324,8 +543,29 @@ h3 {
   color: var(--color-brand);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* De pagina waar je bent: indigo met de streep er vast onder. */
+.nav-link[aria-current="page"] {
+  color: var(--color-brand);
+}
+
+/* Transparant op indigo: witte links en een witte streep. */
+.site-header.is-dark .nav-link,
+.site-header.is-dark .nav-link:hover {
+  color: #fff;
+}
+
+.site-header.is-dark .nav-link::after {
+  background: #fff;
+}
+
+.brand__text,
+.brand__sub {
+  transition: color 250ms var(--ease-out);
 }
 
 .mobile-nav {
