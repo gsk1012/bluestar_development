@@ -8,3 +8,6 @@ dist/
 qa-*.mjs
 qa-*.png
 docs/superpowers/
+
+# Superpowers werkbestanden (brainstorm-server, screenshots)
+.superpowers/
