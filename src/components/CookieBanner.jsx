@@ -60,37 +60,29 @@ export default function CookieBanner() {
   const { t } = useLanguage();
   const ck = t.cookie;
 
-  const [phase, setPhase] = useState("hidden");
-  const [hasConsent, setHasConsent] = useState(false);
+  // Opgeslagen keuze meteen bij de eerste render lezen (alleen in de browser;
+  // de prerender op de server toont nooit een banner). main.jsx gebruikt
+  // createRoot, dus er is geen hydratie die hiermee kan botsen.
+  const [stored] = useState(() => (typeof window === "undefined" ? undefined : loadConsent()));
+  const [phase, setPhase] = useState(stored === null ? "banner" : "hidden");
+  const [hasConsent, setHasConsent] = useState(Boolean(stored));
   const [prefs, setPrefs] = useState({
     necessary: true,
-    functional: false,
-    analytics: false,
-    marketing: false,
+    functional: stored?.functional ?? false,
+    analytics: stored?.analytics ?? false,
+    marketing: stored?.marketing ?? false,
   });
   const reduceMotion = useReducedMotion();
 
+  // Een eerder gegeven toestemming doorgeven aan Google Consent Mode.
   useEffect(() => {
-    const stored = loadConsent();
-    if (!stored) {
-      setPhase("banner");
-    } else {
-      const prefs = {
-        necessary: true,
-        functional: stored.functional ?? false,
-        analytics: stored.analytics ?? false,
-        marketing: stored.marketing ?? false,
-      };
-      setHasConsent(true);
-      setPrefs(prefs);
-      if (typeof window.gtag === "function") {
-        window.gtag("consent", "update", {
-          analytics_storage: prefs.analytics ? "granted" : "denied",
-          ad_storage: prefs.marketing ? "granted" : "denied",
-        });
-      }
+    if (stored && typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: stored.analytics ? "granted" : "denied",
+        ad_storage: stored.marketing ? "granted" : "denied",
+      });
     }
-  }, []);
+  }, [stored]);
 
   function acceptAll() {
     const all = { necessary: true, functional: true, analytics: true, marketing: true };

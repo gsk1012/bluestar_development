@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "@phosphor-icons/react";
 import { getLocalizedPostBySlug, getRelatedPosts, postMetaTitle } from "../data/posts";
@@ -31,7 +31,7 @@ export default function BlogPost({ slug: slugProp }) {
   const slug = slugProp ?? params.slug;
   const { lang, t } = useLanguage();
   const b = t.blog;
-  const post = getLocalizedPostBySlug(slug, lang);
+  const post = useMemo(() => getLocalizedPostBySlug(slug, lang), [slug, lang]);
 
   useEffect(() => {
     if (!post) return;
@@ -112,7 +112,7 @@ export default function BlogPost({ slug: slugProp }) {
       document.getElementById(SCHEMA_ID)?.remove();
       document.getElementById(CANONICAL_ID)?.remove();
     };
-  }, [post?.slug, post?.title, lang]);
+  }, [post, lang]);
 
   if (!post) return <NotFoundPage />;
 

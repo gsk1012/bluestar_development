@@ -40,6 +40,8 @@ export function LanguageProvider({ children }) {
   );
 }
 
+// De hook hoort bij de provider; splitsen naar een eigen bestand levert niets op.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   return useContext(LanguageContext);
 }
