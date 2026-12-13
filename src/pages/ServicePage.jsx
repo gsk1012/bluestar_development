@@ -78,7 +78,6 @@ function PageHeader({ page, ui }) {
         lead={page.lead}
         actions={actions}
         facts={page.panel.facts}
-        updated={page.updatedAt}
       />
     );
   }

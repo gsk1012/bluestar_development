@@ -913,7 +913,7 @@ h3 {
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: clamp(32rem, 82svh, 48rem);
+  min-height: clamp(28rem, 64svh, 40rem);
   overflow: clip;
   background-color: var(--color-sky-night);
   color: var(--color-on-brand);
@@ -944,7 +944,7 @@ h3 {
   align-items: flex-start;
   justify-content: center;
   padding-top: calc(var(--header-height) + clamp(1rem, 3vw, 2rem));
-  padding-bottom: clamp(3rem, 8vw, 6.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .photo-hero__crumbs {
