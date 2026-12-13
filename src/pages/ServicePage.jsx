@@ -34,6 +34,7 @@ import Process from "../components/Process";
 import FAQ from "../components/FAQ";
 import Contact from "../components/Contact";
 import PageIntro from "../components/PageIntro";
+import PhotoHero from "../components/PhotoHero";
 import Prose from "../components/Prose";
 import usePageMeta from "../lib/usePageMeta";
 
@@ -49,27 +50,49 @@ const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance:
 function PageHeader({ page, ui }) {
   const Icon = ICONS[page.icon];
   const price = page.panel.price;
+  const crumbs = page.serviceType ? [{ label: ui.services, href: "/diensten" }] : [];
+  const actions = (
+    <>
+      <a
+        href="#contact"
+        onClick={() => sendIntent(page.intent)}
+        className={`btn btn-large ${page.heroImage ? "btn-light" : "btn-primary"}`}
+      >
+        {ui.cta}
+      </a>
+      <Link to={page.secondary.href} className="text-link inline-flex items-center gap-1.5">
+        {page.secondary.label}
+        <ArrowRight size={15} weight="bold" aria-hidden="true" />
+      </Link>
+    </>
+  );
+
+  // Lokale landingspagina's met een foto: PhotoHero i.p.v. de bone kop met prijsvlak.
+  if (page.heroImage) {
+    return (
+      <PhotoHero
+        image={page.heroImage}
+        crumbs={crumbs}
+        current={page.breadcrumb}
+        heading={page.heading}
+        lead={page.lead}
+        actions={actions}
+        facts={page.panel.facts}
+        updated={page.updatedAt}
+      />
+    );
+  }
 
   return (
     <PageIntro
-      crumbs={page.serviceType ? [{ label: ui.services, href: "/diensten" }] : []}
+      crumbs={crumbs}
       current={page.breadcrumb}
       heading={page.heading}
       lead={page.lead}
       // Op de prijzenpagina geen zichtbare datum; updatedAt blijft voor sitemap en JSON-LD.
       updated={page.slug === "prijzen" ? undefined : page.updatedAt}
       chevron
-      actions={
-        <>
-          <a href="#contact" onClick={() => sendIntent(page.intent)} className="btn btn-primary btn-large">
-            {ui.cta}
-          </a>
-          <Link to={page.secondary.href} className="text-link inline-flex items-center gap-1.5">
-            {page.secondary.label}
-            <ArrowRight size={15} weight="bold" aria-hidden="true" />
-          </Link>
-        </>
-      }
+      actions={actions}
       aside={
         <aside className="rounded-card bg-ground p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift">
           <div className="flex items-center gap-3">
@@ -226,7 +249,12 @@ function CaseStudy({ ui, t }) {
 }
 
 function Related({ page, lang, ui }) {
-  const others = getServicePages(lang).filter((p) => p.slug !== page.slug);
+  // Standaard alle andere dienstpagina's, zonder lokale landingspagina's;
+  // `page.related` bepaalt de keuze en volgorde zelf.
+  const all = getServicePages(lang);
+  const others = page.related
+    ? page.related.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean)
+    : all.filter((p) => p.slug !== page.slug && !p.local);
   return (
     <section className="section">
       <div className="wrap">

@@ -12,6 +12,7 @@
   ],
   "rewrites": [
     { "source": "/website-laten-maken", "destination": "/website-laten-maken/index.html" },
+    { "source": "/website-laten-maken-amsterdam", "destination": "/website-laten-maken-amsterdam/index.html" },
     { "source": "/webapplicatie-laten-maken", "destination": "/webapplicatie-laten-maken/index.html" },
     { "source": "/klantportaal-laten-maken", "destination": "/klantportaal-laten-maken/index.html" },
     { "source": "/website-onderhoud", "destination": "/website-onderhoud/index.html" },

@@ -35,6 +35,10 @@
   /* De hero-lucht: van nacht naar de lucht van de Damrak-foto (één tint blauw). */
   --color-sky-night: #061a4a;
   --color-sky-veil: rgb(6 26 74 / 0.55);
+  /* Sluier over een foto-hero: sterk waar tekst staat, licht waar de foto mag spreken. */
+  --color-photo-veil: rgb(6 26 74 / 0.82);
+  --color-photo-veil-mid: rgb(6 26 74 / 0.62);
+  --color-photo-veil-soft: rgb(6 26 74 / 0.3);
 
   --color-accent: #e6744a;
   --color-accent-strong: #d0603a;
@@ -896,6 +900,168 @@ h3 {
   }
 }
 
+
+/* ── Fotohero (lokale landingspagina's) ──────────────────────────────────── */
+
+/*
+ * Volle foto achter de kop (ServicePage met `heroImage`). De achtergrondkleur
+ * is donker, zodat Navbar (isDarkAt) de balk wit maakt; de sluier eroverheen
+ * houdt kop, inleiding en knoppen op AA-contrast, ook waar de lucht licht is.
+ * Geen beweging, dus geen reduced-motion-variant nodig.
+ */
+.photo-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(30rem, 72svh, 42rem);
+  overflow: clip;
+  background-color: var(--color-sky-night);
+  color: var(--color-on-brand);
+}
+
+.photo-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--color-photo-veil) 0%, transparent 30%),
+    linear-gradient(to top, var(--color-photo-veil) 0%, transparent 50%),
+    linear-gradient(to right, var(--color-photo-veil) 0%, var(--color-photo-veil-mid) 50%, var(--color-photo-veil-soft) 100%);
+}
+
+.photo-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: calc(var(--header-height) + clamp(1rem, 3vw, 2rem));
+  padding-bottom: clamp(2.5rem, 7vw, 5rem);
+}
+
+.photo-hero__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  color: var(--color-on-brand-soft);
+}
+
+.photo-hero__crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.photo-hero__crumbs a {
+  transition: color 150ms var(--ease-out);
+}
+
+.photo-hero__crumbs a:hover {
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.photo-hero__current {
+  font-weight: 600;
+  color: var(--color-on-brand);
+}
+
+.photo-hero__title {
+  max-width: 54rem;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+  font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+  text-shadow: 0 1px 24px rgb(6 26 74 / 0.35);
+}
+
+/* Op de foto is de nadruk terracotta-licht: indigo valt weg tegen de nachtlucht. */
+.photo-hero__title .accent {
+  color: var(--color-accent-soft);
+}
+
+.photo-hero__lead {
+  max-width: 46rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--color-on-brand);
+}
+
+.photo-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.photo-hero__actions .text-link {
+  color: var(--color-on-brand);
+}
+
+.photo-hero__actions .text-link:hover {
+  color: var(--color-accent-soft);
+}
+
+.photo-hero a:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.photo-hero__facts {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  color: var(--color-on-brand-soft);
+}
+
+.photo-hero__facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.photo-hero__facts svg {
+  flex: none;
+  color: var(--color-accent-soft);
+}
+
+@media (min-width: 768px) {
+  .photo-hero__facts {
+    display: flex;
+  }
+}
+
+.photo-hero__updated {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--color-on-brand-soft);
+}
+
+/* Smal scherm: de foto staat achter alle tekst, dus een egalere sluier. */
+@media (max-width: 767px) {
+  .photo-hero__veil {
+    background: linear-gradient(
+      to bottom,
+      var(--color-photo-veil-mid) 0%,
+      var(--color-photo-veil) 60%,
+      var(--color-photo-veil) 100%
+    );
+  }
+}
 
 /* ── Homepage-hero ───────────────────────────────────────────────────────── */
 

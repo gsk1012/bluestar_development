@@ -8,6 +8,13 @@
 // Tekst in `sections[].body`: alinea's gescheiden door een lege regel, regels
 // die met "- " beginnen worden een lijst, **vet** en [link](/pad) werken inline.
 // Houd prijzen en termijnen gelijk aan i18n/pricing en public/pricing.md.
+//
+// Optionele velden voor een lokale landingspagina (zie website-laten-maken-amsterdam):
+//   heroImage  fotohero i.p.v. de bone kop: { src, srcSet: [{src, width}], width, height,
+//              position, og, alt: { nl, en } }; ServicePage rendert dan PhotoHero
+//   areaServed schema.org-gebied voor het Service-blok (standaard heel Nederland)
+//   local      true = niet tonen in het Related-blok van andere dienstpagina's
+//   related    slugs voor het Related-blok van déze pagina (standaard alle andere)
 
 const BASE = "https://bluestardevelopment.nl";
 
@@ -68,7 +75,7 @@ const pageData = [
       sections: [
         {
           heading: "Voor wie bouwen we websites?",
-          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland. Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
+          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met een lokale ingang in Amsterdam: lees [website laten maken in Amsterdam](/website-laten-maken-amsterdam). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
         },
         {
           heading: "Waarom snelheid en vindbaarheid zo belangrijk zijn",
@@ -109,7 +116,7 @@ const pageData = [
           {
             question: "In welke regio werken jullie?",
             answer:
-              "We werken voor ondernemers door heel Nederland. Projecten begeleiden we grotendeels op afstand, maar een persoonlijk gesprek is altijd mogelijk.",
+              "We werken voor ondernemers door heel Nederland. Projecten begeleiden we grotendeels op afstand, maar een persoonlijk gesprek is altijd mogelijk. Zit je in Amsterdam? Lees dan [website laten maken in Amsterdam](/website-laten-maken-amsterdam).",
           },
         ],
       },
@@ -145,7 +152,7 @@ const pageData = [
       sections: [
         {
           heading: "Who do we build websites for?",
-          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands. Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
+          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with a local focus on Amsterdam: read about [website design in Amsterdam](/website-laten-maken-amsterdam). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
         },
         {
           heading: "Why speed and findability matter",
@@ -167,7 +174,206 @@ const pageData = [
           { question: "What do I need to get started?", answer: "An idea of what your site should achieve is enough to start. If you already have a logo, brand style, copy or photos, we'll use them. If something is missing, we'll discuss how to fill it in." },
           { question: "Do you build with WordPress?", answer: "No. We build with React and prebuilt, static pages. That makes your site faster and there are no plugins you constantly have to update and secure." },
           { question: "Is hosting included?", answer: "Yes. Every website runs on a fast CDN with an SSL certificate. A custom website also comes with daily backups." },
-          { question: "Which region do you work in?", answer: "We work for businesses across the Netherlands. Projects are mostly guided remotely, but a face-to-face meeting is always possible." },
+          { question: "Which region do you work in?", answer: "We work for businesses across the Netherlands. Projects are mostly guided remotely, but a face-to-face meeting is always possible. Based in Amsterdam? Read about [website design in Amsterdam](/website-laten-maken-amsterdam)." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "website-laten-maken-amsterdam",
+    updatedAt: "2026-12-14", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken in Amsterdam",
+    // Lokale landingspagina: eigen stad in de Service-schema en een fotohero
+    // (zie PhotoHero). `local` houdt hem uit het Related-blok van andere
+    // dienstpagina's; `related` bepaalt de vier kaarten onderaan deze pagina.
+    local: true,
+    areaServed: [
+      { "@type": "City", name: "Amsterdam" },
+      { "@type": "Country", name: "Nederland" },
+    ],
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Foto (CC0, geen naamsvermelding nodig): Herengracht bij schemering.
+    // `og` is de deelafbeelding van 1200×630 (scripts/og-images.mjs).
+    heroImage: {
+      src: "/amsterdam/herengracht-1600.webp",
+      srcSet: [
+        { src: "/amsterdam/herengracht-960.webp", width: 960 },
+        { src: "/amsterdam/herengracht-1600.webp", width: 1600 },
+        { src: "/amsterdam/herengracht-2560.webp", width: 2560 },
+      ],
+      width: 2560,
+      height: 1917,
+      position: "50% 42%",
+      og: "/og/website-laten-maken-amsterdam.jpg",
+      alt: {
+        nl: "Grachtenpanden aan de Herengracht in Amsterdam bij schemering, met een sloep op het water",
+        en: "Canal houses on the Herengracht in Amsterdam at dusk, with a small boat on the water",
+      },
+    },
+    blocks: ["included", "sections", "case", "process", "faq", "related"],
+    sectionIcons: ["users", "signpost", "gauge", "tag"],
+    nl: {
+      breadcrumb: "Website laten maken Amsterdam",
+      metaTitle: "Website laten maken Amsterdam | BlueStar Development",
+      metaDescription:
+        "Website laten maken in Amsterdam? Lokaal webbureau voor webdesign en website bouwen op maat. Persoonlijk contact, meestal 4 tot 8 weken live.",
+      heading: ["", "Website laten maken in Amsterdam", " bij een lokaal webbureau"],
+      lead:
+        "BlueStar Development zit in Amsterdam en bouwt snelle, goed vindbare websites op maat voor horeca, winkels, zzp'ers en creatieve bedrijven. Je maakt persoonlijk kennis en houdt één vast aanspreekpunt, van het eerste gesprek tot na de lancering.",
+      intent: "Ik wil graag een website laten maken in Amsterdam.",
+      secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "In overleg", unit: "offerte op maat" },
+        facts: ["Gevestigd in Amsterdam", "Binnen 4 tot 8 weken live", "Eén vast aanspreekpunt", "Hosting altijd inbegrepen"],
+      },
+      card: { title: "Website in Amsterdam", desc: "Webdesign en website bouwen door een lokaal webbureau." },
+      included: {
+        heading: ["Webdesign in Amsterdam: ", "wat je krijgt"],
+        lead:
+          "Bij een website op maat zit dit standaard in de prijs. Je bouwpartner zit gewoon in de stad, dus afstemmen is makkelijk.",
+        items: [
+          {
+            title: "Persoonlijk kennismaken",
+            text: "We spreken af in Amsterdam of bellen online, net wat jou uitkomt. Je praat met de maker van je website, niet met een tussenpersoon.",
+          },
+          {
+            title: "Zelfde taal, zelfde tijdzone",
+            text: "Geen tijdsverschil en geen taalbarrière. Je mail of telefoontje wordt binnen 24 uur beantwoord.",
+          },
+          {
+            title: "Een eigen ontwerp",
+            text: "Geen template, maar een ontwerp rond jouw merk en jouw klanten in de stad.",
+          },
+          {
+            title: "Snel op elk scherm",
+            text: "Veel Amsterdammers zoeken onderweg. We bouwen mobiel eerst en optimaliseren tot een Lighthouse-score van 100/100.",
+          },
+          {
+            title: "Vindbaar in Google",
+            text: "Een technisch nette basis, met in je teksten en metadata duidelijk waar je zit en wie je helpt.",
+          },
+          {
+            title: "Alles is van jou",
+            text: "Hosting, SSL en dagelijkse back-ups zijn inbegrepen. Na de oplevering dragen we alle bestanden aan je over.",
+          },
+        ],
+      },
+      sections: [
+        {
+          heading: "Waarom een webbouwer uit Amsterdam?",
+          body: `Een website laten maken werkt het best als je de maker kunt spreken. BlueStar Development is gevestigd in Amsterdam, dus je eerste kennismaking is een afspraak in de stad of een belletje, wat jou het beste uitkomt.\n\nWat dat je oplevert:\n\n- **Persoonlijk contact**: je praat met dezelfde persoon, van het eerste gesprek tot na de lancering\n- **Dezelfde taal en tijdzone**: geen gedoe met tijdsverschil, en we reageren binnen 24 uur\n- **Gebouwd voor de stad**: in Amsterdam is veel concurrentie, zoeken veel mensen onderweg op hun telefoon en komen veel internationale bezoekers. Daar houden we rekening mee: snel op mobiel en met je adres en openingstijden direct in beeld\n- **Duidelijke afspraken**: je weet vooraf wat je krijgt en wat het kost\n\nZit je buiten de stad? Dat kan ook. We werken voor ondernemers in heel Nederland, zoals je leest bij [website laten maken](/website-laten-maken).`,
+        },
+        {
+          heading: "Voor welke Amsterdamse ondernemers bouwen we websites?",
+          body: `We bouwen voor ondernemers die in Amsterdam gevonden willen worden. Bijvoorbeeld voor:\n\n- **Horeca**: restaurants, cafés en koffiebars met menukaart, openingstijden, route en een link naar reserveren of bestellen\n- **Winkels en retail**: een digitale etalage met assortiment, adres en openingstijden. Een webshop bouwen we niet\n- **Zzp'ers en freelancers**: een professionele site die laat zien wie je bent en hoe klanten contact opnemen\n- **Creatieve bureaus en studio's**: een snel portfolio dat laat zien wat je kunt\n- **Ambachtelijke en lokale dienstverleners**: schilders, installateurs en klusbedrijven die offerteaanvragen willen binnenhalen\n- **Zakelijke dienstverleners**: advies, juridisch en financieel, waar vertrouwen telt\n\nZie je jezelf er niet tussen? [Neem contact op](/contact), dan kijken we samen wat past.`,
+        },
+        {
+          heading: "Online gevonden worden in Amsterdam",
+          body: `Wie "schilder Amsterdam" of "restaurant Amsterdam" intikt, zoekt iemand dichtbij. Je website moet Google en bezoekers dan snel duidelijk maken waar je zit en wie je helpt. Dat regelen we zo:\n\n- Je stad of stadsdeel staat in koppen, teksten en metadata, zonder te stapelen\n- Adres, telefoonnummer en openingstijden staan op een vaste, leesbare plek\n- Een snelle site, want [Core Web Vitals](/blog/core-web-vitals-uitgelegd) tellen mee voor je positie in Google\n- Mobiel eerst, omdat veel lokale zoekopdrachten onderweg gebeuren\n- Schone HTML die Google direct kan lezen\n\nEen tip: een compleet Google Bedrijfsprofiel werkt goed samen met je website. Meer lees je in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).`,
+        },
+        {
+          heading: "Wat kost een website laten maken in Amsterdam?",
+          body: `De prijzen zijn in Amsterdam dezelfde als in de rest van Nederland. Een **basiswebsite begint bij €495 excl. btw**: één pagina met een contactformulier, hosting en SSL. Een **website op maat** prijzen we in overleg, afhankelijk van het aantal pagina's, de functies en of je teksten en beelden klaar zijn. Die staat meestal binnen 4 tot 8 weken live. Onderhoud en support begint bij €49 per maand excl. btw.\n\nAlle pakketten en wat de prijs bepaalt staan op de [prijzenpagina](/prijzen). Hoe een website op maat in elkaar zit, lees je bij [website laten maken](/website-laten-maken). Een opgeleverd voorbeeld, voor een schildersbedrijf in Amsterdam, vind je in ons [portfolio](/portfolio).`,
+        },
+      ],
+      faq: {
+        heading: ["Vragen over een website in ", "Amsterdam"],
+        items: [
+          {
+            question: "Kunnen we afspreken in Amsterdam?",
+            answer:
+              "Ja. BlueStar Development is gevestigd in Amsterdam, dus een persoonlijk gesprek is altijd mogelijk. Liever online of telefonisch? Dat kan ook. Het eerste gesprek is een kennismaking, waarin we je doelen en wensen doornemen.",
+          },
+          {
+            question: "Werken jullie ook voor bedrijven buiten Amsterdam?",
+            answer:
+              "Ja. BlueStar Development is gevestigd in Amsterdam en werkt voor ondernemers in heel Nederland.",
+          },
+          {
+            question: "Wat kost een website laten maken in Amsterdam?",
+            answer:
+              "Een basiswebsite begint bij €495 excl. btw. Een website op maat prijzen we in overleg, omdat de prijs afhangt van het aantal pagina's, de functies en of je teksten en beelden klaar zijn. Alle prijzen staan op de [prijzenpagina](/prijzen).",
+          },
+          {
+            question: "Hoe lang duurt het om een website te laten bouwen?",
+            answer:
+              "Een website op maat staat meestal binnen 4 tot 8 weken live. De exacte planning spreken we samen af en hangt af van de omvang en van hoe snel teksten en beelden beschikbaar zijn.",
+          },
+          {
+            question: "Bouwen jullie ook webshops?",
+            answer:
+              "Nee. We bouwen bedrijfswebsites en webapplicaties, geen webshops. Voor een winkel maken we wel een digitale etalage met assortiment, adres en openingstijden.",
+          },
+          {
+            question: "Kan mijn website ook in het Engels?",
+            answer:
+              "Ja, een tweede taal (Nederlands en Engels) is een optionele aanvulling die we vooraf met je afspreken. Handig als je Amsterdamse bezoekers uit het buitenland hebt.",
+          },
+          {
+            question: "Hoe word ik beter gevonden door klanten in Amsterdam?",
+            answer:
+              "Dat begint bij een snelle, mobielvriendelijke site waarop duidelijk staat waar je zit en wie je helpt. Wij bouwen dat in, inclusief goede koppen, metadata en schone HTML. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Website design Amsterdam",
+      metaTitle: "Website design in Amsterdam | BlueStar Development",
+      metaDescription:
+        "Website design in Amsterdam by a local web agency. Custom websites, meet in person, price by arrangement and usually live within 4 to 8 weeks.",
+      heading: ["", "Website design in Amsterdam", " from a local web agency"],
+      lead:
+        "BlueStar Development is based in Amsterdam and builds fast, easy-to-find custom websites for restaurants, shops, freelancers and creative businesses. You meet us in person and keep one fixed point of contact, from the first conversation until after launch.",
+      intent: "I would like to have a website built in Amsterdam.",
+      secondary: { label: "View pricing", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "By arrangement", unit: "custom quote" },
+        facts: ["Based in Amsterdam", "Live within 4 to 8 weeks", "One fixed point of contact", "Hosting always included"],
+      },
+      card: { title: "Website in Amsterdam", desc: "Web design and website development by a local web agency." },
+      included: {
+        heading: ["Web design in Amsterdam: ", "what you get"],
+        lead:
+          "With a custom website this is included in the price as standard. Your builder is based in the city, so coordinating is easy.",
+        items: [
+          { title: "Meet in person", text: "We meet in Amsterdam or call online, whatever suits you. You talk to the person who builds your website, not an intermediary." },
+          { title: "Same language, same time zone", text: "No time difference and no language barrier. Your email or call is answered within 24 hours." },
+          { title: "A design of your own", text: "No template, but a design built around your brand and your customers in the city." },
+          { title: "Fast on every screen", text: "Many people in Amsterdam search on the go. We build mobile first and optimise to a Lighthouse score of 100/100." },
+          { title: "Findable in Google", text: "A clean technical foundation, with your copy and metadata making clear where you are and who you help." },
+          { title: "It's all yours", text: "Hosting, SSL and daily backups are included. After delivery we hand over all files." },
+        ],
+      },
+      sections: [
+        {
+          heading: "Why a web builder from Amsterdam?",
+          body: `Having a website built works best when you can talk to the maker. BlueStar Development is based in Amsterdam, so your first meeting is an appointment in the city or a call, whichever suits you best.\n\nWhat that gets you:\n\n- **Personal contact**: you talk to the same person, from the first conversation until after launch\n- **Same language and time zone**: no hassle with time differences, and we reply within 24 hours\n- **Built for the city**: Amsterdam has a lot of competition, many people searching on their phone on the go and many international visitors. We take that into account: fast on mobile, with your address and opening hours right in view\n- **Clear agreements**: you know in advance what you get and what it costs\n\nBased outside the city? That works too. We work for businesses across the Netherlands, as you can read at [website design](/website-laten-maken).`,
+        },
+        {
+          heading: "Which Amsterdam businesses do we build websites for?",
+          body: `We build for businesses that want to be found in Amsterdam. For example:\n\n- **Hospitality**: restaurants, cafés and coffee bars with a menu, opening hours, directions and a link to book or order\n- **Shops and retail**: a digital shop window with your range, address and opening hours. We don't build web shops\n- **Freelancers**: a professional site that shows who you are and how customers get in touch\n- **Creative agencies and studios**: a fast portfolio that shows what you can do\n- **Craft and local service businesses**: painters, installers and handymen who want to bring in quote requests\n- **Professional services**: consulting, legal and financial, where trust counts\n\nDon't see yourself here? [Get in touch](/contact) and we'll look at what fits.`,
+        },
+        {
+          heading: "Being found online in Amsterdam",
+          body: `Someone searching "painter Amsterdam" or "restaurant Amsterdam" wants someone nearby. Your website has to make clear to Google and visitors quickly where you are and who you help. This is how we handle it:\n\n- Your city or district appears in headings, copy and metadata, without stuffing\n- Address, phone number and opening hours sit in a fixed, readable place\n- A fast site, because [Core Web Vitals](/blog/core-web-vitals-uitgelegd) count towards your position in Google\n- Mobile first, since many local searches happen on the go\n- Clean HTML that Google can read right away\n\nA tip: a complete Google Business Profile works well alongside your website. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google).`,
+        },
+        {
+          heading: "What does a website in Amsterdam cost?",
+          body: `Prices in Amsterdam are the same as in the rest of the Netherlands. A **basic website starts at €495 excl. VAT**: one page with a contact form, hosting and SSL. A **custom website** is priced by arrangement, depending on the number of pages, the features and whether your copy and images are ready. It is usually live within 4 to 8 weeks. Maintenance and support starts at €49 per month excl. VAT.\n\nAll packages and what determines the price are on the [pricing page](/prijzen). How a custom website works is explained at [website design](/website-laten-maken). A delivered example, for a painting company in Amsterdam, is in our [portfolio](/portfolio).`,
+        },
+      ],
+      faq: {
+        heading: ["Questions about a website in ", "Amsterdam"],
+        items: [
+          { question: "Can we meet in Amsterdam?", answer: "Yes. BlueStar Development is based in Amsterdam, so a face-to-face meeting is always possible. Prefer online or by phone? That works too. The first conversation is an introduction, where we go through your goals and wishes." },
+          { question: "Do you also work for businesses outside Amsterdam?", answer: "Yes. BlueStar Development is based in Amsterdam and works for businesses across the Netherlands." },
+          { question: "What does a website in Amsterdam cost?", answer: "A basic website starts at €495 excl. VAT. A custom website is priced by arrangement, because the price depends on the number of pages, the features and whether your copy and images are ready. All prices are on the [pricing page](/prijzen)." },
+          { question: "How long does it take to build a website?", answer: "A custom website is usually live within 4 to 8 weeks. We agree on the exact schedule together; it depends on the scope and on how quickly copy and images are available." },
+          { question: "Do you also build web shops?", answer: "No. We build business websites and web applications, not web shops. For a shop we can make a digital shop window with your range, address and opening hours." },
+          { question: "Can my website be in English too?", answer: "Yes, a second language (Dutch and English) is an optional extra that we agree on up front. Handy if you have visitors from abroad in Amsterdam." },
+          { question: "How do I get found by customers in Amsterdam?", answer: "It starts with a fast, mobile-friendly site that makes clear where you are and who you help. We build that in, including good headings, metadata and clean HTML. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)." },
         ],
       },
     },
@@ -841,6 +1047,15 @@ export function buildServicePageJsonLd(page) {
       inLanguage: "nl-NL",
       dateModified: page.updatedAt,
       isPartOf: { "@id": `${BASE}/#website` },
+      ...(page.heroImage && {
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${BASE}${page.heroImage.src}`,
+          width: page.heroImage.width,
+          height: page.heroImage.height,
+          caption: page.heroImage.alt.nl,
+        },
+      }),
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -870,7 +1085,7 @@ export function buildServicePageJsonLd(page) {
       description: page.metaDescription,
       url,
       provider: org,
-      areaServed: { "@type": "Country", name: "Nederland" },
+      areaServed: page.areaServed ?? { "@type": "Country", name: "Nederland" },
       ...(page.price && {
         offers: {
           "@type": "Offer",

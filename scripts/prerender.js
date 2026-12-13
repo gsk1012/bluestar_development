@@ -257,7 +257,7 @@ function generateSitemap() {
     <loc>${BASE}/${slug}</loc>
     <lastmod>${getServicePage(slug, 'nl').updatedAt}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>${getServicePage(slug, 'nl').local ? '0.8' : '0.9'}</priority>
   </url>`).join('\n')
 
   const extraPageUrls = EXTRA_PAGES.map(p => `  <url>
