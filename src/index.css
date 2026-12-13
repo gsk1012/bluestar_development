@@ -1,3 +1,8 @@
+/* Hallmark · shape: kept · genre: modern-minimal · theme: brand · redesign: full (hero only)
+ * paper: oklch(98% 0 0) · accent: oklch(52% 0.25 277) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Poster · nav: kept · footer: kept · signature: the opening, clouds drifting apart to reveal a deep-blue starry sky with the BlueStar
+ * axes: light/grotesk-sans/night-blue · posture: Drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a centred head over a photograph; the sky above the photo is kept empty so the head has calm ground, and the photo fades into it */
+/* Hallmark · answered F-entrance · the hero opening runs 3.2s (GSAP timeline), longer than one settle, because the owner asked for a cinematic opening; it runs once, nothing moves at rest (clouds only follow scroll), and reduced motion shows the end state */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -23,6 +28,13 @@
   --color-brand: #4038f5;
   --color-brand-deep: #3229d6;
   --color-on-dark-soft: #cfcbfa;
+  /* Op de indigo hero: wit, een zachtere tekstkleur, een haarlijn en een waas. */
+  --color-on-brand: #ffffff;
+  --color-on-brand-soft: rgb(255 255 255 / 0.86);
+  --color-on-brand-line: rgb(255 255 255 / 0.55);
+  /* De hero-lucht: van nacht naar de lucht van de Damrak-foto (één tint blauw). */
+  --color-sky-night: #061a4a;
+  --color-sky-veil: rgb(6 26 74 / 0.55);
 
   --color-accent: #e6744a;
   --color-accent-strong: #d0603a;
@@ -568,6 +580,62 @@ h3 {
   transition: color 250ms var(--ease-out);
 }
 
+/* Hamburger: drie streepjes in de tekstkleur van de knop; open wordt het een kruisje. */
+.burger {
+  position: relative;
+  display: block;
+  width: 1.375rem;
+  height: 0.875rem;
+}
+
+.burger > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 200ms ease, opacity 150ms ease;
+}
+
+.burger > span:nth-child(1) { top: 0; }
+.burger > span:nth-child(2) { top: calc(50% - 1px); }
+.burger > span:nth-child(3) { bottom: 0; }
+
+.burger.is-open > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger.is-open > span:nth-child(2) { opacity: 0; }
+.burger.is-open > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .burger > span { transition: none; }
+}
+
+/* Volschermmenu: de inhoud schaalt mee met de zichtbare hoogte (svh: zonder
+   de adres- en knoppenbalk van mobiele browsers). Centreren gaat met
+   margin: auto, zodat een te hoge lijst nooit onder de header doorschuift maar
+   gewoon scrolt. */
+.mobile-nav {
+  --menu-gap: clamp(1rem, 3.5svh, 2.5rem);
+  padding-top: calc(var(--header-height) + var(--menu-gap));
+  padding-bottom: calc(var(--menu-gap) + env(safe-area-inset-bottom, 0px));
+  gap: var(--menu-gap);
+}
+
+.mobile-nav__list {
+  margin-top: auto;
+}
+
+.mobile-nav__foot {
+  margin-bottom: auto;
+  gap: clamp(1rem, 2.5svh, 1.5rem);
+  padding-top: clamp(1.25rem, 3svh, 2rem);
+}
+
+.mobile-nav__item {
+  font-size: clamp(1.375rem, 4.2svh, 1.75rem);
+  padding-block: clamp(0.25rem, 0.9svh, 0.5rem);
+}
+
 .mobile-nav {
   opacity: 0;
   visibility: hidden;
@@ -592,7 +660,7 @@ h3 {
   animation: rise 520ms var(--ease-out) backwards;
 }
 
-/* ── Hero ────────────────────────────────────────────────────────────────── */
+/* ── Hero van de 404-pagina (indigo lucht + skyline) ── */
 
 /*
  * Een indigo avondlucht boven een grachtengevelrij in drie lagen. De lagen zijn
@@ -825,6 +893,235 @@ h3 {
   .hero__star {
     top: calc(var(--header-height) + 0.75rem);
     right: 10%;
+  }
+}
+
+
+/* ── Homepage-hero ───────────────────────────────────────────────────────── */
+
+/*
+ * Boven de wolken, bij de sterren: een foto in lagen. Achter: een diepblauwe
+ * sterrenhemel (CC0). Ervoor: twee wolkenclusters links en rechts en een
+ * mistrand onderin (AI-gegenereerd, ElevenLabs/Seedream). De opening en het
+ * scrollen draait GSAP (Hero.jsx); deze CSS is de eindstand, die zonder
+ * script en bij verminderde beweging gewoon zo blijft.
+ */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(42rem, 100svh, 64rem);
+  overflow: clip;
+  background-color: var(--color-sky-night);
+  color: var(--color-on-brand);
+}
+
+.home-hero__layers {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-hero__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+/* Een sluier zodat de tekst in het midden rustig staat. */
+.home-hero__layers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 42%,
+    var(--color-sky-veil),
+    transparent 70%
+  );
+}
+
+.home-hero__clouds-scroll {
+  position: absolute;
+  z-index: 2;
+  bottom: 4%;
+  width: min(42vw, 42rem);
+}
+
+.home-hero__clouds-scroll--left {
+  left: -9vw;
+}
+
+.home-hero__clouds-scroll--right {
+  right: -9vw;
+}
+
+.home-hero__cloud {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.85;
+}
+
+/* De rechterwolk loopt naar binnen en onderin zacht weg in de lucht. */
+.home-hero__cloud--right {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, var(--color-sky-night) 55%),
+    linear-gradient(to top, transparent 0%, var(--color-sky-night) 30%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, var(--color-sky-night) 55%),
+    linear-gradient(to top, transparent 0%, var(--color-sky-night) 30%);
+  mask-composite: intersect;
+}
+
+.home-hero__bank-scroll {
+  position: absolute;
+  z-index: 3;
+  inset: auto -6vw -2%;
+}
+
+.home-hero__bank {
+  display: block;
+  width: 100%;
+  height: clamp(6rem, 22svh, 13rem);
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0.75;
+}
+
+/* De wolkenbank loopt onderin over in de bone-band eronder. */
+.home-hero__layers::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(to bottom, transparent, var(--color-bone));
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--header-height);
+  padding-bottom: 22svh;
+  text-align: center;
+}
+
+.home-hero__title {
+  font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+.home-hero__lead {
+  max-width: 40ch;
+  margin-top: 1.5rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--color-on-brand-soft);
+  text-wrap: pretty;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.home-hero__secondary {
+  border: 1px solid var(--color-on-brand-line);
+  background: var(--color-sky-veil);
+  color: var(--color-on-brand);
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.home-hero__secondary:hover {
+  border-color: var(--color-on-brand);
+  background: var(--color-sky-night);
+}
+
+.home-hero__secondary:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+  transition: none;
+}
+
+/* De ster: het merk, hoog in de nachtlucht. Verschijnt bij de opening en staat daarna stil. */
+.home-hero__star {
+  position: absolute;
+  top: calc(var(--header-height) + 2.5rem);
+  right: clamp(1.5rem, 13vw, 16rem);
+  z-index: 5;
+  width: clamp(1.5rem, 2.6vw, 2.5rem);
+  color: var(--color-on-brand);
+}
+
+/* Tot de GSAP-opening start: alleen de lucht (zie index.html). */
+.hero-intro .home-hero__content,
+.hero-intro .home-hero__star,
+.hero-intro .home-hero__clouds-scroll,
+.hero-intro .home-hero__bank-scroll {
+  visibility: hidden;
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 100svh;
+  }
+
+  /* De ruimte schaalt mee met de zichtbare hoogte (svh): op een hoog scherm
+     zakt de tekst naar het optische midden, op een laag scherm blijft er
+     genoeg lucht voor de wolken onderin. */
+  .home-hero__content {
+    justify-content: center;
+    padding-top: calc(var(--header-height) + clamp(2.5rem, 7svh, 4.5rem));
+    padding-bottom: clamp(9rem, 32svh, 20rem);
+  }
+
+  .home-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .home-hero__clouds-scroll {
+    width: 96vw;
+    bottom: 3%;
+  }
+
+  .home-hero__clouds-scroll--left {
+    left: -36vw;
+  }
+
+  .home-hero__clouds-scroll--right {
+    right: -36vw;
+  }
+
+  .home-hero__star {
+    top: calc(var(--header-height) + clamp(0.5rem, 2.5svh, 1.5rem));
+    right: 10%;
+    width: 1.25rem;
   }
 }
 
@@ -1093,7 +1390,7 @@ textarea.field {
   margin-left: 0.06em;
   vertical-align: -0.08em;
   background: currentColor;
-  animation: typewriter-blink 1s steps(1) infinite;
+  animation: typewriter-blink 1s steps(1) 5;
 }
 
 @keyframes typewriter-blink {

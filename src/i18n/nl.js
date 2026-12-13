@@ -26,6 +26,8 @@ const nl = {
     line3words: ["groeien.", "opvallen.", "verkopen."],
     sub1: "Website laten maken? Snelle, vindbare websites en web-applicaties op maat.",
     sub2: "Gebouwd rond jouw merk en je klanten, van eerste schets tot live site.",
+    // De ene zin onder de kop in de hero (sub1 + sub2 blijven voor de agent-markdown).
+    lead: "Snelle, vindbare websites op maat, van eerste schets tot live site.",
     cta: "Plan een gesprek",
     secondary: "Bekijk ons werk",
     callPrefix: "Liever direct bellen?",

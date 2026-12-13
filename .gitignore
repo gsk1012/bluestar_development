@@ -11,3 +11,6 @@ docs/superpowers/
 
 # Superpowers werkbestanden (brainstorm-server, screenshots)
 .superpowers/
+
+# Hallmark-werkbestanden
+.hallmark/

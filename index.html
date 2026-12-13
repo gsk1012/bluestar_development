@@ -228,6 +228,14 @@
       ]
     }
     </script>
+    <!-- Homepage-hero: verberg de voorgerenderde eindstand tot de GSAP-opening
+         start (geen flits). Vangnet: na 6 s altijd zichtbaar (Hero.jsx slaat de opening dan over). -->
+    <script>
+      if (location.pathname === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("hero-intro");
+        setTimeout(function () { window.__heroIntroExpired = true; document.documentElement.classList.remove("hero-intro"); }, 6000);
+      }
+    </script>
     <!-- Google Analytics 4 met Consent Mode v2 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SPPDCYH93Z"></script>
     <script>

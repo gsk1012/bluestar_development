@@ -24,6 +24,7 @@ const en = {
     line3words: ["grow.", "stand out.", "sell."],
     sub1: "Looking for a website? Fast, findable websites and web applications built to order.",
     sub2: "Built around your brand and your customers, from first sketch to live site.",
+    lead: "Fast, findable websites built to order, from first sketch to live site.",
     cta: "Schedule a call",
     secondary: "View our work",
     callPrefix: "Rather call directly?",
