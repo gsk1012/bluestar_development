@@ -305,11 +305,11 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         inert={!open ? true : undefined}
-        className={`mobile-nav fixed inset-0 z-[1] flex flex-col items-center justify-center gap-10 overflow-y-auto bg-brand px-[var(--gutter)] pb-12 pt-28 lg:hidden ${
+        className={`mobile-nav fixed inset-0 z-[1] flex flex-col items-center overflow-y-auto bg-brand px-[var(--gutter)] lg:hidden ${
           open ? "is-open" : ""
         }`}
       >
-        <ul className="flex flex-col items-center gap-1">
+        <ul className="mobile-nav__list flex flex-col items-center">
           {navLinks.map((link, i) => (
             <li key={link.href}>
               <NavItem
@@ -317,12 +317,12 @@ export default function Navbar() {
                 active={isActive(link, pathname)}
                 onClick={closeMenu}
                 style={{ animationDelay: `${80 + i * 45}ms` }}
-                className="mobile-nav__item block px-5 py-2 text-[1.75rem] font-semibold text-white underline-offset-8 hover:underline aria-[current=page]:underline"
+                className="mobile-nav__item block px-5 font-semibold text-white underline-offset-8 hover:underline aria-[current=page]:underline"
               />
             </li>
           ))}
         </ul>
-        <div className="flex w-full max-w-xs flex-col items-center gap-6 border-t border-white/30 pt-8">
+        <div className="mobile-nav__foot flex w-full max-w-xs flex-col items-center border-t border-white/30">
           <a href={contactHref} onClick={closeMenu} className="btn btn-light w-full">
             {t.nav.cta}
           </a>
