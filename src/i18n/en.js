@@ -121,6 +121,7 @@ const en = {
           "Unique design around your brand",
           "As many pages as you need",
           "Findable in Google",
+          "Mentioned by AI like ChatGPT",
           "Lightning fast on mobile and desktop",
           "Expandable with a blog or second language",
           "One fixed point of contact",

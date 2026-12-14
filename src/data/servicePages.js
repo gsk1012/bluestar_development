@@ -58,8 +58,8 @@ const pageData = [
             text: "Responsief gebouwd, met groene Lighthouse-scores (we streven naar 90+) op mobiel en desktop.",
           },
           {
-            title: "Vindbaar in Google",
-            text: "Een technisch nette basis: snelle pagina's, logische koppen, metadata en HTML die Google direct kan lezen.",
+            title: "Vindbaar in Google en AI",
+            text: "Snelle pagina's, logische koppen, metadata en gestructureerde gegevens die Google én AI-assistenten als ChatGPT goed kunnen lezen, zodat ze je bedrijf kunnen noemen.",
           },
           {
             title: "Toegankelijk voor iedereen",
@@ -112,6 +112,11 @@ const pageData = [
               "Nee. We bouwen met React en vooraf opgebouwde, statische pagina's. Daardoor laadt je site sneller en zijn er geen plug-ins die je steeds moet bijwerken en beveiligen.",
           },
           {
+            question: "Kunnen AI-assistenten zoals ChatGPT mijn bedrijf noemen?",
+            answer:
+              "Steeds meer mensen vragen een AI-assistent als ChatGPT, Perplexity of Google AI om een aanrader. Daar letten we bij het bouwen op: met gestructureerde gegevens (schema), duidelijke antwoorden op de vragen van je klanten en schone HTML die een AI goed kan lezen. Garanderen dat je genoemd wordt kan niemand, maar zo vergroot je de kans.",
+          },
+          {
             question: "Is hosting inbegrepen?",
             answer:
               "Ja. Elke website draait op een snel CDN met een SSL-certificaat. Bij een website op maat horen daar ook dagelijkse back-ups bij.",
@@ -146,7 +151,7 @@ const pageData = [
         items: [
           { title: "A design of your own", text: "No template, but a design built around your brand, your customers and what they need to do on your site." },
           { title: "Fast on every screen", text: "Responsive, with green Lighthouse scores (we aim for 90+) on mobile and desktop." },
-          { title: "Findable in Google", text: "A clean technical foundation: fast pages, logical headings, metadata and HTML Google can read right away." },
+          { title: "Findable in Google and AI", text: "Fast pages, logical headings, metadata and structured data that Google and AI assistants like ChatGPT can read well, so they can mention your business." },
           { title: "Accessible to everyone", text: "Built to WCAG AA, so your site also works with a screen reader or just a keyboard." },
           { title: "Secure online", text: "An SSL certificate, hosting on a fast CDN and daily backups are included as standard." },
           { title: "It's all yours", text: "After delivery we hand over all files. Your site is and stays yours." },
@@ -176,6 +181,7 @@ const pageData = [
           { question: "How long does it take to build a website?", answer: "A custom website is usually live within 4 to 8 weeks. We agree on the exact schedule together; the schedule depends on the scope and on how quickly copy and images are available. After the first conversation you get a concrete planning." },
           { question: "What do I need to get started?", answer: "An idea of what your site should achieve is enough to start. If you already have a logo, brand style, copy or photos, we'll use them. If something is missing, we'll discuss how to fill it in." },
           { question: "Do you build with WordPress?", answer: "No. We build with React and prebuilt, static pages. That makes your site faster and there are no plugins you constantly have to update and secure." },
+          { question: "Can AI assistants like ChatGPT mention my business?", answer: "More and more people ask an AI assistant such as ChatGPT, Perplexity or Google AI for a recommendation. We take that into account when we build: with structured data (schema), clear answers to your customers' questions and clean HTML an AI can read well. Nobody can guarantee you'll be mentioned, but this improves your chances." },
           { question: "Is hosting included?", answer: "Yes. Every website runs on a fast CDN with an SSL certificate. A custom website also comes with daily backups." },
           { question: "Which region do you work in?", answer: "We work for businesses across the Netherlands. Projects are mostly guided remotely, but a face-to-face meeting is always possible. Based in Amsterdam? Read about [website design in Amsterdam](/website-laten-maken-amsterdam)." },
         ],
@@ -255,8 +261,8 @@ const pageData = [
             text: "Veel Amsterdammers zoeken onderweg. We bouwen mobiel eerst en streven naar een Lighthouse-score van 90+.",
           },
           {
-            title: "Vindbaar in Google",
-            text: "Een technisch nette basis, met in je teksten en metadata duidelijk waar je zit en wie je helpt.",
+            title: "Vindbaar in Google en AI",
+            text: "Een technisch nette basis, met in je teksten, metadata en gestructureerde gegevens duidelijk waar je zit en wie je helpt. Zo kunnen Google én AI-assistenten als ChatGPT je vinden en noemen.",
           },
           {
             title: "Alles is van jou",
@@ -347,7 +353,7 @@ const pageData = [
           { title: "Same language, same time zone", text: "No time difference and no language barrier. Your email or call is answered within 24 hours." },
           { title: "A design of your own", text: "No template, but a design built around your brand and your customers in the city." },
           { title: "Fast on every screen", text: "Many people in Amsterdam search on the go. We build mobile first and aim for a Lighthouse score of 90+." },
-          { title: "Findable in Google", text: "A clean technical foundation, with your copy and metadata making clear where you are and who you help." },
+          { title: "Findable in Google and AI", text: "A clean technical foundation, with your copy, metadata and structured data making clear where you are and who you help, so Google and AI assistants like ChatGPT can find and mention you." },
           { title: "It's all yours", text: "Hosting, SSL and daily backups are included. After delivery we hand over all files." },
         ],
       },

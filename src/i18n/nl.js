@@ -124,6 +124,7 @@ const nl = {
           "Uniek ontwerp rond jouw merk",
           "Zoveel pagina's als je nodig hebt",
           "Vindbaar in Google",
+          "Genoemd door AI zoals ChatGPT",
           "Razendsnel op mobiel en desktop",
           "Uitbreidbaar met blog of tweede taal",
           "Eén vast aanspreekpunt",

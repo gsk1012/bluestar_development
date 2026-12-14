@@ -54,6 +54,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 - Bij een website op maat streven we naar een Lighthouse-score van 90+ (Performance, Accessibility, Best Practices, SEO).
 - Bij een website op maat is toegankelijkheid volgens WCAG AA standaard inbegrepen.
 - Website op maat: eigen ontwerp, geen templates.
+- We bouwen sites zo dat Google én AI-assistenten (ChatGPT, Perplexity, Google AI) ze goed kunnen lezen: gestructureerde gegevens, duidelijke antwoorden en schone HTML.
 - Eén vast aanspreekpunt, van eerste gesprek tot na de lancering.
 - Website op maat meestal binnen 4 tot 8 weken live.
 - 30 dagen support na lancering.

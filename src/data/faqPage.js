@@ -90,6 +90,11 @@ export const faqPage = {
               "Nee. We bouwen met React en vooraf opgebouwde, statische pagina's. Daardoor laadt je site sneller en zijn er geen plug-ins die je steeds moet bijwerken en beveiligen.",
           },
           {
+            question: "Kunnen AI-assistenten zoals ChatGPT mijn bedrijf noemen?",
+            answer:
+              "Steeds meer mensen vragen een AI-assistent als ChatGPT, Perplexity of Google AI om een aanrader. Daar letten we bij het bouwen op: met gestructureerde gegevens (schema), duidelijke antwoorden op de vragen van je klanten en schone HTML die een AI goed kan lezen. Garanderen dat je genoemd wordt kan niemand, maar zo vergroot je de kans.",
+          },
+          {
             question: "Bouwen jullie ook webshops?",
             answer:
               "Nee. We bouwen bedrijfswebsites en webapplicaties, geen webshops. Voor een winkel maken we wel een digitale etalage met assortiment, adres en openingstijden.",
@@ -280,6 +285,11 @@ export const faqPage = {
             question: "Do you build with WordPress?",
             answer:
               "No. We build with React and prebuilt, static pages. That makes your site faster and there are no plugins you constantly have to update and secure.",
+          },
+          {
+            question: "Can AI assistants like ChatGPT mention my business?",
+            answer:
+              "More and more people ask an AI assistant such as ChatGPT, Perplexity or Google AI for a recommendation. We take that into account when we build: with structured data (schema), clear answers to your customers' questions and clean HTML an AI can read well. Nobody can guarantee you'll be mentioned, but this improves your chances.",
           },
           {
             question: "Do you also build web shops?",
