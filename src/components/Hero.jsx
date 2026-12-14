@@ -159,12 +159,11 @@ export default function Hero() {
           <img
             className="home-hero__cloud home-hero__cloud--left"
             src="/hero/clouds-left-1200.webp"
-            srcSet={set("clouds-left", [600, 1200])}
+            srcSet={set("clouds-left", [600, 800, 1200])}
             sizes={CLOUD_SIZES}
             width="1200"
             height="574"
             alt=""
-            fetchPriority="low"
             decoding="async"
           />
         </div>
@@ -172,7 +171,7 @@ export default function Hero() {
           <img
             className="home-hero__cloud home-hero__cloud--right"
             src="/hero/clouds-right-1200.webp"
-            srcSet={set("clouds-right", [600, 1200])}
+            srcSet={set("clouds-right", [600, 800, 1200])}
             sizes={CLOUD_SIZES}
             width="1200"
             height="481"

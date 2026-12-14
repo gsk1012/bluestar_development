@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, ArrowsDownUp } from "@phosphor-icons/react";
 import { projects } from "../data/projects";
 import { useLanguage } from "../i18n/LanguageContext";
 import Heading from "./Heading";
+import { fullShotSrcSet, FULL_SHOT_SIZES } from "../lib/fullShot";
 
 const SCROLL_SPEED = 2; // px per frame (~120 px/s bij 60 fps)
 
@@ -82,6 +83,8 @@ function Project({ project, translated, reversed }) {
           <img
             ref={scrollImgRef}
             src={project.scrollImage}
+            srcSet={fullShotSrcSet(project.scrollImage)}
+            sizes={FULL_SHOT_SIZES}
             alt=""
             aria-hidden="true"
             loading="lazy"

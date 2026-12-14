@@ -1,3 +1,4 @@
+import { fullShotSrcSet, FULL_SHOT_SIZES } from "../lib/fullShot";
 /**
  * Een MacBook uit code (geen mockup-afbeelding): deksel met zwarte rand en
  * notch, het scherm met een screenshot, en een aluminium onderkant met de
@@ -13,7 +14,7 @@ export default function Laptop({ src, fullSrc, alt }) {
         <div className="laptop__screen">
           <img src={src} alt={alt} width="1280" height="900" loading="lazy" decoding="async" className="laptop__shot" />
           {fullSrc && (
-            <img src={fullSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" className="laptop__scroll" />
+            <img src={fullSrc} srcSet={fullShotSrcSet(fullSrc)} sizes={FULL_SHOT_SIZES} alt="" aria-hidden="true" loading="lazy" decoding="async" className="laptop__scroll" />
           )}
           <span className="laptop__notch" aria-hidden="true" />
         </div>
