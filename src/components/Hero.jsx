@@ -47,7 +47,11 @@ export default function Hero() {
         // Kwam de bundle pas na het vangnet uit index.html binnen, dan staat de
         // eindstand al in beeld: de opening dan overslaan in plaats van alles
         // weer te verbergen en opnieuw te tonen.
-        if (window.__heroIntroExpired) done();
+        // Alleen openen als je bovenaan de hero staat: niet bij een anker
+        // (/#faq) of als de browser de pagina al naar beneden heeft gescrold.
+        const offTop = window.scrollY > 40 || location.hash.length > 1;
+        let cleanup;
+        if (window.__heroIntroExpired || offTop) done();
         else {
           // Het logo uit de navbar begint groot in het midden van het scherm
           // en glijdt dan naar zijn plek; de rest van de balk komt daarna op.
@@ -125,6 +129,18 @@ export default function Hero() {
               },
               o + 1.9,
             );
+
+          // Scrolt de bezoeker tijdens de opening (of zet de browser de
+          // scrollpositie later terug), dan meteen naar de eindstand.
+          const skip = () => {
+            if (window.scrollY > 40) {
+              tl.progress(1);
+              window.removeEventListener("scroll", skip);
+            }
+          };
+          window.addEventListener("scroll", skip, { passive: true });
+          tl.eventCallback("onComplete", () => window.removeEventListener("scroll", skip));
+          cleanup = () => window.removeEventListener("scroll", skip);
         }
 
         // Bij scrollen: de wolken schuiven verder open, de bank zakt, de lucht blijft staan.
@@ -149,6 +165,8 @@ export default function Hero() {
           )
           .to(".home-hero__bank-scroll", { yPercent: 25 }, 0)
           .to(".home-hero__content", { yPercent: -12, autoAlpha: 0.2 }, 0);
+
+        return () => cleanup?.();
       });
 
       mm.add("(prefers-reduced-motion: reduce)", done);
