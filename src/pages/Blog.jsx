@@ -81,8 +81,8 @@ export default function Blog() {
     const prevTitle = document.title;
     const prevDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
     document.title = lang === 'en'
-      ? 'Web development tips for entrepreneurs | BlueStar Development'
-      : 'Webdevelopment tips voor ondernemers | BlueStar Development';
+      ? 'Web development tips for entrepreneurs | BlueStar'
+      : 'Webdevelopment tips voor ondernemers | BlueStar';
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', lang === 'en'

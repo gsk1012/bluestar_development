@@ -14,7 +14,7 @@ export const contactPage = {
   updatedAt: "2026-11-05",
   nl: {
     breadcrumb: "Contact",
-    metaTitle: "Contact | BlueStar Development",
+    metaTitle: "Contact | BlueStar",
     metaDescription:
       "Neem contact op met BlueStar Development voor een website of webapplicatie op maat. Mail, bel of stuur een bericht: we reageren binnen 24 uur.",
     heading: ["Neem ", "contact", " op"],
@@ -32,7 +32,7 @@ export const contactPage = {
   },
   en: {
     breadcrumb: "Contact",
-    metaTitle: "Contact | BlueStar Development",
+    metaTitle: "Contact | BlueStar",
     metaDescription:
       "Get in touch with BlueStar Development about a custom website or web application. Email, call or send a message: we reply within 24 hours.",
     heading: ["Get in ", "touch"],
@@ -55,9 +55,9 @@ export const aboutPage = {
   updatedAt: "2026-12-04",
   nl: {
     breadcrumb: "Over ons",
-    metaTitle: "Over ons | BlueStar Development",
+    metaTitle: "Over ons | BlueStar",
     metaDescription:
-      "Een website laten maken hoort geen gok te zijn. Lees hoe BlueStar Development werkt: vooraf duidelijke afspraken, een eigen ontwerp en één vast aanspreekpunt.",
+      "Een website laten maken hoort geen gok te zijn. Lees hoe BlueStar werkt: vooraf duidelijke afspraken, een eigen ontwerp en één vast aanspreekpunt.",
     heading: ["Een website laten maken hoort geen ", "gok", " te zijn"],
     lead:
       "Wat kost het? Wanneer is het klaar? En wie werkt er eigenlijk aan je site? Te vaak blijkt dat pas onderweg. Bij BlueStar weet je het voordat we beginnen, en praat je de hele tijd met dezelfde persoon.",
@@ -121,7 +121,7 @@ export const aboutPage = {
         {
           topic: "De snelheid",
           usual: "Mooi op het scherm van de maker, maar traag op een telefoon en lastig te vinden in Google.",
-          ours: "Vooraf opgebouwde pagina's die direct laden. Bij maatwerk halen we een Lighthouse-score van 100/100.",
+          ours: "Vooraf opgebouwde pagina's die direct laden. Bij maatwerk streven we naar een Lighthouse-score van 90+.",
         },
         {
           topic: "Na de lancering",
@@ -144,9 +144,9 @@ export const aboutPage = {
   },
   en: {
     breadcrumb: "About us",
-    metaTitle: "About us | BlueStar Development",
+    metaTitle: "About us | BlueStar",
     metaDescription:
-      "Having a website built shouldn't be a gamble. Read how BlueStar Development works: clear agreements up front, a design of your own and one fixed point of contact.",
+      "Having a website built shouldn't be a gamble. Read how BlueStar works: clear agreements up front, a design of your own and one fixed point of contact.",
     heading: ["Having a website built shouldn't be a ", "gamble"],
     lead:
       "What does it cost? When will it be ready? And who is actually working on your site? Too often you only find out along the way. At BlueStar you know before we start, and you talk to the same person the whole time.",
@@ -207,7 +207,7 @@ export const aboutPage = {
         {
           topic: "Speed",
           usual: "Looks great on the maker's screen, but slow on a phone and hard to find in Google.",
-          ours: "Prebuilt pages that load instantly. Custom sites reach a Lighthouse score of 100/100.",
+          ours: "Prebuilt pages that load instantly. With custom sites we aim for a Lighthouse score of 90+.",
         },
         {
           topic: "After launch",
@@ -238,9 +238,9 @@ export const servicesPage = {
   updatedAt: "2026-12-11",
   nl: {
     breadcrumb: "Diensten",
-    metaTitle: "Diensten: websites, webapplicaties en onderhoud | BlueStar Development",
+    metaTitle: "Diensten: websites, webapplicaties en onderhoud | BlueStar",
     metaDescription:
-      "Website laten maken, een webapplicatie of klantportaal op maat, of onderhoud en hosting: bekijk alle diensten van BlueStar Development, met prijzen en doorlooptijden.",
+      "Website laten maken, een webapplicatie of klantportaal op maat, of onderhoud en hosting: alle diensten van BlueStar, met prijzen en doorlooptijden.",
     heading: ["Alles voor je website, ", "onder één dak"],
     lead:
       "Een nieuwe bedrijfswebsite, software rond je werkproces of iemand die je huidige site bijhoudt: we ontwerpen, bouwen en onderhouden het zelf. Je weet vooraf wat het kost en hebt één aanspreekpunt, van het eerste gesprek tot ver na de lancering.",
@@ -260,7 +260,7 @@ export const servicesPage = {
         slug: "website-laten-maken",
         title: "Website op maat",
         tagline: "Een snelle, vindbare bedrijfswebsite met een eigen ontwerp, gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen.",
-        points: ["Eigen ontwerp, geen template", "Lighthouse-score 100/100", "Vindbaar in Google en toegankelijk (WCAG AA)", "30 dagen gratis support na de lancering"],
+        points: ["Eigen ontwerp, geen template", "Groene Lighthouse-scores (90+)", "Vindbaar in Google en toegankelijk (WCAG AA)", "30 dagen gratis support na de lancering"],
         term: "4 tot 8 weken",
         note: { text: "Alleen een eenvoudige one-pager nodig? Een basiswebsite kan vanaf €495.", link: "Bekijk de prijzen", href: "/prijzen" },
       },
@@ -346,7 +346,7 @@ export const servicesPage = {
   },
   en: {
     breadcrumb: "Services",
-    metaTitle: "Services: websites, web applications and maintenance | BlueStar Development",
+    metaTitle: "Services: websites, web applications and maintenance | BlueStar",
     metaDescription:
       "A custom website, a web application or client portal, or maintenance and hosting: see all services from BlueStar Development, with prices and timelines.",
     heading: ["Everything for your website, ", "under one roof"],
@@ -368,7 +368,7 @@ export const servicesPage = {
         slug: "website-laten-maken",
         title: "Custom website",
         tagline: "A fast, findable business website with a design of its own, made to get visitors to call, email or request a quote.",
-        points: ["Own design, no template", "Lighthouse score 100/100", "Findable in Google and accessible (WCAG AA)", "30 days of free support after launch"],
+        points: ["Own design, no template", "Green Lighthouse scores (90+)", "Findable in Google and accessible (WCAG AA)", "30 days of free support after launch"],
         term: "4 to 8 weeks",
         note: { text: "Only need a simple one-pager? A basic website starts at €495.", link: "See pricing", href: "/prijzen" },
       },
@@ -485,7 +485,7 @@ const caseData = [
     project: projects[0],
     nl: {
       breadcrumb: "Prince Schilder",
-      metaTitle: "Case: website voor Prince Schilder | BlueStar Development",
+      metaTitle: "Case: website voor Prince Schilder | BlueStar",
       metaDescription:
         "Hoe BlueStar Development een mobiel-first bedrijfswebsite bouwde voor Prince Schilder, een schildersbedrijf in Amsterdam, met offerteformulier.",
       kind: "Bedrijfswebsite",
@@ -510,7 +510,7 @@ const caseData = [
     },
     en: {
       breadcrumb: "Prince Schilder",
-      metaTitle: "Case: website for Prince Schilder | BlueStar Development",
+      metaTitle: "Case: website for Prince Schilder | BlueStar",
       metaDescription:
         "How BlueStar Development built a mobile-first business website for Prince Schilder, a painting company in Amsterdam, with a quote form.",
       kind: "Business website",
@@ -540,9 +540,9 @@ const caseData = [
     project: projects[1],
     nl: {
       breadcrumb: "GSK Portfolio",
-      metaTitle: "Case: portfolio-website GSK Portfolio | BlueStar Development",
+      metaTitle: "Case: portfolio-website GSK Portfolio | BlueStar",
       metaDescription:
-        "Hoe BlueStar Development een strakke, moderne portfolio-website bouwde met een donker futuristisch thema, live GitHub-activiteit en soepele scroll-animaties.",
+        "Hoe BlueStar een strakke, moderne portfolio-website bouwde met een donker futuristisch thema, live GitHub-activiteit en soepele scroll-animaties.",
       kind: "Portfolio",
       client: "Persoonlijke portfolio-website",
       heading: ["", "GSK Portfolio", ": een portfolio met een eigen gezicht"],
@@ -565,7 +565,7 @@ const caseData = [
     },
     en: {
       breadcrumb: "GSK Portfolio",
-      metaTitle: "Case: GSK Portfolio website | BlueStar Development",
+      metaTitle: "Case: GSK Portfolio website | BlueStar",
       metaDescription:
         "How BlueStar Development built a sleek, modern portfolio website with a dark futuristic theme, live GitHub activity and smooth scroll animations.",
       kind: "Portfolio",

@@ -11,7 +11,7 @@ const legalData = [
     title: "Privacybeleid",
     heading: ["", "Privacybeleid"],
     updated: "Laatst bijgewerkt: 17 juni 2026",
-    metaTitle: "Privacybeleid | BlueStar Development",
+    metaTitle: "Privacybeleid | BlueStar",
     metaDescription:
       "Lees welke persoonsgegevens BlueStar Development verzamelt, waarom we ze verwerken, hoe lang we ze bewaren en welke rechten je hebt.",
     sections: [
@@ -72,7 +72,7 @@ const legalData = [
     title: "Algemene voorwaarden",
     heading: ["", "Algemene voorwaarden"],
     updated: "Versie 1.0 · 2026",
-    metaTitle: "Algemene voorwaarden | BlueStar Development",
+    metaTitle: "Algemene voorwaarden | BlueStar",
     metaDescription:
       "De algemene voorwaarden van BlueStar Development voor offertes, overeenkomsten, betaling, oplevering, hosting en onderhoud.",
     intro:
@@ -140,7 +140,7 @@ const legalData = [
     title: "Disclaimer",
     heading: ["", "Disclaimer"],
     updated: "Laatst bijgewerkt: 17 juni 2026",
-    metaTitle: "Disclaimer | BlueStar Development",
+    metaTitle: "Disclaimer | BlueStar",
     metaDescription:
       "De disclaimer van BlueStar Development over het gebruik van deze website, aansprakelijkheid, externe links en intellectueel eigendom.",
     sections: [

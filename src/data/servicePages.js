@@ -15,6 +15,7 @@
 //   areaServed schema.org-gebied voor het Service-blok (standaard heel Nederland)
 //   local      true = niet tonen in het Related-blok van andere dienstpagina's
 //   related    slugs voor het Related-blok van déze pagina (standaard alle andere)
+//   articles   slugs van blogartikelen (posts.js) voor "Lees ook" onder het Related-blok
 
 const BASE = "https://bluestardevelopment.nl";
 
@@ -25,10 +26,12 @@ const pageData = [
     icon: "website",
     serviceType: "Website laten maken",
     blocks: ["included", "case", "sections", "process", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["hoe-lang-duurt-website-laten-maken", "website-laten-maken-of-zelf-bouwen", "waarom-levert-mijn-website-geen-aanvragen-op"],
     sectionIcons: ["users", "gauge", "tag", "lifebuoy"],
     nl: {
       breadcrumb: "Website laten maken",
-      metaTitle: "Website laten maken op maat | BlueStar Development",
+      metaTitle: "Website laten maken op maat | BlueStar",
       metaDescription:
         "Website laten maken die snel laadt, goed vindbaar is in Google en klanten oplevert. Eigen ontwerp, prijs in overleg en meestal binnen 4 tot 8 weken live.",
       heading: ["", "Website laten maken", " die klanten oplevert"],
@@ -52,7 +55,7 @@ const pageData = [
           },
           {
             title: "Snel op elk scherm",
-            text: "Responsief gebouwd en geoptimaliseerd tot een Lighthouse-score van 100/100, op mobiel en desktop.",
+            text: "Responsief gebouwd, met groene Lighthouse-scores (we streven naar 90+) op mobiel en desktop.",
           },
           {
             title: "Vindbaar in Google",
@@ -123,7 +126,7 @@ const pageData = [
     },
     en: {
       breadcrumb: "Website design",
-      metaTitle: "Custom website design | BlueStar Development",
+      metaTitle: "Custom website design | BlueStar",
       metaDescription:
         "A website that loads fast, ranks well in Google and brings in customers. A design of your own, price by arrangement and usually live within 4 to 8 weeks.",
       heading: ["A ", "custom website", " that brings in customers"],
@@ -142,7 +145,7 @@ const pageData = [
           "With a custom website this is included in the price as standard: you don't have to ask for it and nothing is added afterwards.",
         items: [
           { title: "A design of your own", text: "No template, but a design built around your brand, your customers and what they need to do on your site." },
-          { title: "Fast on every screen", text: "Responsive and optimised to a Lighthouse score of 100/100, on mobile and desktop." },
+          { title: "Fast on every screen", text: "Responsive, with green Lighthouse scores (we aim for 90+) on mobile and desktop." },
           { title: "Findable in Google", text: "A clean technical foundation: fast pages, logical headings, metadata and HTML Google can read right away." },
           { title: "Accessible to everyone", text: "Built to WCAG AA, so your site also works with a screen reader or just a keyboard." },
           { title: "Secure online", text: "An SSL certificate, hosting on a fast CDN and daily backups are included as standard." },
@@ -212,10 +215,12 @@ const pageData = [
       },
     },
     blocks: ["included", "sections", "case", "process", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
     sectionIcons: ["users", "signpost", "gauge", "tag"],
     nl: {
       breadcrumb: "Website laten maken Amsterdam",
-      metaTitle: "Website laten maken Amsterdam | BlueStar Development",
+      metaTitle: "Website laten maken Amsterdam | BlueStar",
       metaDescription:
         "Website laten maken in Amsterdam? Lokaal webbureau voor webdesign en website bouwen op maat. Persoonlijk contact, meestal 4 tot 8 weken live.",
       heading: ["", "Website laten maken in Amsterdam", " bij een lokaal webbureau"],
@@ -247,7 +252,7 @@ const pageData = [
           },
           {
             title: "Snel op elk scherm",
-            text: "Veel Amsterdammers zoeken onderweg. We bouwen mobiel eerst en optimaliseren tot een Lighthouse-score van 100/100.",
+            text: "Veel Amsterdammers zoeken onderweg. We bouwen mobiel eerst en streven naar een Lighthouse-score van 90+.",
           },
           {
             title: "Vindbaar in Google",
@@ -320,7 +325,7 @@ const pageData = [
     },
     en: {
       breadcrumb: "Website design Amsterdam",
-      metaTitle: "Website design in Amsterdam | BlueStar Development",
+      metaTitle: "Website design in Amsterdam | BlueStar",
       metaDescription:
         "Website design in Amsterdam by a local web agency. Custom websites, meet in person, price by arrangement and usually live within 4 to 8 weeks.",
       heading: ["", "Website design in Amsterdam", " from a local web agency"],
@@ -341,7 +346,7 @@ const pageData = [
           { title: "Meet in person", text: "We meet in Amsterdam or call online, whatever suits you. You talk to the person who builds your website, not an intermediary." },
           { title: "Same language, same time zone", text: "No time difference and no language barrier. Your email or call is answered within 24 hours." },
           { title: "A design of your own", text: "No template, but a design built around your brand and your customers in the city." },
-          { title: "Fast on every screen", text: "Many people in Amsterdam search on the go. We build mobile first and optimise to a Lighthouse score of 100/100." },
+          { title: "Fast on every screen", text: "Many people in Amsterdam search on the go. We build mobile first and aim for a Lighthouse score of 90+." },
           { title: "Findable in Google", text: "A clean technical foundation, with your copy and metadata making clear where you are and who you help." },
           { title: "It's all yours", text: "Hosting, SSL and daily backups are included. After delivery we hand over all files." },
         ],
@@ -384,10 +389,12 @@ const pageData = [
     icon: "webapp",
     serviceType: "Webapplicatie laten maken",
     blocks: ["included", "sections", "process", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["wat-is-een-webapplicatie", "app-laten-maken-of-webapplicatie", "waarom-wij-react-gebruiken"],
     sectionIcons: ["signpost", "compare", "sliders", "shield", "calculator"],
     nl: {
       breadcrumb: "Webapplicatie laten maken",
-      metaTitle: "Webapplicatie laten maken op maat | BlueStar Development",
+      metaTitle: "Webapplicatie laten maken op maat | BlueStar",
       metaDescription:
         "Webapplicatie laten maken die past bij jouw werkproces: klantportalen, planningstools en interne dashboards. Maatwerk in de browser, offerte op maat.",
       heading: ["", "Webapplicatie laten maken", " rond jouw werkproces"],
@@ -496,9 +503,9 @@ const pageData = [
     },
     en: {
       breadcrumb: "Web application development",
-      metaTitle: "Custom web application development | BlueStar Development",
+      metaTitle: "Custom web application development | BlueStar",
       metaDescription:
-        "A custom web application that fits your workflow: client portals, planning tools and internal dashboards. Built for the browser, quoted after a scoping call.",
+        "A custom web application that fits your workflow: client portals, planning tools and internal dashboards. Built for the browser, quoted after a call.",
       heading: ["A ", "custom web application", " built around your workflow"],
       lead:
         "Is your business stuck in spreadsheets, scattered emails and manual work? A custom web application brings it together in one clear system that your team and customers simply use in the browser. We build what your process needs, without unnecessary features.",
@@ -564,12 +571,14 @@ const pageData = [
     icon: "portal",
     serviceType: "Klantportaal laten maken",
     blocks: ["included", "sections", "process", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["wat-is-een-klantportaal", "wat-is-een-webapplicatie", "app-laten-maken-of-webapplicatie"],
     sectionIcons: ["signpost", "shield", "compare", "calculator"],
     nl: {
       breadcrumb: "Klantportaal laten maken",
-      metaTitle: "Klantportaal laten maken op maat | BlueStar Development",
+      metaTitle: "Klantportaal laten maken op maat | BlueStar",
       metaDescription:
-        "Klantportaal laten maken of ontwikkelen? Een veilig klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken. Gebouwd rond jouw proces.",
+        "Klantportaal laten maken? Een veilig klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken. Gebouwd rond jouw proces.",
       heading: ["", "Klantportaal laten maken", " waar je klanten zelf alles vinden"],
       lead:
         "Beantwoord je steeds dezelfde vragen over de status van een opdracht, een factuur of een document? Met een klantportaal op maat loggen klanten in en vinden ze het zelf, op elk moment en op elk apparaat. Jij houdt tijd over voor het echte werk.",
@@ -667,7 +676,7 @@ const pageData = [
     },
     en: {
       breadcrumb: "Client portal development",
-      metaTitle: "Custom client portal development | BlueStar Development",
+      metaTitle: "Custom client portal development | BlueStar",
       metaDescription:
         "A secure custom client portal where customers view their own documents, invoices and status. Built around your process, in your own branding.",
       heading: ["", "Client portal development", " where customers find everything themselves"],
@@ -732,10 +741,12 @@ const pageData = [
     price: "49",
     priceUnit: "MON",
     blocks: ["included", "sections", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["wat-kost-een-website-per-jaar", "core-web-vitals-uitgelegd", "wcag-toegankelijkheid-website"],
     sectionIcons: ["shield", "cloud", "calculator"],
     nl: {
       breadcrumb: "Website onderhoud en hosting",
-      metaTitle: "Website onderhoud en hosting | BlueStar Development",
+      metaTitle: "Website onderhoud en hosting | BlueStar",
       metaDescription:
         "Website onderhoud vanaf €49 per maand: updates, beveiliging, back-ups en technische hulp. Hosting met SSL en dagelijkse back-ups inbegrepen.",
       heading: ["", "Website onderhoud", " en hosting"],
@@ -822,7 +833,7 @@ const pageData = [
     },
     en: {
       breadcrumb: "Website maintenance and hosting",
-      metaTitle: "Website maintenance and hosting | BlueStar Development",
+      metaTitle: "Website maintenance and hosting | BlueStar",
       metaDescription:
         "Website maintenance from €49 per month: software updates, security patches, backup checks and technical help. Hosting with SSL and daily backups included.",
       heading: ["", "Website maintenance", " and hosting"],
@@ -879,12 +890,14 @@ const pageData = [
     updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "pricing",
     blocks: ["pricing", "sections", "faq", "related"],
+    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
+    articles: ["wat-kost-een-website-per-jaar", "website-laten-maken-of-zelf-bouwen", "website-laten-maken-zzp"],
     sectionIcons: ["compare", "calculator", "sliders", "cycle", "scales"],
     nl: {
       breadcrumb: "Prijzen",
-      metaTitle: "Wat kost een website laten maken? | BlueStar Development",
+      metaTitle: "Wat kost een website laten maken? | BlueStar",
       metaDescription:
-        "Wat kost een website laten maken? Een basiswebsite vanaf €495, een website op maat in overleg, onderhoud vanaf €49 per maand en webapplicaties op aanvraag. Prijzen excl. btw.",
+        "Wat kost een website laten maken? Basiswebsite vanaf €495, op maat in overleg, onderhoud vanaf €49 per maand. Webapplicaties op aanvraag. Excl. btw.",
       heading: ["Wat kost een ", "website laten maken", "?"],
       lead:
         "Een website laten maken kan een paar honderd euro kosten, maar ook tienduizenden. Het verschil zit in wat er gebouwd wordt en wat er in de prijs zit. Bij ons weet je vooraf waar je aan toe bent: een basiswebsite begint bij €495, onderhoud bij €49 per maand, en voor een website op maat of een webapplicatie krijg je een offerte op maat.",
@@ -919,7 +932,7 @@ const pageData = [
         },
         {
           heading: "Waarom de goedkoopste website vaak duurder uitvalt",
-          body: `Een website van een paar honderd euro op basis van een standaardtemplate lijkt aantrekkelijk. Maar zo'n site laadt vaak traag, scoort matig in Google en lijkt op die van concurrenten. Dan betaal je alsnog: in gemiste aanvragen, of met een nieuwe website een paar jaar later.\n\nDaarom is onze basiswebsite eerlijk over wat hij is: een nette one-pager om snel online te zijn. Moet je site klanten opleveren, dan kies je een website op maat, met een eigen ontwerp, een Lighthouse-score van 100/100, toegankelijkheid volgens WCAG AA en 30 dagen support na de lancering. Hoe we dat doen, lees je bij [website laten maken](/website-laten-maken).`,
+          body: `Een website van een paar honderd euro op basis van een standaardtemplate lijkt aantrekkelijk. Maar zo'n site laadt vaak traag, scoort matig in Google en lijkt op die van concurrenten. Dan betaal je alsnog: in gemiste aanvragen, of met een nieuwe website een paar jaar later.\n\nDaarom is onze basiswebsite eerlijk over wat hij is: een nette one-pager om snel online te zijn. Moet je site klanten opleveren, dan kies je een website op maat, met een eigen ontwerp, groene scores in Lighthouse als doel, toegankelijkheid volgens WCAG AA en 30 dagen support na de lancering. Hoe we dat doen, lees je bij [website laten maken](/website-laten-maken).`,
         },
       ],
       faq: {
@@ -959,9 +972,9 @@ const pageData = [
     },
     en: {
       breadcrumb: "Pricing",
-      metaTitle: "What does a website cost? | BlueStar Development",
+      metaTitle: "What does a website cost? | BlueStar",
       metaDescription:
-        "What does a website cost? A basic website from €495, a custom website by arrangement, maintenance from €49 per month and web applications on request. Prices excl. VAT.",
+        "What does a website cost? A basic website from €495, custom by arrangement, maintenance from €49 per month, web apps on request. Excl. VAT.",
       heading: ["What does a ", "website", " cost?"],
       lead:
         "A website can cost a few hundred euros, but also tens of thousands. The difference lies in what gets built and what the price includes. With us you know where you stand in advance: a basic website starts at €495, maintenance at €49 per month, and for a custom website or a web application you get a custom quote.",
@@ -996,7 +1009,7 @@ const pageData = [
         },
         {
           heading: "Why the cheapest website often costs more",
-          body: `A website of a few hundred euros based on a standard template looks attractive. But such a site often loads slowly, ranks poorly in Google and looks like your competitors'. You end up paying anyway: in missed enquiries, or with a new website a few years later.\n\nThat's why our basic website is honest about what it is: a tidy one-pager to get online quickly. If your site needs to bring in customers, choose a custom website, with a design of your own, a Lighthouse score of 100/100, WCAG AA accessibility and 30 days of support after launch. Read how we do that on [custom website design](/website-laten-maken).`,
+          body: `A website of a few hundred euros based on a standard template looks attractive. But such a site often loads slowly, ranks poorly in Google and looks like your competitors'. You end up paying anyway: in missed enquiries, or with a new website a few years later.\n\nThat's why our basic website is honest about what it is: a tidy one-pager to get online quickly. If your site needs to bring in customers, choose a custom website, with a design of your own, green Lighthouse scores as a goal, WCAG AA accessibility and 30 days of support after launch. Read how we do that on [custom website design](/website-laten-maken).`,
         },
       ],
       faq: {

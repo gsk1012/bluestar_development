@@ -68,7 +68,7 @@ const en = {
     facts: [
       { value: "4–8 weeks", label: "until your custom site is live" },
       { value: "30 days", label: "free support after launch" },
-      { value: "100/100", label: "Lighthouse score on custom sites" },
+      { value: "90+", label: "Lighthouse target score on custom sites" },
       { value: "1", label: "dedicated point of contact" },
     ],
   },
@@ -306,6 +306,7 @@ const en = {
     caseMore: "More work",
     relatedHeading: ["More ", "services"],
     readMore: "Read more",
+    readAlso: "Read also",
   },
   pages: {
     portfolio: "Portfolio",
@@ -320,7 +321,7 @@ const en = {
     legalOnlyDutch: "This document is only available in Dutch.",
   },
   notFound: {
-    metaTitle: "Page not found | BlueStar Development",
+    metaTitle: "Page not found | BlueStar",
     label: "ERROR 404",
     line1: "This building",
     line2: "isn't here.",

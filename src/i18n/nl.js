@@ -71,7 +71,7 @@ const nl = {
     facts: [
       { value: "4–8 weken", label: "tot je site op maat live staat" },
       { value: "30 dagen", label: "gratis support na lancering" },
-      { value: "100/100", label: "Lighthouse-score bij maatwerk" },
+      { value: "90+", label: "Lighthouse-streefscore bij maatwerk" },
       { value: "1", label: "vast aanspreekpunt" },
     ],
   },
@@ -312,6 +312,7 @@ const nl = {
     caseMore: "Meer werk",
     relatedHeading: ["Meer ", "diensten"],
     readMore: "Lees meer",
+    readAlso: "Lees ook",
   },
   pages: {
     portfolio: "Portfolio",
@@ -326,7 +327,7 @@ const nl = {
     legalOnlyDutch: "",
   },
   notFound: {
-    metaTitle: "Pagina niet gevonden | BlueStar Development",
+    metaTitle: "Pagina niet gevonden | BlueStar",
     label: "FOUT 404",
     line1: "Dit pand",
     line2: "staat er niet.",

@@ -13,7 +13,7 @@ const postData = [
       imageAlt: "Een overzicht van de kosten van een website",
       title: "Wat kost een website per jaar? Alle vaste kosten op een rij",
       metaDescription:
-        "Wat kost een website per jaar of per maand? Domeinnaam, hosting, SSL, onderhoud en licenties op een rij, met indicaties per soort website en tips om te besparen.",
+        "Wat kost een website per jaar of per maand? Domein, hosting, SSL, onderhoud en licenties op een rij, met indicaties per soort website en bespaartips.",
       excerpt:
         "Na de bouw is een website niet gratis. Je betaalt elk jaar voor je domeinnaam, hosting en onderhoud, en soms voor licenties. Hier lees je welke kosten er zijn, wat gangbaar is en waar je op let.",
       sections: [
@@ -31,11 +31,11 @@ const postData = [
         },
         {
           heading: "Hosting",
-          body: `Hosting is de plek waar je website draait. Er zijn grofweg drie soorten:\n\n- **Gedeelde hosting**: je site staat met veel andere sites op één server. Goedkoop, maar soms traag als het druk is\n- **Beheerde hosting**: de aanbieder zorgt voor updates, back-ups en snelheid. Duurder, maar je hebt er weinig omkijken naar\n- **Statische hosting via een CDN**: geschikt voor snelle, vooraf opgebouwde websites. De site wordt verspreid over servers wereldwijd en laadt daardoor snel\n\nGoedkope hosting kan duur uitvallen als je site traag wordt. Bezoekers haken dan af, en Google ziet het terug in de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
+          body: `Hosting is de plek waar je website draait. Er zijn grofweg drie soorten:\n\n- **Gedeelde hosting**: je site staat met veel andere sites op één server. Goedkoop, maar soms traag als het druk is\n- **Beheerde hosting**: de aanbieder zorgt voor updates, back-ups en snelheid. Duurder, maar je hebt er weinig omkijken naar\n- **Statische hosting via een CDN**: geschikt voor snelle, vooraf opgebouwde websites. De site wordt verspreid over servers wereldwijd en laadt daardoor meestal snel\n\nGoedkope hosting kan duur uitvallen als je site traag wordt. Bezoekers kunnen dan afhaken, en dat kan terug te zien zijn in de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "Onderhoud",
-          body: `Onderhoud is de post die het vaakst wordt vergeten. Toch is hij nodig: software, plugins en servers krijgen updates, vaak om beveiligingslekken te dichten. Een site die jaren niet is bijgewerkt, is een makkelijk doelwit.\n\nGoed onderhoud bevat meestal:\n\n- Software- en beveiligingsupdates\n- Controle van de back-ups\n- Een check of formulieren en koppelingen nog werken\n- Hulp bij technische vragen\n\nHoeveel onderhoud nodig is, hangt af van hoe je site gebouwd is. Een WordPress-site met veel plugins vraagt meer dan een eenvoudige, statische site. Bij ons begint [onderhoud en support](/website-onderhoud) bij €49 per maand.`,
+          body: `Onderhoud is de post die het vaakst wordt vergeten. Toch is hij nodig: software, plugins en servers krijgen updates, vaak om beveiligingslekken te dichten. Een site die jaren niet is bijgewerkt, kan een makkelijk doelwit zijn.\n\nGoed onderhoud bevat meestal:\n\n- Software- en beveiligingsupdates\n- Controle van de back-ups\n- Een check of formulieren en koppelingen nog werken\n- Hulp bij technische vragen\n\nHoeveel onderhoud nodig is, hangt af van hoe je site gebouwd is. Een WordPress-site met veel plugins vraagt meer dan een eenvoudige, statische site. Bij ons begint [onderhoud en support](/website-onderhoud) bij €49 per maand.`,
         },
         {
           heading: "Indicatie per soort website",
@@ -43,7 +43,7 @@ const postData = [
         },
         {
           heading: "Zo bespaar je zonder risico",
-          body: `- **Vraag naar alle jaarlijkse kosten** voordat je een website laat bouwen, niet alleen naar de bouwprijs\n- **Let op het tweede jaar**: welkomstkortingen op domein en hosting vervallen vaak\n- **Vermijd onnodige plugins en licenties**: elke plugin kost onderhoud, en soms geld\n- **Kies een lichte, snelle site**: die heeft minder onderhoud nodig en lagere hostingkosten\n- **Houd het eigendom bij jezelf**: domeinnaam en bestanden op jouw naam, zodat je vrij bent om over te stappen\n\nWil je weten wat een website voor jouw bedrijf kost, inclusief de jaarlijkse kosten? Bekijk onze [prijzen](/prijzen) of [neem contact op](/contact).`,
+          body: `- **Vraag naar alle jaarlijkse kosten** voordat je een website laat bouwen, niet alleen naar de bouwprijs\n- **Let op het tweede jaar**: welkomstkortingen op domein en hosting vervallen vaak\n- **Vermijd onnodige plugins en licenties**: elke plugin kost onderhoud, en soms geld\n- **Kies een lichte, snelle site**: die heeft vaak minder onderhoud nodig en lagere hostingkosten\n- **Houd het eigendom bij jezelf**: domeinnaam en bestanden op jouw naam, zodat je vrij bent om over te stappen\n\nWil je weten wat een website voor jouw bedrijf kost, inclusief de jaarlijkse kosten? Bekijk onze [prijzen](/prijzen) of [neem contact op](/contact).`,
         },
         {
           heading: "Veelgestelde vragen",
@@ -56,7 +56,7 @@ const postData = [
       imageAlt: "An overview of the costs of a website",
       title: "What does a website cost per year? All recurring costs listed",
       metaDescription:
-        "What does a website cost per year or per month? Domain name, hosting, SSL, maintenance and licences listed, with indications per type of website and tips to save.",
+        "What does a website cost per year or month? Domain, hosting, SSL, maintenance and licences listed, with indications per type of website and tips to save.",
       excerpt:
         "After it's built, a website isn't free. Every year you pay for your domain name, hosting and maintenance, and sometimes for licences. Here's what the costs are, what's common and what to watch out for.",
       sections: [
@@ -74,11 +74,11 @@ const postData = [
         },
         {
           heading: "Hosting",
-          body: `Hosting is where your website runs. There are roughly three kinds:\n\n- **Shared hosting**: your site sits on one server with many other sites. Cheap, but sometimes slow when it's busy\n- **Managed hosting**: the provider handles updates, backups and speed. More expensive, but little to worry about\n- **Static hosting via a CDN**: suited to fast, pre-built websites. The site is spread across servers worldwide and loads quickly\n\nCheap hosting can turn out expensive if your site gets slow. Visitors leave, and Google sees it in the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
+          body: `Hosting is where your website runs. There are roughly three kinds:\n\n- **Shared hosting**: your site sits on one server with many other sites. Cheap, but sometimes slow when it's busy\n- **Managed hosting**: the provider handles updates, backups and speed. More expensive, but little to worry about\n- **Static hosting via a CDN**: suited to fast, pre-built websites. The site is spread across servers worldwide and usually loads quickly\n\nCheap hosting can turn out expensive if your site gets slow. Visitors may leave, and it can show up in the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "Maintenance",
-          body: `Maintenance is the cost most often forgotten. Yet it's needed: software, plugins and servers get updates, often to close security holes. A site that hasn't been updated for years is an easy target.\n\nGood maintenance usually includes:\n\n- Software and security updates\n- Checking the backups\n- Checking that forms and integrations still work\n- Help with technical questions\n\nHow much maintenance is needed depends on how your site is built. A WordPress site with many plugins needs more than a simple, static site. With us, [maintenance and support](/website-onderhoud) starts at €49 per month.`,
+          body: `Maintenance is the cost most often forgotten. Yet it's needed: software, plugins and servers get updates, often to close security holes. A site that hasn't been updated for years can be an easy target.\n\nGood maintenance usually includes:\n\n- Software and security updates\n- Checking the backups\n- Checking that forms and integrations still work\n- Help with technical questions\n\nHow much maintenance is needed depends on how your site is built. A WordPress site with many plugins needs more than a simple, static site. With us, [maintenance and support](/website-onderhoud) starts at €49 per month.`,
         },
         {
           heading: "Indication per type of website",
@@ -86,7 +86,7 @@ const postData = [
         },
         {
           heading: "How to save without risk",
-          body: `- **Ask about all yearly costs** before having a website built, not just the build price\n- **Watch the second year**: introductory discounts on domain and hosting often expire\n- **Avoid unnecessary plugins and licences**: every plugin costs maintenance, and sometimes money\n- **Choose a light, fast site**: it needs less maintenance and cheaper hosting\n- **Keep ownership yourself**: domain name and files in your name, so you're free to switch\n\nWant to know what a website costs for your business, including the yearly costs? See our [pricing](/prijzen) or [get in touch](/contact).`,
+          body: `- **Ask about all yearly costs** before having a website built, not just the build price\n- **Watch the second year**: introductory discounts on domain and hosting often expire\n- **Avoid unnecessary plugins and licences**: every plugin costs maintenance, and sometimes money\n- **Choose a light, fast site**: it often needs less maintenance and cheaper hosting\n- **Keep ownership yourself**: domain name and files in your name, so you're free to switch\n\nWant to know what a website costs for your business, including the yearly costs? See our [pricing](/prijzen) or [get in touch](/contact).`,
         },
         {
           heading: "Frequently asked questions",
@@ -106,7 +106,7 @@ const postData = [
       imageAlt: "Zoekresultaten in Google op een laptop",
       title: "Website vindbaar maken in Google: een stappenplan",
       metaDescription:
-        "Zo maak je je website beter vindbaar in Google: Search Console, Bedrijfsprofiel, titels, snelheid en content. Tien stappen die je grotendeels gratis zelf doet.",
+        "Maak je website beter vindbaar in Google: Search Console, Bedrijfsprofiel, titels, snelheid en content. Tien stappen die je grotendeels gratis zelf doet.",
       excerpt:
         "Een website die niemand vindt, levert niets op. Met deze tien stappen maak je je site beter vindbaar in Google. De meeste kun je zelf en gratis doen, zonder technische kennis.",
       sections: [
@@ -120,7 +120,7 @@ const postData = [
         },
         {
           heading: "2. Maak een Google Bedrijfsprofiel aan",
-          body: `Zoekt iemand een dienst in de buurt, dan toont Google vaak eerst een kaart met bedrijven. Daar kom je alleen in met een gratis **Google Bedrijfsprofiel**.\n\nVul het volledig in: juiste categorie, openingstijden, werkgebied, foto's van je werk en een link naar je website. Vraag tevreden klanten om een review. Voor lokale bedrijven is dit vaak de snelste winst.`,
+          body: `Zoekt iemand een dienst in de buurt, dan toont Google vaak eerst een kaart met bedrijven. Daar kom je meestal alleen in met een gratis **Google Bedrijfsprofiel**.\n\nVul het volledig in: juiste categorie, openingstijden, werkgebied, foto's van je werk en een link naar je website. Vraag tevreden klanten om een review. Voor lokale bedrijven is dit vaak de snelste winst. Werk je vooral in Amsterdam? Lees dan over [website laten maken in Amsterdam](/website-laten-maken-amsterdam).`,
         },
         {
           heading: "3. Geef elke dienst een eigen pagina",
@@ -136,11 +136,11 @@ const postData = [
         },
         {
           heading: "6. Zorg dat je site snel is, ook op mobiel",
-          body: `De meeste zoekopdrachten gebeuren op een telefoon. Een trage site kost bezoekers, en Google weegt de gebruikservaring mee via de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest je site gratis met PageSpeed Insights. De grootste boosdoeners zijn meestal te grote afbeeldingen, te veel plugins en goedkope hosting. Lees ook [wat een Lighthouse-score is](/blog/wat-is-een-lighthouse-score).`,
+          body: `Een groot deel van de zoekopdrachten gebeurt op een telefoon. Een trage site kan bezoekers kosten, en Google weegt de gebruikservaring mee via de [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest je site gratis met PageSpeed Insights. De grootste boosdoeners zijn meestal te grote afbeeldingen, te veel plugins en goedkope hosting. Lees ook [wat een Lighthouse-score is](/blog/wat-is-een-lighthouse-score).`,
         },
         {
           heading: "7. Schrijf content die vragen beantwoordt",
-          body: `Mensen zoeken niet alleen naar een dienst, maar ook naar antwoorden: wat kost het, hoe lang duurt het, wat is beter? Wie die vragen goed beantwoordt, wordt gevonden door mensen die zich aan het oriënteren zijn.\n\nBeantwoord de vragen die je klanten je in het echt stellen, in een blog of in een FAQ op je dienstpagina. Geef een eerlijk, concreet antwoord, met voorbeelden uit je eigen praktijk. Dat is precies wat Google wil laten zien.`,
+          body: `Mensen zoeken niet alleen naar een dienst, maar ook naar antwoorden: wat kost het, hoe lang duurt het, wat is beter? Wie die vragen goed beantwoordt, wordt gevonden door mensen die zich aan het oriënteren zijn.\n\nBeantwoord de vragen die je klanten je in het echt stellen, in een blog of in een FAQ op je dienstpagina. Geef een eerlijk, concreet antwoord, met voorbeelden uit je eigen praktijk. Dat sluit aan bij wat Google zoekers wil laten zien.`,
         },
         {
           heading: "8. Link je pagina's slim aan elkaar",
@@ -148,7 +148,7 @@ const postData = [
         },
         {
           heading: "9. Verzamel reviews en vermeldingen",
-          body: `Google vertrouwt een site meer als anderen ernaar verwijzen. Dat hoeven geen honderden links te zijn. Begin bij wat logisch is:\n\n- Reviews op je Google Bedrijfsprofiel\n- Een vermelding bij je branchevereniging of keurmerk\n- Een link vanaf de site van een samenwerkingspartner of leverancier\n- Lokale bedrijvengidsen en het ondernemersnetwerk in je regio\n\nKoop geen links. Dat levert op zijn best niets op, en op zijn slechtst een straf van Google.`,
+          body: `Links van andere sites zijn voor Google een signaal dat je site de moeite waard is. Dat hoeven geen honderden links te zijn. Begin bij wat logisch is:\n\n- Reviews op je Google Bedrijfsprofiel\n- Een vermelding bij je branchevereniging of keurmerk\n- Een link vanaf de site van een samenwerkingspartner of leverancier\n- Lokale bedrijvengidsen en het ondernemersnetwerk in je regio\n\nKoop geen links: volgens het [spambeleid van Google](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) is dat linkspam, en sites die het beleid overtreden kunnen lager of helemaal niet meer in de resultaten staan.`,
         },
         {
           heading: "10. Meet, verbeter en wees geduldig",
@@ -156,7 +156,7 @@ const postData = [
         },
         {
           heading: "Wanneer schakel je hulp in?",
-          body: `Veel van deze stappen kun je zelf doen. Hulp is slim als de techniek van je site in de weg zit: een trage site, pagina's die niet geïndexeerd worden, of een site die niet goed werkt op mobiel. Dan is repareren soms duurder dan opnieuw beginnen.\n\nElke [website op maat](/website-laten-maken) die we bouwen, is technisch klaar voor Google: snel, met een duidelijke structuur, eigen titels per pagina en een sitemap. [Neem contact op](/contact) als je wilt dat we vrijblijvend naar je huidige site kijken.`,
+          body: `Veel van deze stappen kun je zelf doen. Hulp is slim als de techniek van je site in de weg zit: een trage site, pagina's die niet geïndexeerd worden, of een site die niet goed werkt op mobiel. Dan is repareren soms duurder dan opnieuw beginnen.\n\nElke [website op maat](/website-laten-maken) die we bouwen, bouwen we met Google in gedachten: snel, met een duidelijke structuur, eigen titels per pagina en een sitemap. [Neem contact op](/contact) als je wilt dat we vrijblijvend naar je huidige site kijken.`,
         },
       ],
     },
@@ -165,7 +165,7 @@ const postData = [
       imageAlt: "Search results in Google on a laptop",
       title: "Making your website findable in Google: a step-by-step plan",
       metaDescription:
-        "How to make your website easier to find in Google: from Search Console and your Business Profile to titles, speed and good content. Ten steps you can mostly do yourself, for free.",
+        "Make your website easier to find in Google: Search Console, Business Profile, titles, speed and content. Ten steps you can mostly do yourself, for free.",
       excerpt:
         "A website nobody finds delivers nothing. With these ten steps you make your site easier to find in Google. Most of them you can do yourself, for free, without technical knowledge.",
       sections: [
@@ -179,7 +179,7 @@ const postData = [
         },
         {
           heading: "2. Create a Google Business Profile",
-          body: `When someone searches for a service nearby, Google often shows a map with businesses first. You only appear there with a free **Google Business Profile**.\n\nFill it in completely: the right category, opening hours, service area, photos of your work and a link to your website. Ask satisfied customers for a review. For local businesses this is often the quickest win.`,
+          body: `When someone searches for a service nearby, Google often shows a map with businesses first. You usually only appear there with a free **Google Business Profile**.\n\nFill it in completely: the right category, opening hours, service area, photos of your work and a link to your website. Ask satisfied customers for a review. For local businesses this is often the quickest win. Mainly working in Amsterdam? Read about [website design in Amsterdam](/website-laten-maken-amsterdam).`,
         },
         {
           heading: "3. Give every service its own page",
@@ -195,11 +195,11 @@ const postData = [
         },
         {
           heading: "6. Make sure your site is fast, on mobile too",
-          body: `Most searches happen on a phone. A slow site costs visitors, and Google takes the user experience into account through the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest your site for free with PageSpeed Insights. The biggest culprits are usually oversized images, too many plugins and cheap hosting. Also read [what a Lighthouse score is](/blog/wat-is-een-lighthouse-score).`,
+          body: `A large share of searches happens on a phone. A slow site can cost visitors, and Google takes the user experience into account through the [Core Web Vitals](/blog/core-web-vitals-uitgelegd).\n\nTest your site for free with PageSpeed Insights. The biggest culprits are usually oversized images, too many plugins and cheap hosting. Also read [what a Lighthouse score is](/blog/wat-is-een-lighthouse-score).`,
         },
         {
           heading: "7. Write content that answers questions",
-          body: `People don't only search for a service, but also for answers: what does it cost, how long does it take, which is better? If you answer those questions well, you're found by people who are still exploring.\n\nAnswer the questions your customers ask you in real life, in a blog or in an FAQ on your service page. Give an honest, concrete answer, with examples from your own work. That's exactly what Google wants to show.`,
+          body: `People don't only search for a service, but also for answers: what does it cost, how long does it take, which is better? If you answer those questions well, you're found by people who are still exploring.\n\nAnswer the questions your customers ask you in real life, in a blog or in an FAQ on your service page. Give an honest, concrete answer, with examples from your own work. That fits what Google wants to show searchers.`,
         },
         {
           heading: "8. Link your pages together",
@@ -207,7 +207,7 @@ const postData = [
         },
         {
           heading: "9. Collect reviews and mentions",
-          body: `Google trusts a site more when others refer to it. That doesn't need to be hundreds of links. Start with what makes sense:\n\n- Reviews on your Google Business Profile\n- A listing with your trade association or quality mark\n- A link from a partner's or supplier's site\n- Local business directories and the business network in your region\n\nDon't buy links. At best it does nothing, at worst Google penalises you.`,
+          body: `Links from other sites are a signal to Google that your site is worth visiting. That doesn't need to be hundreds of links. Start with what makes sense:\n\n- Reviews on your Google Business Profile\n- A listing with your trade association or quality mark\n- A link from a partner's or supplier's site\n- Local business directories and the business network in your region\n\nDon't buy links: under [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies#link-spam) that is link spam, and sites that break the policies may rank lower or not appear in results at all.`,
         },
         {
           heading: "10. Measure, improve and be patient",
@@ -215,7 +215,7 @@ const postData = [
         },
         {
           heading: "When to get help",
-          body: `You can do many of these steps yourself. Help makes sense when your site's technology gets in the way: a slow site, pages that don't get indexed, or a site that doesn't work well on mobile. Then repairing is sometimes more expensive than starting over.\n\nEvery [custom website](/website-laten-maken) we build is technically ready for Google: fast, with a clear structure, its own titles per page and a sitemap. [Get in touch](/contact) if you'd like us to look at your current site, without obligation.`,
+          body: `You can do many of these steps yourself. Help makes sense when your site's technology gets in the way: a slow site, pages that don't get indexed, or a site that doesn't work well on mobile. Then repairing is sometimes more expensive than starting over.\n\nEvery [custom website](/website-laten-maken) we build is built with Google in mind: fast, with a clear structure, its own titles per page and a sitemap. [Get in touch](/contact) if you'd like us to look at your current site, without obligation.`,
         },
       ],
     },
@@ -249,11 +249,11 @@ const postData = [
         },
         {
           heading: "Waar AI tekortschiet",
-          body: `- **Algemene teksten**: AI schrijft wat gemiddeld past bij jouw branche. Daardoor lijkt je site op die van concurrenten, en mist hij wat jou anders maakt\n- **Vindbaarheid**: een site goed vindbaar maken vraagt keuzes per pagina: welke zoekvraag, welke titel, welke structuur. Dat doet een AI-bouwer niet vanzelf. Lees [hoe je je website vindbaar maakt](/blog/website-vindbaar-maken-in-google)\n- **Fouten met zelfvertrouwen**: AI verzint soms dingen, zoals diensten die je niet aanbiedt of cijfers die niet kloppen. Alles moet je zelf nalezen\n- **Toegankelijkheid**: AI-sites missen vaak goede alt-teksten, contrast en toetsenbordbediening. Daarmee sluit je bezoekers uit, zie [WCAG uitgelegd](/blog/wcag-toegankelijkheid-website)\n- **Eigendom**: een site in een AI-websitebouwer kun je meestal niet meenemen naar een andere aanbieder\n- **Onderhoud**: code die AI schrijft, moet ook onderhouden worden. Wie de code niet begrijpt, kan een fout niet oplossen`,
+          body: `- **Algemene teksten**: AI schrijft wat gemiddeld past bij jouw branche. Daardoor kan je site op die van concurrenten lijken, en mist hij wat jou anders maakt\n- **Vindbaarheid**: een site goed vindbaar maken vraagt keuzes per pagina: welke zoekvraag, welke titel, welke structuur. Dat doet een AI-bouwer niet vanzelf. Lees [hoe je je website vindbaar maakt](/blog/website-vindbaar-maken-in-google)\n- **Fouten met zelfvertrouwen**: AI verzint soms dingen, zoals diensten die je niet aanbiedt of cijfers die niet kloppen. Alles moet je zelf nalezen\n- **Toegankelijkheid**: Bij AI-sites kunnen goede alt-teksten, contrast en toetsenbordbediening ontbreken. Daarmee sluit je bezoekers uit, zie [WCAG uitgelegd](/blog/wcag-toegankelijkheid-website)\n- **Eigendom**: een site in een AI-websitebouwer kun je meestal niet meenemen naar een andere aanbieder\n- **Onderhoud**: code die AI schrijft, moet ook onderhouden worden. Wie de code niet begrijpt, kan een fout niet oplossen`,
         },
         {
           heading: "AI-websitebouwer of webbouwer?",
-          body: `| | AI-websitebouwer | Website laten maken |\n|---|---|---|\n| Tijd tot eerste versie | Minuten | Enkele weken |\n| Kosten | Maandabonnement | Eenmalige bouw, plus hosting en eventueel onderhoud |\n| Teksten | Algemeen, zelf aanpassen | Op jouw bedrijf en klanten afgestemd |\n| Ontwerp | Sjabloon | Eigen ontwerp rond je merk |\n| Vindbaar in Google | Basis | Per pagina ingericht op een zoekvraag |\n| Eigendom | Bij het platform | Bestanden en domein van jou |\n| Hulp bij problemen | Helpdesk van het platform | Een vast aanspreekpunt |`,
+          body: `| | AI-websitebouwer | Website laten maken |\n|---|---|---|\n| Tijd tot eerste versie | Minuten | Meestal 4 tot 8 weken (op maat) |\n| Kosten | Maandabonnement | Eenmalige bouw, plus hosting en eventueel onderhoud |\n| Teksten | Algemeen, zelf aanpassen | Op jouw bedrijf en klanten afgestemd |\n| Ontwerp | Sjabloon | Eigen ontwerp rond je merk |\n| Vindbaar in Google | Basis | Per pagina ingericht op een zoekvraag |\n| Eigendom | Bij het platform | Bestanden en domein van jou |\n| Hulp bij problemen | Helpdesk van het platform | Een vast aanspreekpunt |`,
         },
         {
           heading: "Wanneer is AI een goede keuze?",
@@ -288,11 +288,11 @@ const postData = [
         },
         {
           heading: "Where AI falls short",
-          body: `- **Generic text**: AI writes what fits your industry on average. Your site ends up looking like your competitors', missing what makes you different\n- **Findability**: making a site findable takes decisions per page: which search, which title, which structure. An AI builder doesn't do that by itself. Read [how to make your website findable](/blog/website-vindbaar-maken-in-google)\n- **Confident mistakes**: AI sometimes makes things up, such as services you don't offer or numbers that are wrong. You have to check everything yourself\n- **Accessibility**: AI sites often lack good alt text, contrast and keyboard support. That excludes visitors, see [WCAG explained](/blog/wcag-toegankelijkheid-website)\n- **Ownership**: a site in an AI website builder usually can't be moved to another provider\n- **Maintenance**: code written by AI needs maintenance too. If you don't understand the code, you can't fix a bug`,
+          body: `- **Generic text**: AI writes what fits your industry on average. Your site can end up looking like your competitors', missing what makes you different\n- **Findability**: making a site findable takes decisions per page: which search, which title, which structure. An AI builder doesn't do that by itself. Read [how to make your website findable](/blog/website-vindbaar-maken-in-google)\n- **Confident mistakes**: AI sometimes makes things up, such as services you don't offer or numbers that are wrong. You have to check everything yourself\n- **Accessibility**: AI sites can lack good alt text, contrast and keyboard support. That excludes visitors, see [WCAG explained](/blog/wcag-toegankelijkheid-website)\n- **Ownership**: a site in an AI website builder usually can't be moved to another provider\n- **Maintenance**: code written by AI needs maintenance too. If you don't understand the code, you can't fix a bug`,
         },
         {
           heading: "AI website builder or web developer?",
-          body: `| | AI website builder | Having a website built |\n|---|---|---|\n| Time to first version | Minutes | A few weeks |\n| Costs | Monthly subscription | One-off build, plus hosting and optional maintenance |\n| Text | Generic, adjust yourself | Tailored to your business and customers |\n| Design | Template | Your own design around your brand |\n| Findable in Google | Basic | Each page set up for a search |\n| Ownership | With the platform | Files and domain are yours |\n| Help with problems | The platform's helpdesk | One point of contact |`,
+          body: `| | AI website builder | Having a website built |\n|---|---|---|\n| Time to first version | Minutes | Usually 4 to 8 weeks (custom) |\n| Costs | Monthly subscription | One-off build, plus hosting and optional maintenance |\n| Text | Generic, adjust yourself | Tailored to your business and customers |\n| Design | Template | Your own design around your brand |\n| Findable in Google | Basic | Each page set up for a search |\n| Ownership | With the platform | Files and domain are yours |\n| Help with problems | The platform's helpdesk | One point of contact |`,
         },
         {
           heading: "When is AI a good choice?",
@@ -316,7 +316,7 @@ const postData = [
       imageAlt: "Een zzp'er aan het werk achter een laptop",
       title: "Website laten maken als zzp'er: wat heb je nodig?",
       metaDescription:
-        "Website laten maken als zzp'er? Welke pagina's je nodig hebt, wat er wettelijk op moet, wat het kost en hoe je ervoor zorgt dat je site opdrachten oplevert.",
+        "Website laten maken als zzp'er? Welke pagina's je nodig hebt, wat er wettelijk op moet, wat het kost en hoe je site opdrachten oplevert.",
       excerpt:
         "Als zzp'er is je website vaak de eerste indruk die een opdrachtgever van je krijgt. Je hebt geen grote site nodig, wel een goede. Dit moet erop, dit mag je overslaan en dit kost het.",
       sections: [
@@ -326,7 +326,7 @@ const postData = [
         },
         {
           heading: "Heb je als zzp'er wel een website nodig?",
-          body: `Je kunt opdrachten krijgen via je netwerk, LinkedIn of een platform. Toch zoeken de meeste opdrachtgevers je even op voordat ze contact opnemen. Vinden ze dan niets, of een verouderde site, dan kiezen ze makkelijk iemand anders.\n\nEen eigen website:\n\n- Maakt je zichtbaar voor mensen die je nog niet kennen\n- Laat zien dat je serieus bent, met je eigen domeinnaam en e-mailadres\n- Is van jou, in tegenstelling tot een profiel op een platform\n- Werkt dag en nacht door, ook als je druk bent met een opdracht`,
+          body: `Je kunt opdrachten krijgen via je netwerk, LinkedIn of een platform. Toch zoeken veel opdrachtgevers je even op voordat ze contact opnemen. Vinden ze dan niets, of een verouderde site, dan kiezen ze mogelijk iemand anders.\n\nEen eigen website:\n\n- Maakt je zichtbaar voor mensen die je nog niet kennen\n- Laat zien dat je serieus bent, met je eigen domeinnaam en e-mailadres\n- Is van jou, in tegenstelling tot een profiel op een platform\n- Werkt dag en nacht door, ook als je druk bent met een opdracht`,
         },
         {
           heading: "Welke pagina's heb je nodig?",
@@ -334,7 +334,7 @@ const postData = [
         },
         {
           heading: "Wat moet er wettelijk op je website?",
-          body: `Als ondernemer moet je een paar gegevens op je website zetten:\n\n- Je bedrijfsnaam en je KvK-nummer\n- Je adres of vestigingsplaats, en een e-mailadres waarop je bereikbaar bent\n- Je btw-identificatienummer, als je diensten via internet aanbiedt. Gebruik je **btw-id**, niet je omzetbelastingnummer\n- Een **privacyverklaring** als je via je site persoonsgegevens verzamelt, bijvoorbeeld met een contactformulier\n\nGebruik je cookies die bezoekers volgen, zoals voor advertenties, dan moet je daar eerst toestemming voor vragen. Voor eenvoudige statistieken die bezoekers niet volgen is dat vaak niet nodig. Twijfel je, kijk dan op de site van de KvK of de Autoriteit Persoonsgegevens.`,
+          body: `Als ondernemer moet je een paar gegevens op je website zetten (zie ook de [uitleg van de KvK](https://www.kvk.nl/wetten-en-regels/online-verkopen-deze-regels-moet-je-kennen/)):\n\n- Je bedrijfsnaam en je KvK-nummer\n- Je adres of vestigingsplaats, en een e-mailadres waarop je bereikbaar bent\n- Je btw-identificatienummer, als je diensten via internet aanbiedt. Gebruik je **btw-id**, niet je omzetbelastingnummer\n- Een **privacyverklaring** als je via je site persoonsgegevens verzamelt, bijvoorbeeld met een contactformulier\n\nGebruik je cookies die bezoekers volgen, zoals voor advertenties, dan moet je daar eerst toestemming voor vragen. Voor eenvoudige statistieken die bezoekers niet volgen is dat vaak niet nodig. Twijfel je, kijk dan op de site van de KvK of de Autoriteit Persoonsgegevens.`,
         },
         {
           heading: "Wat kost een website voor een zzp'er?",
@@ -346,7 +346,7 @@ const postData = [
         },
         {
           heading: "Zelf bouwen of laten maken?",
-          body: `Met een websitebouwer of [AI](/blog/website-laten-maken-met-ai) heb je snel iets online, maar het kost je tijd, en die tijd kun je als zzp'er ook declareren. Een gemaakte site is vaak sneller, beter vindbaar en echt van jou.\n\nEen goede middenweg om mee te beginnen: een professionele one-pager, die je later uitbreidt als je bedrijf groeit. Bekijk wat je krijgt bij [website laten maken](/website-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek.`,
+          body: `Met een websitebouwer of [AI](/blog/website-laten-maken-met-ai) heb je snel iets online, maar het kost je tijd, en die tijd kun je als zzp'er ook declareren. Een gemaakte site is vaak sneller, beter vindbaar en echt van jou.\n\nEen goede middenweg om mee te beginnen: een professionele one-pager, die je later uitbreidt als je bedrijf groeit. Bekijk wat je krijgt bij [website laten maken](/website-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek. Werk je in Amsterdam? Lees dan over [website laten maken in Amsterdam](/website-laten-maken-amsterdam).`,
         },
       ],
     },
@@ -365,7 +365,7 @@ const postData = [
         },
         {
           heading: "Do you need a website as a freelancer?",
-          body: `You can get work through your network, LinkedIn or a platform. Still, most clients look you up before getting in touch. If they find nothing, or an outdated site, they easily pick someone else.\n\nA website of your own:\n\n- Makes you visible to people who don't know you yet\n- Shows you're serious, with your own domain name and email address\n- Is yours, unlike a profile on a platform\n- Keeps working day and night, even when you're busy with a job`,
+          body: `You can get work through your network, LinkedIn or a platform. Still, many clients look you up before getting in touch. If they find nothing, or an outdated site, they may pick someone else.\n\nA website of your own:\n\n- Makes you visible to people who don't know you yet\n- Shows you're serious, with your own domain name and email address\n- Is yours, unlike a profile on a platform\n- Keeps working day and night, even when you're busy with a job`,
         },
         {
           heading: "Which pages do you need?",
@@ -373,7 +373,7 @@ const postData = [
         },
         {
           heading: "What's legally required on your website?",
-          body: `As a business owner in the Netherlands you need to put a few details on your website:\n\n- Your business name and Chamber of Commerce (KvK) number\n- Your address or location, and an email address where you can be reached\n- Your VAT identification number, if you offer services online. Use your **VAT ID**, not your turnover tax number\n- A **privacy statement** if you collect personal data through your site, for example with a contact form\n\nIf you use cookies that track visitors, such as for advertising, you need to ask for consent first. For simple statistics that don't track visitors, that's often not needed. If in doubt, check the website of the KvK or the Dutch Data Protection Authority.`,
+          body: `As a business owner in the Netherlands you need to put a few details on your website (see also the [KvK's guidance](https://www.kvk.nl/wetten-en-regels/online-verkopen-deze-regels-moet-je-kennen/), in Dutch):\n\n- Your business name and Chamber of Commerce (KvK) number\n- Your address or location, and an email address where you can be reached\n- Your VAT identification number, if you offer services online. Use your **VAT ID**, not your turnover tax number\n- A **privacy statement** if you collect personal data through your site, for example with a contact form\n\nIf you use cookies that track visitors, such as for advertising, you need to ask for consent first. For simple statistics that don't track visitors, that's often not needed. If in doubt, check the website of the KvK or the Dutch Data Protection Authority.`,
         },
         {
           heading: "What does a website cost for a freelancer?",
@@ -385,7 +385,7 @@ const postData = [
         },
         {
           heading: "Build it yourself or have it built?",
-          body: `With a website builder or [AI](/blog/website-laten-maken-met-ai) you have something online quickly, but it costs you time, and as a freelancer you can bill that time too. A built site is often faster, easier to find and truly yours.\n\nA good middle ground to start with: a professional one-pager, which you expand later as your business grows. See what you get with a [custom website](/website-laten-maken), or [get in touch](/contact) for a no-obligation call.`,
+          body: `With a website builder or [AI](/blog/website-laten-maken-met-ai) you have something online quickly, but it costs you time, and as a freelancer you can bill that time too. A built site is often faster, easier to find and truly yours.\n\nA good middle ground to start with: a professional one-pager, which you expand later as your business grows. See what you get with a [custom website](/website-laten-maken), or [get in touch](/contact) for a no-obligation call. Working in Amsterdam? Read about [website design in Amsterdam](/website-laten-maken-amsterdam).`,
         },
       ],
     },
@@ -419,7 +419,7 @@ const postData = [
         },
         {
           heading: "Hoe werkt een webapplicatie?",
-          body: `Een webapplicatie bestaat uit drie lagen:\n\n- **De voorkant (frontend)**: wat je in de browser ziet, zoals schermen, knoppen en formulieren\n- **De achterkant (backend)**: de logica op de server, die bepaalt wie wat mag zien, berekeningen doet en koppelt met andere systemen\n- **De database**: waar alle gegevens veilig worden opgeslagen\n\nAls je iets doet in de applicatie, stuurt de browser een verzoek naar de server. Die controleert of je dat mag, haalt de gegevens op of slaat ze op, en stuurt het antwoord terug. Daardoor werken alle gebruikers altijd met dezelfde, actuele gegevens.`,
+          body: `Een webapplicatie bestaat uit drie lagen:\n\n- **De voorkant (frontend)**: wat je in de browser ziet, zoals schermen, knoppen en formulieren\n- **De achterkant (backend)**: de logica op de server, die bepaalt wie wat mag zien, berekeningen doet en koppelt met andere systemen\n- **De database**: waar alle gegevens veilig worden opgeslagen\n\nAls je iets doet in de applicatie, stuurt de browser een verzoek naar de server. Die controleert of je dat mag, haalt de gegevens op of slaat ze op, en stuurt het antwoord terug. Daardoor werken alle gebruikers met dezelfde, actuele gegevens.`,
         },
         {
           heading: "Standaardsoftware of een webapplicatie op maat?",
@@ -427,7 +427,7 @@ const postData = [
         },
         {
           heading: "Waar let je op bij het laten maken?",
-          body: `- **Begin klein**: bouw eerst de onderdelen die direct tijd besparen, en breid daarna uit\n- **Veiligheid**: iedere gebruiker ziet alleen wat hij mag zien, en gegevens zijn goed beveiligd volgens de AVG\n- **Gebruiksgemak**: een applicatie die niemand graag gebruikt, levert niets op\n- **Mobiel en toegankelijk**: hij werkt op elk scherm en voor iedereen\n- **Onderhoud**: spreek vooraf af wie de applicatie na de lancering bijhoudt\n\nWil je weten wat een webapplicatie voor jouw bedrijf kan doen? Lees meer bij [webapplicatie laten maken](/webapplicatie-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek.`,
+          body: `- **Begin klein**: bouw eerst de onderdelen die direct tijd besparen, en breid daarna uit\n- **Veiligheid**: iedere gebruiker ziet alleen wat hij mag zien, en gegevens zijn goed beveiligd volgens de AVG\n- **Gebruiksgemak**: een applicatie die niemand graag gebruikt, levert niets op\n- **Mobiel en toegankelijk**: hij werkt op elk scherm en is zo toegankelijk mogelijk\n- **Onderhoud**: spreek vooraf af wie de applicatie na de lancering bijhoudt\n\nWil je weten wat een webapplicatie voor jouw bedrijf kan doen? Lees meer bij [webapplicatie laten maken](/webapplicatie-laten-maken), of [neem contact op](/contact) voor een vrijblijvend gesprek.`,
         },
       ],
     },
@@ -454,7 +454,7 @@ const postData = [
         },
         {
           heading: "How does a web application work?",
-          body: `A web application consists of three layers:\n\n- **The front end**: what you see in the browser, such as screens, buttons and forms\n- **The back end**: the logic on the server, which decides who may see what, does calculations and connects to other systems\n- **The database**: where all data is stored securely\n\nWhen you do something in the application, the browser sends a request to the server. The server checks whether you're allowed, fetches or stores the data, and sends the answer back. That way all users always work with the same, up-to-date data.`,
+          body: `A web application consists of three layers:\n\n- **The front end**: what you see in the browser, such as screens, buttons and forms\n- **The back end**: the logic on the server, which decides who may see what, does calculations and connects to other systems\n- **The database**: where all data is stored securely\n\nWhen you do something in the application, the browser sends a request to the server. The server checks whether you're allowed, fetches or stores the data, and sends the answer back. That way all users work with the same, up-to-date data.`,
         },
         {
           heading: "Off-the-shelf software or a custom web application?",
@@ -462,7 +462,7 @@ const postData = [
         },
         {
           heading: "What to look out for when having one built",
-          body: `- **Start small**: first build the parts that save time right away, then expand\n- **Security**: every user only sees what they're allowed to, and data is properly secured under the GDPR\n- **Ease of use**: an application nobody likes using delivers nothing\n- **Mobile and accessible**: it works on every screen and for everyone\n- **Maintenance**: agree up front who looks after the application after launch\n\nWant to know what a web application could do for your business? Read more on [web application development](/webapplicatie-laten-maken), or [get in touch](/contact) for a no-obligation call.`,
+          body: `- **Start small**: first build the parts that save time right away, then expand\n- **Security**: every user only sees what they're allowed to, and data is properly secured under the GDPR\n- **Ease of use**: an application nobody likes using delivers nothing\n- **Mobile and accessible**: it works on every screen and is as accessible as possible\n- **Maintenance**: agree up front who looks after the application after launch\n\nWant to know what a web application could do for your business? Read more on [web application development](/webapplicatie-laten-maken), or [get in touch](/contact) for a no-obligation call.`,
         },
       ],
     },
@@ -478,9 +478,9 @@ const postData = [
       imageAlt: "Een app op een telefoon naast een laptop",
       title: "App laten maken: native app, web-app of PWA?",
       metaDescription:
-        "Een app laten maken voor je bedrijf? Het verschil tussen een native app, een web-app en een PWA, wat ze vragen aan bouw en onderhoud, en welke bij jou past.",
+        "Een app laten maken voor je bedrijf? Het verschil tussen een native app, web-app en PWA, wat bouw en onderhoud vragen, en welke bij jou past.",
       excerpt:
-        "Wie een app wil laten maken, denkt vaak meteen aan de App Store. Maar voor veel bedrijven is een web-app of PWA sneller, goedkoper en net zo handig. Zo kies je tussen de drie.",
+        "Wie een app wil laten maken, denkt vaak meteen aan de App Store. Maar voor veel bedrijven is een web-app of PWA vaak sneller, goedkoper en even handig. Zo kies je tussen de drie.",
       sections: [
         {
           heading: "Kort antwoord",
@@ -500,7 +500,7 @@ const postData = [
         },
         {
           heading: "De drie naast elkaar",
-          body: `| | Native app | Web-app | PWA |\n|---|---|---|---|\n| Installeren | Via App Store of Google Play | Niet nodig, werkt via een link | Optioneel, op het beginscherm |\n| Werkt op | iPhone of Android, per platform | Elk apparaat met een browser | Elk apparaat met een browser |\n| Updates | Via de app store, na beoordeling | Direct voor iedereen | Direct voor iedereen |\n| Offline | Ja | Beperkt | Gedeeltelijk |\n| Pushmeldingen | Ja | Nee | Ja, ook op iPhone vanaf iOS 16.4 |\n| Toegang tot hardware | Volledig | Camera, locatie en bestanden | Camera, locatie en bestanden |\n| Vindbaar in Google | Nee, alleen de store-pagina | Ja, de openbare pagina's | Ja, de openbare pagina's |\n| Bouw en onderhoud | Hoogst, vaak twee platforms | Laagst, één codebasis | Laag, één codebasis |`,
+          body: `| | Native app | Web-app | PWA |\n|---|---|---|---|\n| Installeren | Via App Store of Google Play | Niet nodig, werkt via een link | Optioneel, op het beginscherm |\n| Werkt op | iPhone of Android, per platform | Elk apparaat met een browser | Elk apparaat met een browser |\n| Updates | Via de app store, na beoordeling | Direct voor iedereen | Direct voor iedereen |\n| Offline | Ja | Beperkt | Gedeeltelijk |\n| Pushmeldingen | Ja | Beperkt, hangt af van browser en apparaat | Ja, ook op iPhone vanaf iOS 16.4 |\n| Toegang tot hardware | Volledig | Camera, locatie en bestanden | Camera, locatie en bestanden |\n| Vindbaar in Google | Beperkt, vooral de store-pagina | Ja, de openbare pagina's | Ja, de openbare pagina's |\n| Bouw en onderhoud | Hoogst, vaak twee platforms | Laagst, één codebasis | Laag, één codebasis |`,
         },
         {
           heading: "Wanneer kies je voor een native app?",
@@ -512,7 +512,7 @@ const postData = [
         },
         {
           heading: "Waar hangen de kosten van af?",
-          body: `Wat een app kost, hangt minder af van het soort app dan van wat hij moet kunnen. De belangrijkste factoren:\n\n- **Aantal schermen en functies**: elk scherm moet ontworpen, gebouwd en getest worden\n- **Inloggen en rollen**: zien klanten, medewerkers en beheerders elk iets anders?\n- **Koppelingen**: met je boekhouding, CRM, planning of betaalsysteem\n- **Aantal platforms**: een native app voor iPhone en Android is meer werk dan één web-app\n- **Onderhoud**: besturingssystemen en browsers veranderen, dus elke app heeft na de lancering onderhoud nodig\n\nDe goedkoopste route is bijna altijd: begin met een web-app of PWA met de kernfuncties, en bouw pas een native app als blijkt dat je die echt nodig hebt.`,
+          body: `Wat een app kost, hangt minder af van het soort app dan van wat hij moet kunnen. De belangrijkste factoren:\n\n- **Aantal schermen en functies**: elk scherm moet ontworpen, gebouwd en getest worden\n- **Inloggen en rollen**: zien klanten, medewerkers en beheerders elk iets anders?\n- **Koppelingen**: met je boekhouding, CRM, planning of betaalsysteem\n- **Aantal platforms**: een native app voor iPhone en Android is meer werk dan één web-app\n- **Onderhoud**: besturingssystemen en browsers veranderen, dus elke app heeft na de lancering onderhoud nodig\n\nDe goedkoopste route is meestal: begin met een web-app of PWA met de kernfuncties, en bouw pas een native app als blijkt dat je die echt nodig hebt.`,
         },
         {
           heading: "Zo pak je het aan",
@@ -525,9 +525,9 @@ const postData = [
       imageAlt: "An app on a phone next to a laptop",
       title: "Building an app: native app, web app or PWA?",
       metaDescription:
-        "Want an app built for your business? The difference between a native app, a web app and a PWA, what each takes to build and maintain, and which one fits you.",
+        "Want an app built for your business? The difference between a native app, web app and PWA, what each takes to build and maintain, and which fits you.",
       excerpt:
-        "Anyone who wants an app built often thinks of the App Store first. But for many businesses a web app or PWA is faster, cheaper and just as useful. Here's how to choose between the three.",
+        "Anyone who wants an app built often thinks of the App Store first. But for many businesses a web app or PWA is often faster, cheaper and just as useful. Here's how to choose between the three.",
       sections: [
         {
           heading: "Short answer",
@@ -547,7 +547,7 @@ const postData = [
         },
         {
           heading: "The three side by side",
-          body: `| | Native app | Web app | PWA |\n|---|---|---|---|\n| Installing | Via App Store or Google Play | Not needed, works via a link | Optional, on the home screen |\n| Works on | iPhone or Android, per platform | Any device with a browser | Any device with a browser |\n| Updates | Via the app store, after review | Immediately for everyone | Immediately for everyone |\n| Offline | Yes | Limited | Partly |\n| Push notifications | Yes | No | Yes, on iPhone from iOS 16.4 |\n| Hardware access | Full | Camera, location and files | Camera, location and files |\n| Findable in Google | No, only the store page | Yes, the public pages | Yes, the public pages |\n| Build and maintenance | Highest, often two platforms | Lowest, one codebase | Low, one codebase |`,
+          body: `| | Native app | Web app | PWA |\n|---|---|---|---|\n| Installing | Via App Store or Google Play | Not needed, works via a link | Optional, on the home screen |\n| Works on | iPhone or Android, per platform | Any device with a browser | Any device with a browser |\n| Updates | Via the app store, after review | Immediately for everyone | Immediately for everyone |\n| Offline | Yes | Limited | Partly |\n| Push notifications | Yes | Limited, depends on browser and device | Yes, on iPhone from iOS 16.4 |\n| Hardware access | Full | Camera, location and files | Camera, location and files |\n| Findable in Google | Limited, mainly the store page | Yes, the public pages | Yes, the public pages |\n| Build and maintenance | Highest, often two platforms | Lowest, one codebase | Low, one codebase |`,
         },
         {
           heading: "When do you choose a native app?",
@@ -559,7 +559,7 @@ const postData = [
         },
         {
           heading: "What determines the cost?",
-          body: `What an app costs depends less on the kind of app than on what it needs to do. The main factors:\n\n- **Number of screens and features**: every screen needs to be designed, built and tested\n- **Login and roles**: do customers, employees and admins each see something different?\n- **Integrations**: with your accounting, CRM, planning or payment system\n- **Number of platforms**: a native app for iPhone and Android is more work than one web app\n- **Maintenance**: operating systems and browsers change, so every app needs maintenance after launch\n\nThe cheapest route is almost always: start with a web app or PWA with the core features, and only build a native app once it turns out you really need one.`,
+          body: `What an app costs depends less on the kind of app than on what it needs to do. The main factors:\n\n- **Number of screens and features**: every screen needs to be designed, built and tested\n- **Login and roles**: do customers, employees and admins each see something different?\n- **Integrations**: with your accounting, CRM, planning or payment system\n- **Number of platforms**: a native app for iPhone and Android is more work than one web app\n- **Maintenance**: operating systems and browsers change, so every app needs maintenance after launch\n\nThe cheapest route is usually: start with a web app or PWA with the core features, and only build a native app once it turns out you really need one.`,
         },
         {
           heading: "How to approach it",
@@ -580,19 +580,19 @@ const postData = [
       metaDescription:
         "Je hebt een website, maar de telefoon blijft stil? Zeven oorzaken waardoor een website geen aanvragen oplevert, en hoe je elk ervan zelf controleert.",
       excerpt:
-        "Je hebt een website, maar er komen geen telefoontjes, mails of offerteaanvragen binnen. Meestal ligt dat niet aan één ding. Dit zijn de zeven oorzaken die we het vaakst zien, en hoe je ze zelf controleert.",
+        "Je hebt een website, maar er komen geen telefoontjes, mails of offerteaanvragen binnen. Meestal ligt dat niet aan één ding. Dit zijn zeven veelvoorkomende oorzaken, en zo controleer je ze zelf.",
       sections: [
         {
           heading: "Kort antwoord",
-          body: `Een website levert aanvragen op als drie dingen kloppen: de juiste mensen **vinden** je, ze **begrijpen** binnen een paar seconden wat je doet, en ze weten **hoe** ze contact opnemen. Gaat er bij een van die drie iets mis, dan blijft het stil, hoe mooi de site er ook uitziet.\n\nHieronder staan de zeven oorzaken die we het vaakst tegenkomen. Bij elke oorzaak staat hoe je het zelf controleert.`,
+          body: `Een website levert aanvragen op als drie dingen kloppen: de juiste mensen **vinden** je, ze **begrijpen** binnen een paar seconden wat je doet, en ze weten **hoe** ze contact opnemen. Gaat er bij een van die drie iets mis, dan blijft het stil, hoe mooi de site er ook uitziet.\n\nHieronder staan zeven veelvoorkomende oorzaken. Bij elke oorzaak staat hoe je het zelf controleert.`,
         },
         {
           heading: "1. Bezoekers vinden je niet",
-          body: `Een site die niemand bezoekt, kan ook niets opleveren. Zoek in Google op wat een klant zou typen, bijvoorbeeld je vak en je plaats. Sta je niet op de eerste pagina, dan komen de meeste mensen je nooit tegen.\n\nControleer het zo:\n- Meld je site aan bij Google Search Console en kijk onder Prestaties bij welke zoekopdrachten je verschijnt\n- Maak een gratis Google Bedrijfsprofiel aan, zodat je ook in Google Maps staat\n- Kijk of elke dienst een eigen pagina heeft, met een duidelijke titel waar het zoekwoord in staat`,
+          body: `Een site die niemand bezoekt, kan ook niets opleveren. Zoek in Google op wat een klant zou typen, bijvoorbeeld je vak en je plaats. Sta je niet op de eerste pagina, dan komen veel mensen je niet tegen.\n\nControleer het zo:\n- Meld je site aan bij Google Search Console en kijk onder Prestaties bij welke zoekopdrachten je verschijnt\n- Maak een gratis Google Bedrijfsprofiel aan, zodat je ook in Google Maps staat\n- Kijk of elke dienst een eigen pagina heeft, met een duidelijke titel waar het zoekwoord in staat`,
         },
         {
           heading: "2. De site laadt te traag",
-          body: `Mensen wachten niet. Volgens onderzoek van Google haakt **53% van de mobiele bezoekers** af als een pagina langer dan 3 seconden laadt ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Wie al weg is, vraagt ook geen offerte aan.\n\nTest je site gratis met PageSpeed Insights van Google. Een lage score op mobiel is meestal het eerste wat je moet oplossen. Wat Google precies meet, lees je in [Core Web Vitals uitgelegd](/blog/core-web-vitals-uitgelegd).`,
+          body: `Veel mensen wachten niet. Volgens Google wordt **53% van de mobiele bezoeken** waarschijnlijk afgebroken als een pagina langer dan 3 seconden laadt ([Google, 2016](https://blog.google/products/admanager/the-need-for-mobile-speed/)). Dat is een oudere meting, maar de richting is duidelijk: wie al weg is, vraagt ook geen offerte aan.\n\nTest je site gratis met PageSpeed Insights van Google. Een lage score op mobiel is meestal het eerste wat je moet oplossen. Wat Google precies meet, lees je in [Core Web Vitals uitgelegd](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "3. Het is niet meteen duidelijk wat je doet",
@@ -604,11 +604,11 @@ const postData = [
         },
         {
           heading: "5. Het formulier is te lang of werkt niet",
-          body: `Een contactformulier met tien verplichte velden schrikt af. Vraag alleen wat je echt nodig hebt om te reageren: meestal zijn naam, e-mail en een bericht genoeg.\n\nVul je eigen formulier eens per maand zelf in. Het gebeurt vaker dan je denkt dat berichten in de spam belanden of helemaal niet aankomen, bijvoorbeeld na een update of een verhuizing van je e-mail. Dan mis je aanvragen zonder het te weten.`,
+          body: `Een contactformulier met tien verplichte velden schrikt af. Vraag alleen wat je echt nodig hebt om te reageren: meestal zijn naam, e-mail en een bericht genoeg.\n\nVul je eigen formulier eens per maand zelf in. Het komt voor dat berichten in de spam belanden of helemaal niet aankomen, bijvoorbeeld na een update of een verhuizing van je e-mail. Dan mis je aanvragen zonder het te weten.`,
         },
         {
           heading: "6. Op mobiel werkt het slecht",
-          body: `De meeste bezoekers komen op hun telefoon. Is de tekst daar te klein, schuiven knoppen over elkaar of moet je inzoomen, dan gaan ze terug naar Google en kiezen ze een concurrent.\n\nOpen je site op je eigen telefoon en doorloop wat een klant doet: een dienst bekijken, je werk bekijken en contact opnemen. Lukt dat niet zonder te puzzelen, dan kost het je aanvragen.`,
+          body: `Veel bezoekers komen op hun telefoon. Is de tekst daar te klein, schuiven knoppen over elkaar of moet je inzoomen, dan gaan ze terug naar Google en kiezen ze een concurrent.\n\nOpen je site op je eigen telefoon en doorloop wat een klant doet: een dienst bekijken, je werk bekijken en contact opnemen. Lukt dat niet zonder te puzzelen, dan kost het je aanvragen.`,
         },
         {
           heading: "7. Bezoekers vertrouwen het nog niet",
@@ -616,7 +616,7 @@ const postData = [
         },
         {
           heading: "Zo pak je het aan",
-          body: `Begin bij de oorzaak die het makkelijkst te controleren is: test je formulier, kijk je site na op je telefoon en doe de vijfsecondentest. Dat kost een kwartier en levert vaak al de grootste winst op.\n\nBlijkt de basis niet te kloppen, bijvoorbeeld een trage, verouderde of slecht vindbare site, dan is een nieuwe website vaak sneller en goedkoper dan blijven repareren. Lees wat je krijgt bij [website laten maken](/website-laten-maken), of bekijk de [prijzen](/prijzen). Twijfel je waar het bij jouw site aan ligt? [Neem contact op](/contact), dan kijken we vrijblijvend mee.`,
+          body: `Begin bij de oorzaak die het makkelijkst te controleren is: test je formulier, kijk je site na op je telefoon en doe de vijfsecondentest. Dat kost een kwartier en levert vaak al snel winst op.\n\nBlijkt de basis niet te kloppen, bijvoorbeeld een trage, verouderde of slecht vindbare site, dan is een nieuwe website vaak sneller en goedkoper dan blijven repareren. Lees wat je krijgt bij [website laten maken](/website-laten-maken), of bekijk de [prijzen](/prijzen). Twijfel je waar het bij jouw site aan ligt? [Neem contact op](/contact), dan kijken we vrijblijvend mee.`,
         },
       ],
     },
@@ -627,19 +627,19 @@ const postData = [
       metaDescription:
         "You have a website, but the phone stays quiet? Seven reasons a website brings in no enquiries, and how to check each one yourself.",
       excerpt:
-        "You have a website, but no calls, emails or quote requests come in. It's rarely just one thing. These are the seven causes we see most often, and how to check them yourself.",
+        "You have a website, but no calls, emails or quote requests come in. It's rarely just one thing. These are seven common causes, and how to check them yourself.",
       sections: [
         {
           heading: "Short answer",
-          body: `A website brings in enquiries when three things are right: the right people **find** you, they **understand** within a few seconds what you do, and they know **how** to get in touch. If one of the three goes wrong, it stays quiet, however good the site looks.\n\nBelow are the seven causes we come across most often. For each one you'll find how to check it yourself.`,
+          body: `A website brings in enquiries when three things are right: the right people **find** you, they **understand** within a few seconds what you do, and they know **how** to get in touch. If one of the three goes wrong, it stays quiet, however good the site looks.\n\nBelow are seven common causes. For each one you'll find how to check it yourself.`,
         },
         {
           heading: "1. Visitors can't find you",
-          body: `A site nobody visits can't deliver anything. Search Google for what a customer would type, for example your trade and your town. If you're not on the first page, most people will never come across you.\n\nCheck it like this:\n- Add your site to Google Search Console and look under Performance to see which searches you appear for\n- Create a free Google Business Profile, so you also appear in Google Maps\n- Check that every service has its own page, with a clear title that contains the search term`,
+          body: `A site nobody visits can't deliver anything. Search Google for what a customer would type, for example your trade and your town. If you're not on the first page, many people won't come across you.\n\nCheck it like this:\n- Add your site to Google Search Console and look under Performance to see which searches you appear for\n- Create a free Google Business Profile, so you also appear in Google Maps\n- Check that every service has its own page, with a clear title that contains the search term`,
         },
         {
           heading: "2. The site loads too slowly",
-          body: `People don't wait. According to Google research, **53% of mobile visitors** leave if a page takes longer than 3 seconds to load ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Someone who has already left won't request a quote.\n\nTest your site for free with Google's PageSpeed Insights. A low mobile score is usually the first thing to fix. Read what Google measures exactly in [Core Web Vitals explained](/blog/core-web-vitals-uitgelegd).`,
+          body: `Many people don't wait. According to Google, **53% of mobile visits** are likely to be abandoned if a page takes longer than 3 seconds to load ([Google, 2016](https://blog.google/products/admanager/the-need-for-mobile-speed/)). That is an older measurement, but the direction is clear: someone who has already left won't request a quote.\n\nTest your site for free with Google's PageSpeed Insights. A low mobile score is usually the first thing to fix. Read what Google measures exactly in [Core Web Vitals explained](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "3. It's not immediately clear what you do",
@@ -651,11 +651,11 @@ const postData = [
         },
         {
           heading: "5. The form is too long or doesn't work",
-          body: `A contact form with ten required fields puts people off. Only ask what you really need to reply: usually a name, email and message are enough.\n\nFill in your own form yourself once a month. It happens more often than you'd think that messages end up in spam or never arrive at all, for example after an update or an email move. Then you miss enquiries without knowing it.`,
+          body: `A contact form with ten required fields puts people off. Only ask what you really need to reply: usually a name, email and message are enough.\n\nFill in your own form yourself once a month. It does happen that messages end up in spam or never arrive at all, for example after an update or an email move. Then you miss enquiries without knowing it.`,
         },
         {
           heading: "6. It works poorly on mobile",
-          body: `Most visitors come on their phone. If the text is too small there, buttons overlap or you have to zoom in, they go back to Google and pick a competitor.\n\nOpen your site on your own phone and go through what a customer does: look at a service, look at your work and get in touch. If that doesn't work without puzzling, it's costing you enquiries.`,
+          body: `Many visitors come on their phone. If the text is too small there, buttons overlap or you have to zoom in, they go back to Google and pick a competitor.\n\nOpen your site on your own phone and go through what a customer does: look at a service, look at your work and get in touch. If that doesn't work without puzzling, it's costing you enquiries.`,
         },
         {
           heading: "7. Visitors don't trust it yet",
@@ -663,7 +663,7 @@ const postData = [
         },
         {
           heading: "How to tackle it",
-          body: `Start with the cause that's easiest to check: test your form, look at your site on your phone and do the five-second test. That takes fifteen minutes and often brings the biggest gain.\n\nIf the basics turn out to be wrong, for example a slow, outdated or hard-to-find site, a new website is often faster and cheaper than continuing to patch it. Read what you get with a [custom website](/website-laten-maken), or see the [pricing](/prijzen). Not sure where your site falls short? [Get in touch](/contact) and we'll take a look, without obligation.`,
+          body: `Start with the cause that's easiest to check: test your form, look at your site on your phone and do the five-second test. That takes fifteen minutes and often brings quick wins.\n\nIf the basics turn out to be wrong, for example a slow, outdated or hard-to-find site, a new website is often faster and cheaper than continuing to patch it. Read what you get with a [custom website](/website-laten-maken), or see the [pricing](/prijzen). Not sure where your site falls short? [Get in touch](/contact) and we'll take a look, without obligation.`,
         },
       ],
     },
@@ -678,7 +678,7 @@ const postData = [
       imageAlt: "Planning voor het laten maken van een website",
       title: "Hoe lang duurt het om een website te laten maken?",
       metaDescription:
-        "Hoe lang duurt het om een website te laten maken? Een website op maat staat meestal binnen 4 tot 8 weken live. Lees waar de tijd in gaat en hoe het sneller kan.",
+        "Hoe lang duurt het om een website te laten maken? Een site op maat staat meestal binnen 4 tot 8 weken live. Waar de tijd in gaat en hoe het sneller kan.",
       excerpt:
         "Een website op maat staat meestal binnen 4 tot 8 weken live. Of dat lukt, hangt minder af van het bouwen dan van wat er vooraf klaarligt.",
       sections: [
@@ -688,11 +688,11 @@ const postData = [
         },
         {
           heading: "Waar de tijd in gaat",
-          body: `Een website laten maken verloopt in vier stappen:\n- **Kennismaking**: we bespreken je doelen, je merk en wat je klanten nodig hebben\n- **Ontwerp**: je ziet het ontwerp voordat we gaan bouwen en kunt bijsturen\n- **Bouw**: we bouwen een snelle, vindbare site die op elk scherm werkt\n- **Lancering**: de site gaat live en we blijven bereikbaar voor vragen\n\nDe bouw zelf is zelden het langste deel. De meeste tijd zit in afstemming: wachten op teksten, beelden en feedback.`,
+          body: `Een website laten maken verloopt in vier stappen:\n- **Kennismaking**: we bespreken je doelen, je merk en wat je klanten nodig hebben\n- **Ontwerp**: je ziet het ontwerp voordat we gaan bouwen en kunt bijsturen\n- **Bouw**: we bouwen een snelle, vindbare site die op elk scherm werkt\n- **Lancering**: de site gaat live en we blijven bereikbaar voor vragen\n\nDe bouw zelf is vaak niet het langste deel. Veel tijd gaat naar afstemming: wachten op teksten, beelden en feedback.`,
         },
         {
           heading: "Wat een project vertraagt",
-          body: `De vertragingen die we het vaakst zien, hebben weinig met techniek te maken:\n- Teksten die nog geschreven moeten worden\n- Een logo of foto's die er nog niet zijn\n- Feedback die van meerdere mensen moet komen en lang op zich laat wachten\n- Nieuwe wensen halverwege het project\n\nNieuwe wensen zijn geen probleem, maar ze schuiven de planning op. Daarom leggen we vooraf vast wat er gebouwd wordt.`,
+          body: `Veelvoorkomende vertragingen hebben weinig met techniek te maken:\n- Teksten die nog geschreven moeten worden\n- Een logo of foto's die er nog niet zijn\n- Feedback die van meerdere mensen moet komen en lang op zich laat wachten\n- Nieuwe wensen halverwege het project\n\nNieuwe wensen zijn geen probleem, maar ze schuiven de planning op. Daarom leggen we vooraf vast wat er gebouwd wordt.`,
         },
         {
           heading: "Zo gaat het sneller",
@@ -719,11 +719,11 @@ const postData = [
         },
         {
           heading: "Where the time goes",
-          body: `Having a website built follows four steps:\n- **Introduction**: we discuss your goals, your brand and what your customers need\n- **Design**: you see the design before we build and can adjust it\n- **Build**: we build a fast, findable site that works on every screen\n- **Launch**: the site goes live and we stay available for questions\n\nThe build itself is rarely the longest part. Most time goes into coordination: waiting for copy, images and feedback.`,
+          body: `Having a website built follows four steps:\n- **Introduction**: we discuss your goals, your brand and what your customers need\n- **Design**: you see the design before we build and can adjust it\n- **Build**: we build a fast, findable site that works on every screen\n- **Launch**: the site goes live and we stay available for questions\n\nThe build itself is often not the longest part. A lot of time goes into coordination: waiting for copy, images and feedback.`,
         },
         {
           heading: "What slows a project down",
-          body: `The delays we see most often have little to do with technology:\n- Copy that still needs to be written\n- A logo or photos that don't exist yet\n- Feedback that has to come from several people and takes a long time\n- New wishes halfway through the project\n\nNew wishes are no problem, but they push the schedule. That's why we agree up front what will be built.`,
+          body: `Common delays have little to do with technology:\n- Copy that still needs to be written\n- A logo or photos that don't exist yet\n- Feedback that has to come from several people and takes a long time\n- New wishes halfway through the project\n\nNew wishes are no problem, but they push the schedule. That's why we agree up front what will be built.`,
         },
         {
           heading: "How to go faster",
@@ -760,19 +760,19 @@ const postData = [
         },
         {
           heading: "Waar een websitebouwer tegen grenzen aanloopt",
-          body: `Zodra je website klanten moet opleveren, merk je de beperkingen:\n- **Snelheid**: sites uit een bouwer laden vaak veel extra code mee, wat ten koste gaat van de laadtijd en je positie in Google\n- **Herkenbaarheid**: templates worden door veel bedrijven gebruikt, waardoor je site lijkt op die van anderen\n- **Vrijheid**: wil je iets wat de bouwer niet ondersteunt, dan houdt het op\n- **Afhankelijkheid**: je site zit vast aan het platform en verhuizen is lastig\n- **Doorlopende kosten**: je betaalt zolang je site online staat\n\nHoe [Core Web Vitals](/blog/core-web-vitals-uitgelegd) je positie in Google beïnvloeden, lees je in een eerder artikel.`,
+          body: `Zodra je website klanten moet opleveren, merk je de beperkingen:\n- **Snelheid**: sites uit een bouwer kunnen extra code meeladen, wat de laadtijd kan vergroten en zo kan meespelen in je positie in Google\n- **Herkenbaarheid**: templates worden door veel bedrijven gebruikt, waardoor je site lijkt op die van anderen\n- **Vrijheid**: wil je iets wat de bouwer niet ondersteunt, dan zijn je mogelijkheden beperkt\n- **Afhankelijkheid**: je site zit vast aan het platform en verhuizen kan lastig zijn\n- **Doorlopende kosten**: je betaalt zolang je site online staat\n\nHoe [Core Web Vitals](/blog/core-web-vitals-uitgelegd) je positie in Google beïnvloeden, lees je in een eerder artikel.`,
         },
         {
           heading: "Wanneer laten maken loont",
-          body: `Een website laten maken loont als:\n- Je site aanvragen, telefoontjes of offertes moet opleveren\n- Je gevonden wilt worden op zoekwoorden waar concurrenten ook op zitten\n- Je een professionele eerste indruk wilt maken met een eigen ontwerp\n- Je tijd beter besteed is aan je bedrijf dan aan je website\n\nBij ons krijg je daarbij een eigen ontwerp, een Lighthouse-score van 100/100 en toegankelijkheid volgens WCAG AA als standaard. Lees meer bij [website laten maken](/website-laten-maken).`,
+          body: `Een website laten maken loont als:\n- Je site aanvragen, telefoontjes of offertes moet opleveren\n- Je gevonden wilt worden op zoekwoorden waar concurrenten ook op zitten\n- Je een professionele eerste indruk wilt maken met een eigen ontwerp\n- Je tijd beter besteed is aan je bedrijf dan aan je website\n\nBij ons krijg je daarbij een eigen ontwerp, groene scores in Lighthouse als doel en toegankelijkheid volgens WCAG AA als standaard. Lees meer bij [website laten maken](/website-laten-maken).`,
         },
         {
           heading: "Websitebouwer of website op maat: de verschillen",
-          body: `| | Websitebouwer | Website op maat |\n|---|---|---|\n| Kosten | Maandelijks abonnement, plus je eigen tijd | Eenmalig: basiswebsite vanaf €495, op maat in overleg |\n| Ontwerp | Template, lijkt vaak op andere sites | Eigen ontwerp rond jouw merk |\n| Snelheid | Laadt vaak veel extra code mee | Licht gebouwd, Lighthouse-score 100/100 |\n| Vrijheid | Beperkt tot wat de bouwer ondersteunt | Gebouwd op wat je bedrijf nodig heeft |\n| Eigendom | Vast aan het platform | Alle bestanden worden aan je overgedragen |\n| Jouw tijd | Je bouwt en onderhoudt zelf | Wij bouwen; onderhoud kan vanaf €49 per maand |\n\nBij een websitebouwer betaal je een abonnement, plus je eigen tijd om de site te bouwen en bij te houden. Die tijd wordt vaak vergeten.\n\nEen basiswebsite (één pagina) begint bij ons bij **€495 excl. btw**, eenmalig, met hosting inbegrepen. Een website op maat prijzen we in overleg. Onderhoud is optioneel, vanaf €49 per maand. Alle pakketten staan op de [prijzenpagina](/prijzen).`,
+          body: `| | Websitebouwer | Website op maat |\n|---|---|---|\n| Kosten | Maandelijks abonnement, plus je eigen tijd | Eenmalig: basiswebsite vanaf €495, op maat in overleg |\n| Ontwerp | Template, lijkt vaak op andere sites | Eigen ontwerp rond jouw merk |\n| Snelheid | Kan extra code meeladen | Licht gebouwd, we streven naar Lighthouse 90+ |\n| Vrijheid | Beperkt tot wat de bouwer ondersteunt | Gebouwd op wat je bedrijf nodig heeft |\n| Eigendom | Vast aan het platform | Alle bestanden worden aan je overgedragen |\n| Jouw tijd | Je bouwt en onderhoudt zelf | Wij bouwen; onderhoud kan vanaf €49 per maand |\n\nBij een websitebouwer betaal je een abonnement, plus je eigen tijd om de site te bouwen en bij te houden. Die tijd wordt vaak vergeten.\n\nEen basiswebsite (één pagina) begint bij ons bij **€495 excl. btw**, eenmalig, met hosting inbegrepen. Een website op maat prijzen we in overleg. Onderhoud is optioneel, vanaf €49 per maand. Alle pakketten staan op de [prijzenpagina](/prijzen).`,
         },
         {
           heading: "Onze conclusie",
-          body: `Zoek je alleen een online visitekaartje en heb je er zelf tijd voor, begin dan gerust met een websitebouwer. Moet je website klanten opleveren, dan is een site op maat meestal de betere investering: sneller, beter vindbaar en helemaal van jou.`,
+          body: `Zoek je alleen een online visitekaartje en heb je er zelf tijd voor, begin dan gerust met een websitebouwer. Moet je website klanten opleveren, dan is een site op maat meestal de betere investering: vaak sneller, beter vindbaar en helemaal van jou.`,
         },
       ],
     },
@@ -795,19 +795,19 @@ const postData = [
         },
         {
           heading: "Where a website builder hits its limits",
-          body: `As soon as your website needs to bring in customers, you notice the limits:\n- **Speed**: builder sites often load a lot of extra code, which costs load time and your position in Google\n- **Recognisability**: templates are used by many businesses, so your site looks like others\n- **Freedom**: if you want something the builder doesn't support, that's the end of it\n- **Dependence**: your site is tied to the platform and moving is difficult\n- **Ongoing costs**: you pay for as long as your site is online\n\nHow [Core Web Vitals](/blog/core-web-vitals-uitgelegd) affect your position in Google is explained in an earlier article.`,
+          body: `As soon as your website needs to bring in customers, you notice the limits:\n- **Speed**: builder sites can load extra code, which can increase load time and so can play a part in your position in Google\n- **Recognisability**: templates are used by many businesses, so your site looks like others\n- **Freedom**: if you want something the builder doesn't support, your options are limited\n- **Dependence**: your site is tied to the platform and moving can be difficult\n- **Ongoing costs**: you pay for as long as your site is online\n\nHow [Core Web Vitals](/blog/core-web-vitals-uitgelegd) affect your position in Google is explained in an earlier article.`,
         },
         {
           heading: "When having it built pays off",
-          body: `Having a website built pays off if:\n- Your site needs to bring in enquiries, calls or quote requests\n- You want to rank for keywords your competitors also target\n- You want to make a professional first impression with a design of your own\n- Your time is better spent on your business than on your website\n\nWith us you get a design of your own, a Lighthouse score of 100/100 and WCAG AA accessibility as standard. Read more on [custom website design](/website-laten-maken).`,
+          body: `Having a website built pays off if:\n- Your site needs to bring in enquiries, calls or quote requests\n- You want to rank for keywords your competitors also target\n- You want to make a professional first impression with a design of your own\n- Your time is better spent on your business than on your website\n\nWith us you get a design of your own, green Lighthouse scores as a goal and WCAG AA accessibility as standard. Read more on [custom website design](/website-laten-maken).`,
         },
         {
           heading: "Website builder or custom website: the differences",
-          body: `| | Website builder | Custom website |\n|---|---|---|\n| Cost | Monthly subscription, plus your own time | One-off: basic website from €495, custom by arrangement |\n| Design | Template, often looks like other sites | A design of your own around your brand |\n| Speed | Often loads a lot of extra code | Lightweight, Lighthouse score 100/100 |\n| Freedom | Limited to what the builder supports | Built around what your business needs |\n| Ownership | Tied to the platform | All files are handed over to you |\n| Your time | You build and maintain it yourself | We build it; maintenance from €49 per month |\n\nWith a website builder you pay a subscription, plus your own time to build and maintain the site. That time is often forgotten.\n\nA basic website (one page) starts at **€495 excl. VAT** with us, one-off, with hosting included. A custom website is priced by arrangement. Maintenance is optional, from €49 per month. All packages are on the [pricing page](/prijzen).`,
+          body: `| | Website builder | Custom website |\n|---|---|---|\n| Cost | Monthly subscription, plus your own time | One-off: basic website from €495, custom by arrangement |\n| Design | Template, often looks like other sites | A design of your own around your brand |\n| Speed | Can load extra code | Lightweight, we aim for Lighthouse 90+ |\n| Freedom | Limited to what the builder supports | Built around what your business needs |\n| Ownership | Tied to the platform | All files are handed over to you |\n| Your time | You build and maintain it yourself | We build it; maintenance from €49 per month |\n\nWith a website builder you pay a subscription, plus your own time to build and maintain the site. That time is often forgotten.\n\nA basic website (one page) starts at **€495 excl. VAT** with us, one-off, with hosting included. A custom website is priced by arrangement. Maintenance is optional, from €49 per month. All packages are on the [pricing page](/prijzen).`,
         },
         {
           heading: "Our conclusion",
-          body: `If you're only looking for an online business card and have the time yourself, feel free to start with a website builder. If your website needs to bring in customers, a custom site is usually the better investment: faster, more findable and entirely yours.`,
+          body: `If you're only looking for an online business card and have the time yourself, feel free to start with a website builder. If your website needs to bring in customers, a custom site is usually the better investment: often faster, more findable and entirely yours.`,
         },
       ],
     },
@@ -824,7 +824,7 @@ const postData = [
       imageAlt: "Een klantportaal op een laptop",
       title: "Wat is een klantportaal? Uitleg, voorbeelden en voordelen",
       metaDescription:
-        "Een klantportaal (of klantenportaal) is een beveiligde online omgeving voor je klanten. Wat het is, voorbeelden per branche, functies, voordelen en hoe je begint.",
+        "Een klantportaal (klantenportaal) is een beveiligde omgeving voor je klanten. Wat het is, voorbeelden per branche, functies, voordelen en hoe je begint.",
       excerpt:
         "Een klantportaal is een beveiligde online omgeving waar klanten inloggen om zelf hun gegevens, documenten, facturen of de status van een opdracht te bekijken. Hieronder lees je hoe het werkt, wat het oplevert, waar je op let en hoe je begint.",
       sections: [
@@ -846,7 +846,7 @@ const postData = [
         },
         {
           heading: "De voordelen van een klantportaal",
-          body: `Een goed klantportaal levert aan twee kanten iets op.\n\n**Voor jou en je team:**\n- Minder terugkerende vragen over de status, een factuur of een document\n- Minder handwerk: geen bijlagen meer opzoeken en doormailen\n- Alle informatie per klant op één plek, in plaats van verspreid over mailboxen en spreadsheets\n- Minder fouten, omdat iedereen met dezelfde gegevens werkt\n\n**Voor je klant:**\n- Informatie is altijd beschikbaar, ook 's avonds en in het weekend\n- Geen gezoek in oude mails naar die ene bijlage\n- Meer overzicht en vertrouwen: de klant ziet wat er voor hem gebeurt\n\nDaarnaast maakt een eigen portaal een professionele indruk. Het laat zien dat je je zaken op orde hebt, en dat helpt om klanten te houden.`,
+          body: `Een goed klantportaal kan aan twee kanten iets opleveren.\n\n**Voor jou en je team:**\n- Minder terugkerende vragen over de status, een factuur of een document\n- Minder handwerk: geen bijlagen meer opzoeken en doormailen\n- Alle informatie per klant op één plek, in plaats van verspreid over mailboxen en spreadsheets\n- Minder fouten, omdat iedereen met dezelfde gegevens werkt\n\n**Voor je klant:**\n- Informatie is altijd beschikbaar, ook 's avonds en in het weekend\n- Geen gezoek in oude mails naar die ene bijlage\n- Meer overzicht en vertrouwen: de klant ziet wat er voor hem gebeurt\n\nDaarnaast maakt een eigen portaal een professionele indruk. Het laat zien dat je je zaken op orde hebt, en dat kan helpen om klanten te houden.`,
         },
         {
           heading: "Valkuilen om te vermijden",
@@ -854,11 +854,11 @@ const postData = [
         },
         {
           heading: "Standaardpakket of maatwerk?",
-          body: `Veel CRM- en boekhoudpakketten hebben een ingebouwd klantportaal. Dat kan prima zijn, maar het past niet altijd.\n\n| | Standaardportaal | Klantportaal op maat |\n|---|---|---|\n| Snel beginnen | Ja, direct te gebruiken | Eerst bouwen, wel met een duidelijke planning |\n| Past bij je werkproces | Jij past je aan het pakket aan | Het portaal past zich aan jou aan |\n| Eigen uitstraling | Beperkt, vaak met het logo van het pakket | Volledig in je eigen huisstijl |\n| Koppelingen | Alleen met wat het pakket ondersteunt | Met de systemen die jij gebruikt |\n| Kosten | Licentie per gebruiker per maand | Eenmalige bouw, plus hosting en onderhoud |\n\nWerkt je bedrijf grotendeels zoals het pakket het bedoeld heeft, begin dan met het standaardportaal. Werk je om het pakket heen, of wil je verschillende systemen samenbrengen, dan is een [klantportaal op maat](/klantportaal-laten-maken) vaak de betere keuze.`,
+          body: `Veel CRM- en boekhoudpakketten hebben een ingebouwd klantportaal. Dat kan prima zijn, maar het past niet altijd.\n\n| | Standaardportaal | Klantportaal op maat |\n|---|---|---|\n| Snel beginnen | Ja, direct te gebruiken | Eerst bouwen, wel met een duidelijke planning |\n| Past bij je werkproces | Jij past je aan het pakket aan | Het portaal past zich aan jou aan |\n| Eigen uitstraling | Beperkt, vaak met het logo van het pakket | Volledig in je eigen huisstijl |\n| Koppelingen | Alleen met wat het pakket ondersteunt | Met de systemen die jij gebruikt |\n| Kosten | Vaak een licentie per gebruiker per maand | Eenmalige bouw, plus hosting en onderhoud |\n\nWerkt je bedrijf grotendeels zoals het pakket het bedoeld heeft, begin dan met het standaardportaal. Werk je om het pakket heen, of wil je verschillende systemen samenbrengen, dan is een [klantportaal op maat](/klantportaal-laten-maken) vaak de betere keuze.`,
         },
         {
           heading: "Veiligheid en privacy (AVG)",
-          body: `In een klantportaal staan persoonsgegevens en vaak vertrouwelijke documenten. Dat vraagt om zorgvuldigheid:\n\n- Elke klant ziet alleen zijn eigen gegevens, en dat wordt bij elke aanvraag op de server gecontroleerd\n- Wachtwoorden worden nooit leesbaar opgeslagen, en tweestapsverificatie is mogelijk\n- Alle verkeer loopt versleuteld via HTTPS\n- Er worden alleen gegevens bewaard die echt nodig zijn, en niet langer dan nodig\n- Er wordt bijgehouden wie wat heeft bekeken of gewijzigd\n\nWerk je met een partij die het portaal voor je host, dan sluit je volgens de AVG een verwerkersovereenkomst met die partij.`,
+          body: `In een klantportaal staan persoonsgegevens en vaak vertrouwelijke documenten. Dat vraagt om zorgvuldigheid:\n\n- Elke klant ziet alleen zijn eigen gegevens, en dat wordt bij elke aanvraag op de server gecontroleerd\n- Wachtwoorden horen nooit leesbaar te worden opgeslagen, en tweestapsverificatie hoort mogelijk te zijn\n- Alle verkeer loopt versleuteld via HTTPS\n- Er worden alleen gegevens bewaard die echt nodig zijn, en niet langer dan nodig\n- Er wordt bijgehouden wie wat heeft bekeken of gewijzigd\n\nWerk je met een partij die het portaal voor je host, dan moet je volgens de AVG (artikel 28) schriftelijke afspraken met die partij maken, meestal in een verwerkersovereenkomst.`,
         },
         {
           heading: "Waar hangen de kosten van af?",
@@ -901,7 +901,7 @@ const postData = [
         },
         {
           heading: "The benefits of a client portal",
-          body: `A good client portal delivers on two sides.\n\n**For you and your team:**\n- Fewer recurring questions about a status, invoice or document\n- Less manual work: no more looking up and forwarding attachments\n- All information per customer in one place, instead of scattered across inboxes and spreadsheets\n- Fewer mistakes, because everyone works with the same data\n\n**For your customer:**\n- Information is always available, including evenings and weekends\n- No searching through old emails for that one attachment\n- More overview and trust: the customer sees what's being done for them\n\nOn top of that, a portal of your own makes a professional impression. It shows you have things in order, which helps you keep customers.`,
+          body: `A good client portal can deliver on two sides.\n\n**For you and your team:**\n- Fewer recurring questions about a status, invoice or document\n- Less manual work: no more looking up and forwarding attachments\n- All information per customer in one place, instead of scattered across inboxes and spreadsheets\n- Fewer mistakes, because everyone works with the same data\n\n**For your customer:**\n- Information is always available, including evenings and weekends\n- No searching through old emails for that one attachment\n- More overview and trust: the customer sees what's being done for them\n\nOn top of that, a portal of your own makes a professional impression. It shows you have things in order, which can help you keep customers.`,
         },
         {
           heading: "Pitfalls to avoid",
@@ -909,11 +909,11 @@ const postData = [
         },
         {
           heading: "Off-the-shelf or custom?",
-          body: `Many CRM and accounting packages include a client portal. That can be fine, but it doesn't always fit.\n\n| | Off-the-shelf portal | Custom client portal |\n|---|---|---|\n| Quick start | Yes, ready to use | Built first, with a clear schedule |\n| Fits your process | You adapt to the package | The portal adapts to you |\n| Own branding | Limited, often with the package's logo | Fully in your own style |\n| Integrations | Only what the package supports | With the systems you use |\n| Costs | Licence per user per month | One-off build, plus hosting and maintenance |\n\nIf your business largely works the way the package intends, start with the built-in portal. If you work around the package, or want to bring several systems together, a [custom client portal](/klantportaal-laten-maken) is often the better choice.`,
+          body: `Many CRM and accounting packages include a client portal. That can be fine, but it doesn't always fit.\n\n| | Off-the-shelf portal | Custom client portal |\n|---|---|---|\n| Quick start | Yes, ready to use | Built first, with a clear schedule |\n| Fits your process | You adapt to the package | The portal adapts to you |\n| Own branding | Limited, often with the package's logo | Fully in your own style |\n| Integrations | Only what the package supports | With the systems you use |\n| Costs | Often a licence per user per month | One-off build, plus hosting and maintenance |\n\nIf your business largely works the way the package intends, start with the built-in portal. If you work around the package, or want to bring several systems together, a [custom client portal](/klantportaal-laten-maken) is often the better choice.`,
         },
         {
           heading: "Security and privacy (GDPR)",
-          body: `A client portal holds personal data and often confidential documents. That calls for care:\n\n- Every customer only sees their own data, and the server checks that on every request\n- Passwords are never stored in readable form, and two-factor authentication is available\n- All traffic is encrypted via HTTPS\n- Only data that's really needed is stored, and no longer than necessary\n- There is a record of who viewed or changed what\n\nIf a third party hosts the portal for you, the GDPR requires a data processing agreement with that party.`,
+          body: `A client portal holds personal data and often confidential documents. That calls for care:\n\n- Every customer only sees their own data, and the server checks that on every request\n- Passwords should never be stored in readable form, and two-factor authentication should be available\n- All traffic is encrypted via HTTPS\n- Only data that's really needed is stored, and no longer than necessary\n- There is a record of who viewed or changed what\n\nIf a third party hosts the portal for you, the GDPR (Article 28) requires written agreements with that party, usually in a data processing agreement.`,
         },
         {
           heading: "What determines the cost?",
@@ -940,9 +940,9 @@ const postData = [
       imageAlt: "Dashboard met prestatiecijfers op een scherm",
       title: "Core Web Vitals uitgelegd: wat Google écht meet",
       metaDescription:
-        "LCP, INP en CLS klinken als jargon, maar ze bepalen of Google je site hoog of laag zet. Wij leggen uit wat ze betekenen en hoe je ze verbetert.",
+        "LCP, INP en CLS klinken als jargon, maar Google gebruikt ze om de ervaring op je site te beoordelen. We leggen uit wat ze betekenen en hoe je ze verbetert.",
       excerpt:
-        "Google beoordeelt websites niet alleen op content, maar ook op hoe ze aanvoelen. Drie meetwaarden bepalen of jouw site snel genoeg is om hoog te scoren.",
+        "Google beoordeelt websites niet alleen op content, maar ook op hoe ze aanvoelen. Drie meetwaarden laten zien of jouw site snel en stabiel genoeg aanvoelt.",
       sections: [
         {
           heading: "Wat zijn Core Web Vitals?",
@@ -950,23 +950,23 @@ const postData = [
         },
         {
           heading: "LCP: Largest Contentful Paint",
-          body: `LCP meet hoe lang het duurt voordat het grootste zichtbare element op de pagina volledig geladen is. Dat is vaak een grote afbeelding, een video of een grote koptekst.\n\nGoogle hanteert de volgende normen:\n- Goed: onder 2,5 seconden\n- Verbetering nodig: 2,5 tot 4 seconden\n- Slecht: meer dan 4 seconden\n\nEen trage LCP betekent dat bezoekers lang naar een lege of half-geladen pagina staren. Dat verhoogt de kans dat ze afhaken voordat ze iets hebben gezien. Wij houden de LCP laag met slimme preloads, geoptimaliseerde afbeeldingen en een lichtgewicht opbouw.`,
+          body: `LCP meet hoe lang het duurt voordat het grootste zichtbare element op de pagina volledig geladen is. Dat is vaak een grote afbeelding, een video of een grote koptekst.\n\nGoogle hanteert de volgende normen ([web.dev](https://web.dev/articles/vitals)); minstens 75% van de paginabezoeken moet eraan voldoen:\n- Goed: onder 2,5 seconden\n- Verbetering nodig: 2,5 tot 4 seconden\n- Slecht: meer dan 4 seconden\n\nEen trage LCP betekent dat bezoekers lang naar een lege of half-geladen pagina staren. Dat verhoogt de kans dat ze afhaken voordat ze iets hebben gezien. Wij houden de LCP laag met slimme preloads, geoptimaliseerde afbeeldingen en een lichtgewicht opbouw.`,
         },
         {
           heading: "INP: Interaction to Next Paint",
-          body: `INP verving in 2024 de oudere FID-meting en is preciezer. Het meet hoe snel de browser reageert nadat een gebruiker iets doet, zoals klikken op een knop of een formulierveld aanraken.\n\nEen goede INP ligt onder de 200 milliseconden. Als jouw site traag reageert op klikken, voelt dat onprofessioneel, ook al laadt de pagina zelf snel. Het is vergelijkbaar met een winkelmedewerker die drie seconden wacht voordat hij antwoord geeft.\n\nEen hoge INP ontstaat vaak door te veel JavaScript dat het hoofdthread blokkeert. Wij bouwen met React en Static Site Generation (SSG), waardoor de interactieve code zo klein en snel mogelijk is.`,
+          body: `INP verving in 2024 de oudere FID-meting en is preciezer. Het meet hoe snel de browser reageert nadat een gebruiker iets doet, zoals klikken op een knop of een formulierveld aanraken.\n\nEen goede INP ligt onder de 200 milliseconden. Als jouw site traag reageert op klikken, voelt dat onprofessioneel, ook al laadt de pagina zelf snel. Het is vergelijkbaar met een winkelmedewerker die drie seconden wacht voordat hij antwoord geeft.\n\nEen hoge INP ontstaat vaak door te veel JavaScript dat het hoofdthread blokkeert. Wij bouwen met React en [Static Site Generation (SSG)](/blog/ssg-vs-ssr-razendsnel-website), waardoor de interactieve code zo klein en snel mogelijk is.`,
         },
         {
           heading: "CLS: Cumulative Layout Shift",
-          body: `CLS meet hoeveel de pagina-inhoud verschuift terwijl de pagina laadt. Ken je dat irritante moment waarop je op een knop wil klikken, maar de pagina plotseling verschuift en je op iets anders klikt? Dat is een hoge CLS.\n\nEen score onder 0,1 is goed. Boven 0,25 is slecht.\n\nCLS ontstaat door afbeeldingen zonder vaste afmetingen, advertenties die laat inladen, of lettertypen die een andere ruimte innemen dan het fallback-lettertype. Wij reserveren altijd ruimte voor afbeeldingen en lettertypen voordat ze laden, waardoor er niets verschuift.`,
+          body: `CLS meet hoeveel de pagina-inhoud verschuift terwijl de pagina laadt. Ken je dat irritante moment waarop je op een knop wil klikken, maar de pagina plotseling verschuift en je op iets anders klikt? Dat is een hoge CLS.\n\nEen score onder 0,1 is goed. Boven 0,25 is slecht.\n\nCLS ontstaat door afbeeldingen zonder vaste afmetingen, advertenties die laat inladen, of lettertypen die een andere ruimte innemen dan het fallback-lettertype. Wij reserveren altijd ruimte voor afbeeldingen en lettertypen voordat ze laden, zodat de layout zo min mogelijk verschuift.`,
         },
         {
           heading: "Waarom zijn Core Web Vitals belangrijk voor jouw bedrijf?",
-          body: `Google gebruikt Core Web Vitals als ranking-signaal. Een site die slecht scoort, kan achterblijven bij concurrenten die beter scoren, ook als de inhoud vergelijkbaar is.\n\nDaarnaast merk je het in je conversie. Volgens een analyse van Google Chrome haken bezoekers **24% minder vaak** af voordat de pagina geladen is op sites die aan de Core Web Vitals voldoen ([Chromium Blog, 2020](https://blog.chromium.org/2020/05/the-science-behind-web-vitals.html)). En volgens Akamai kan op mobiel al **100 milliseconden** extra laadtijd tot **7% conversie** kosten ([Akamai, 2017](https://www.akamai.com/newsroom/press-release/akamai-releases-spring-2017-state-of-online-retail-performance-report)).\n\nKort gezegd: een snelle site verdient zichzelf terug.`,
+          body: `Google gebruikt Core Web Vitals in zijn [rankingsystemen](https://developers.google.com/search/docs/appearance/page-experience). Een goede score garandeert geen toppositie, want relevante inhoud blijft het zwaarst wegen. Bij concurrenten met vergelijkbare inhoud kan een betere gebruikerservaring wel helpen.\n\nDaarnaast merk je het in je conversie. Volgens een analyse van Google Chrome haken bezoekers **24% minder vaak** af voordat de pagina geladen is op sites die aan de Core Web Vitals voldoen ([Chromium Blog, 2020](https://blog.chromium.org/2020/05/the-science-behind-web-vitals.html)). En in onderzoek in opdracht van Google (door Deloitte en 55) steeg de conversie bij retailers met **8,4%** toen hun mobiele site **0,1 seconde** sneller werd ([web.dev](https://web.dev/case-studies/milliseconds-make-millions)). Dat zijn gemiddelden voor grote merken; jouw resultaat kan anders uitvallen.\n\nKort gezegd: een snelle site kan zichzelf terugverdienen. Daarom bouwen we elke [website op maat](/website-laten-maken) met snelheid als uitgangspunt.`,
         },
         {
           heading: "Hoe meet je jouw Core Web Vitals?",
-          body: `Het makkelijkste startpunt is Google PageSpeed Insights. Voer je URL in en je krijgt direct een score voor zowel mobiel als desktop, met uitleg over wat er verbeterd kan worden.\n\nVoor een dieper beeld kun je de Search Console gebruiken. Onder het tabblad "Gebruikerservaring" zie je de werkelijke scores van echte bezoekers op jouw site, opgesplitst per pagina.\n\nAls je wil weten hoe jouw huidige site scoort en wat er beter kan, neem dan contact op. We kijken het gratis voor je door.`,
+          body: `Het makkelijkste startpunt is Google PageSpeed Insights. Voer je URL in en je krijgt direct een score voor zowel mobiel als desktop, met uitleg over wat er verbeterd kan worden.\n\nVoor een dieper beeld kun je de Search Console gebruiken. Onder "Ervaring" (Core Web Vitals) zie je de werkelijke scores van echte bezoekers op jouw site, opgesplitst per pagina. Wil je weten hoe PageSpeed Insights tot een score komt? Lees [wat een Lighthouse-score is](/blog/wat-is-een-lighthouse-score).\n\nAls je wil weten hoe jouw huidige site scoort en wat er beter kan, neem dan contact op. We kijken het gratis voor je door.`,
         },
       ],
     },
@@ -975,9 +975,9 @@ const postData = [
       imageAlt: "Performance metrics dashboard on a screen",
       title: "Core Web Vitals explained: what Google really measures",
       metaDescription:
-        "LCP, INP and CLS sound like jargon, but they directly determine whether Google ranks your site high or low. We explain what they mean and how to improve them.",
+        "LCP, INP and CLS sound like jargon, but Google uses them to assess the experience on your site. We explain what they mean and how to improve them.",
       excerpt:
-        "Google judges websites not just on content, but on how they feel to use. Three metrics determine whether your site is fast enough to rank well.",
+        "Google judges websites not just on content, but on how they feel to use. Three metrics show whether your site feels fast and stable enough.",
       sections: [
         {
           heading: "What are Core Web Vitals?",
@@ -985,23 +985,23 @@ const postData = [
         },
         {
           heading: "LCP: Largest Contentful Paint",
-          body: `LCP measures how long it takes for the largest visible element on the page to fully load. That is usually a large image, a video or a big heading.\n\nGoogle's benchmarks are:\n- Good: under 2.5 seconds\n- Needs improvement: 2.5 to 4 seconds\n- Poor: more than 4 seconds\n\nA slow LCP means visitors stare at an empty or half-loaded page for too long, which increases the chance they leave before seeing anything. We keep LCP low with smart preloads, optimised images and a lightweight build.`,
+          body: `LCP measures how long it takes for the largest visible element on the page to fully load. That is usually a large image, a video or a big heading.\n\nGoogle's benchmarks are ([web.dev](https://web.dev/articles/vitals)); at least 75% of page visits should meet them:\n- Good: under 2.5 seconds\n- Needs improvement: 2.5 to 4 seconds\n- Poor: more than 4 seconds\n\nA slow LCP means visitors stare at an empty or half-loaded page for too long, which increases the chance they leave before seeing anything. We keep LCP low with smart preloads, optimised images and a lightweight build.`,
         },
         {
           heading: "INP: Interaction to Next Paint",
-          body: `INP replaced the older FID measurement in 2024 and is more precise. It measures how quickly the browser responds after a user does something, such as clicking a button or tapping a form field.\n\nA good INP is under 200 milliseconds. If your site is slow to respond to clicks, it feels unprofessional, even if the page itself loads quickly. Think of a shop assistant who waits three seconds before answering a question.\n\nA high INP is often caused by too much JavaScript blocking the main thread. We build with React and Static Site Generation (SSG), keeping the interactive code as small and fast as possible.`,
+          body: `INP replaced the older FID measurement in 2024 and is more precise. It measures how quickly the browser responds after a user does something, such as clicking a button or tapping a form field.\n\nA good INP is under 200 milliseconds. If your site is slow to respond to clicks, it feels unprofessional, even if the page itself loads quickly. Think of a shop assistant who waits three seconds before answering a question.\n\nA high INP is often caused by too much JavaScript blocking the main thread. We build with React and [Static Site Generation (SSG)](/blog/ssg-vs-ssr-razendsnel-website), keeping the interactive code as small and fast as possible.`,
         },
         {
           heading: "CLS: Cumulative Layout Shift",
-          body: `CLS measures how much the page content shifts while the page is loading. You know that frustrating moment when you are about to click a button, but the page jumps and you click something else instead? That is a high CLS.\n\nA score below 0.1 is good. Above 0.25 is poor.\n\nCLS is caused by images without fixed dimensions, ads that load late, or fonts that take up different space than the fallback font. We always reserve space for images and fonts before they load, so nothing shifts.`,
+          body: `CLS measures how much the page content shifts while the page is loading. You know that frustrating moment when you are about to click a button, but the page jumps and you click something else instead? That is a high CLS.\n\nA score below 0.1 is good. Above 0.25 is poor.\n\nCLS is caused by images without fixed dimensions, ads that load late, or fonts that take up different space than the fallback font. We always reserve space for images and fonts before they load, so the layout shifts as little as possible.`,
         },
         {
           heading: "Why do Core Web Vitals matter for your business?",
-          body: `Google uses Core Web Vitals as a ranking signal. A site that scores poorly can fall behind competitors who score better, even when the content is comparable.\n\nYou also notice it in your conversion. According to an analysis by Google Chrome, visitors are **24% less likely** to leave before the page has loaded on sites that meet the Core Web Vitals ([Chromium Blog, 2020](https://blog.chromium.org/2020/05/the-science-behind-web-vitals.html)). And according to Akamai, on mobile just **100 milliseconds** of extra load time can cost up to **7% in conversions** ([Akamai, 2017](https://www.akamai.com/newsroom/press-release/akamai-releases-spring-2017-state-of-online-retail-performance-report)).\n\nIn short: a fast site pays for itself.`,
+          body: `Google uses Core Web Vitals in its [ranking systems](https://developers.google.com/search/docs/appearance/page-experience). A good score doesn't guarantee a top position, because relevant content still weighs most. Against competitors with comparable content, a better user experience can help.\n\nYou also notice it in your conversion. According to an analysis by Google Chrome, visitors are **24% less likely** to leave before the page has loaded on sites that meet the Core Web Vitals ([Chromium Blog, 2020](https://blog.chromium.org/2020/05/the-science-behind-web-vitals.html)). And in research commissioned by Google (by Deloitte and 55), retailers' conversion rose by **8.4%** when their mobile site became **0.1 second** faster ([web.dev](https://web.dev/case-studies/milliseconds-make-millions)). Those are averages for large brands; your result may differ.\n\nIn short: a fast site can pay for itself. That is why we build every [custom website](/website-laten-maken) with speed as a starting point.`,
         },
         {
           heading: "How do you measure your Core Web Vitals?",
-          body: `The easiest starting point is Google PageSpeed Insights. Enter your URL and you instantly get a score for both mobile and desktop, with an explanation of what can be improved.\n\nFor a deeper view, you can use Search Console. Under the "Experience" tab you can see real scores from actual visitors to your site, broken down per page.\n\nIf you want to know how your current site scores and what could be better, get in touch. We will review it for free.`,
+          body: `The easiest starting point is Google PageSpeed Insights. Enter your URL and you instantly get a score for both mobile and desktop, with an explanation of what can be improved.\n\nFor a deeper view, you can use Search Console. Under the "Experience" tab you can see real scores from actual visitors to your site, broken down per page. Want to know how PageSpeed Insights arrives at a score? Read [what a Lighthouse score is](/blog/wat-is-een-lighthouse-score).\n\nIf you want to know how your current site scores and what could be better, get in touch. We will review it for free.`,
         },
       ],
     },
@@ -1024,11 +1024,11 @@ const postData = [
       sections: [
         {
           heading: "Kort antwoord",
-          body: `**WCAG** staat voor **Web Content Accessibility Guidelines**: internationale richtlijnen die beschrijven hoe je een website bruikbaar maakt voor iedereen, ook voor mensen met een visuele, auditieve, motorische of cognitieve beperking.\n\nDe huidige versie is **WCAG 2.2**, gepubliceerd in oktober 2023. De richtlijnen kennen drie niveaus: A, AA en AAA. **Niveau AA** is de norm waar wetgeving naar verwijst, en het niveau waar de meeste websites op mikken.\n\nVoor overheidswebsites is WCAG verplicht. Sinds 28 juni 2025 geldt via de Europese toegankelijkheidswet (European Accessibility Act) ook voor veel bedrijven een toegankelijkheidsplicht, bijvoorbeeld voor webshops. Voor een gewone bedrijfswebsite is het meestal geen wettelijke plicht, maar wel verstandig.`,
+          body: `**WCAG** staat voor **Web Content Accessibility Guidelines**: internationale richtlijnen die beschrijven hoe je een website bruikbaar maakt voor iedereen, ook voor mensen met een visuele, auditieve, motorische of cognitieve beperking.\n\nDe huidige versie is **WCAG 2.2** ([W3C](https://www.w3.org/TR/WCAG22/)), gepubliceerd in oktober 2023. De richtlijnen kennen drie niveaus: A, AA en AAA. **Niveau AA** is de norm waar wetgeving naar verwijst, en het niveau waar de meeste websites op mikken.\n\nVoor overheidswebsites is WCAG verplicht. Sinds 28 juni 2025 geldt via de Europese toegankelijkheidswet (European Accessibility Act) ook voor veel bedrijven een toegankelijkheidsplicht, bijvoorbeeld voor webshops. Voor een gewone bedrijfswebsite is het meestal geen wettelijke plicht, maar wel verstandig.`,
         },
         {
           heading: "Waar staat WCAG voor en wie maakt het?",
-          body: `WCAG wordt opgesteld door het **W3C**, de organisatie die ook de standaarden voor HTML en CSS beheert. Binnen het W3C werkt het Web Accessibility Initiative (WAI) aan toegankelijkheid.\n\nDe richtlijnen zijn in de loop der jaren uitgebreid:\n\n| Versie | Jaar | Wat er veranderde |\n|---|---|---|\n| WCAG 2.0 | 2008 | De basis: de vier principes en de niveaus A, AA en AAA |\n| WCAG 2.1 | 2018 | Extra eisen voor mobiel, slechtzienden en mensen met een cognitieve beperking |\n| WCAG 2.2 | 2023 | Extra eisen voor focus, klikdoelen, formulieren en inloggen |\n\nElke nieuwe versie bouwt voort op de vorige. Voldoet je site aan WCAG 2.2 AA, dan voldoet hij ook aan 2.1 AA en 2.0 AA. Aan WCAG 3.0 wordt gewerkt, maar dat is nog geen officiële standaard.`,
+          body: `WCAG wordt opgesteld door het **W3C**, de organisatie die ook de standaarden voor HTML en CSS beheert. Binnen het W3C werkt het Web Accessibility Initiative (WAI) aan toegankelijkheid.\n\nDe richtlijnen zijn in de loop der jaren uitgebreid:\n\n| Versie | Jaar | Wat er veranderde |\n|---|---|---|\n| WCAG 2.0 | 2008 | De basis: de vier principes en de niveaus A, AA en AAA |\n| WCAG 2.1 | 2018 | Extra eisen voor mobiel, slechtzienden en mensen met een cognitieve beperking |\n| WCAG 2.2 | 2023 | Extra eisen voor focus, klikdoelen, formulieren en inloggen |\n\nElke nieuwe versie bouwt voort op de vorige. Voldoet je site aan WCAG 2.2 AA, dan voldoet hij in de praktijk ook aan 2.1 AA en 2.0 AA. Alleen criterium 4.1.1 (Parsing), dat in 2.2 is vervallen, kan bij oudere eisen nog apart gevraagd worden. Aan WCAG 3.0 wordt gewerkt, maar dat is nog geen officiële standaard.`,
         },
         {
           heading: "De niveaus A, AA en AAA",
@@ -1044,15 +1044,15 @@ const postData = [
         },
         {
           heading: "Is WCAG verplicht voor jouw website?",
-          body: `Dat hangt af van wie je bent en wat je online doet.\n\n**Overheid en publieke instellingen**\n\nVoor websites en apps van de overheid geldt in Nederland het Besluit digitale toegankelijkheid overheid. Zij moeten voldoen aan de Europese norm EN 301 549, die verwijst naar WCAG AA, en een toegankelijkheidsverklaring publiceren.\n\n**Bedrijven: de European Accessibility Act**\n\nSinds **28 juni 2025** geldt de Europese toegankelijkheidsrichtlijn (EU-richtlijn 2019/882) voor een aantal producten en diensten die bedrijven aan consumenten leveren. Voor websites gaat het onder meer om:\n\n- Webshops en andere vormen van online verkoop aan consumenten\n- Bankdiensten voor consumenten\n- E-books en de software om ze te lezen\n- Diensten rond personenvervoer, zoals online tickets kopen\n\nMicro-ondernemingen die diensten leveren, met minder dan 10 medewerkers en een jaaromzet of balanstotaal van maximaal 2 miljoen euro, zijn van deze plicht uitgezonderd.\n\n**Een gewone bedrijfswebsite**\n\nIs je site vooral een visitekaartje, zonder online verkoop aan consumenten, dan ben je meestal niet wettelijk verplicht om aan WCAG te voldoen. Het blijft wel slim: je sluit geen klanten uit, en een toegankelijke site is ook beter vindbaar.\n\nDit is een algemene uitleg en geen juridisch advies. Twijfel je of de wet voor jouw situatie geldt, kijk dan op [digitoegankelijk.nl](https://www.digitoegankelijk.nl) of vraag een jurist.`,
+          body: `Dat hangt af van wie je bent en wat je online doet.\n\n**Overheid en publieke instellingen**\n\nVoor websites en apps van de overheid geldt in Nederland het Besluit digitale toegankelijkheid overheid. Zij moeten voldoen aan de Europese norm EN 301 549, die verwijst naar WCAG AA, en een toegankelijkheidsverklaring publiceren.\n\n**Bedrijven: de European Accessibility Act**\n\nSinds **28 juni 2025** geldt de Europese toegankelijkheidsrichtlijn (EU-richtlijn 2019/882) voor een aantal producten en diensten die bedrijven aan consumenten leveren. Voor websites gaat het onder meer om:\n\n- Webshops en andere vormen van online verkoop aan consumenten\n- Bankdiensten voor consumenten\n- E-books en de software om ze te lezen\n- Diensten rond personenvervoer, zoals online tickets kopen\n\nMicro-ondernemingen die diensten leveren, met minder dan 10 medewerkers en een jaaromzet of balanstotaal van maximaal 2 miljoen euro, zijn van deze plicht uitgezonderd.\n\n**Een gewone bedrijfswebsite**\n\nIs je site vooral een visitekaartje, zonder online verkoop aan consumenten, dan ben je meestal niet wettelijk verplicht om aan WCAG te voldoen. Het blijft wel slim: je sluit geen klanten uit, en een toegankelijke site is vaak ook beter vindbaar.\n\nDit is een algemene uitleg en geen juridisch advies. Twijfel je of de wet voor jouw situatie geldt, kijk dan op [digitoegankelijk.nl](https://www.digitoegankelijk.nl) of vraag een jurist.`,
         },
         {
           heading: "Wie heeft er baat bij?",
-          body: `Toegankelijkheid gaat over een grotere groep dan je misschien denkt. In Nederland leven ruim twee miljoen mensen met een beperking, en de groep die er dagelijks baat bij heeft is nog groter:\n\n- Blinde en slechtziende bezoekers die een schermlezer of vergroting gebruiken\n- Mensen die geen muis kunnen gebruiken en met het toetsenbord navigeren\n- Ouderen die kleine letters of weinig contrast slecht lezen\n- Mensen met een tijdelijke beperking, zoals een gebroken arm\n- Iedereen die in fel zonlicht op een telefoon kijkt, of een video zonder geluid bekijkt in de trein\n\nKan iemand je site niet gebruiken, dan gaat hij naar een concurrent. Een toegankelijke site is daarom simpelweg een betere site, voor iedereen.`,
+          body: `Toegankelijkheid gaat over een grotere groep dan je misschien denkt. Volgens het [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/06/1-miljoen-mensen-voelen-zich-ernstig-beperkt) voelt ongeveer 1 miljoen Nederlanders zich ernstig beperkt, en veel meer mensen hebben een lichtere beperking. De groep die er dagelijks baat bij heeft is nog groter:\n\n- Blinde en slechtziende bezoekers die een schermlezer of vergroting gebruiken\n- Mensen die geen muis kunnen gebruiken en met het toetsenbord navigeren\n- Ouderen die kleine letters of weinig contrast slecht lezen\n- Mensen met een tijdelijke beperking, zoals een gebroken arm\n- Iedereen die in fel zonlicht op een telefoon kijkt, of een video zonder geluid bekijkt in de trein\n\nKan iemand je site niet gebruiken, dan haakt hij waarschijnlijk af. Een toegankelijke site is daarom simpelweg een betere site, voor iedereen.`,
         },
         {
           heading: "Leesbaarheid: schrijf in begrijpelijke taal",
-          body: `Toegankelijk is meer dan techniek. Ook de tekst moet te begrijpen zijn. WCAG vraagt op het hoogste niveau (AAA) dat tekst begrijpelijk is zonder hoger onderwijs, of dat er een eenvoudiger versie is.\n\nIn Nederland wordt vaak **taalniveau B1** aangeraden: korte zinnen, gewone woorden en één boodschap per alinea. Een paar vuistregels:\n\n- Schrijf korte zinnen, liefst onder de vijftien woorden\n- Gebruik woorden die je ook in een gesprek zou gebruiken, en leg vaktermen uit\n- Zet de belangrijkste informatie bovenaan\n- Gebruik tussenkoppen en opsommingen, zodat de tekst goed te scannen is`,
+          body: `Toegankelijk is meer dan techniek. Ook de tekst moet te begrijpen zijn. WCAG vraagt op het hoogste niveau (AAA) dat tekst begrijpelijk is voor wie alleen onderbouw voortgezet onderwijs heeft gehad, of dat er een eenvoudiger versie is.\n\nIn Nederland wordt vaak **taalniveau B1** aangeraden: korte zinnen, gewone woorden en één boodschap per alinea. Een paar vuistregels:\n\n- Schrijf korte zinnen, liefst onder de vijftien woorden\n- Gebruik woorden die je ook in een gesprek zou gebruiken, en leg vaktermen uit\n- Zet de belangrijkste informatie bovenaan\n- Gebruik tussenkoppen en opsommingen, zodat de tekst goed te scannen is`,
         },
         {
           heading: "Toegankelijkheid en SEO",
@@ -1068,7 +1068,7 @@ const postData = [
         },
         {
           heading: "Hoe wij hiermee omgaan",
-          body: `Elke [website op maat](/website-laten-maken) die we bouwen, voldoet aan WCAG AA. Dat controleren we tijdens de bouw met automatische tests en met de hand, met toetsenbord en schermlezer. Hetzelfde geldt voor de [webapplicaties](/webapplicatie-laten-maken) en klantportalen die we maken.\n\nWil je weten hoe toegankelijk je huidige site is? [Neem contact op](/contact), dan kijken we vrijblijvend mee.`,
+          body: `Elke [website op maat](/website-laten-maken) bouwen we volgens WCAG AA. Dat toetsen we tijdens de bouw met automatische tests en met de hand, met toetsenbord en schermlezer. Geen enkele test vindt alles, dus heb je toch een probleem gevonden, laat het ons weten. We werken op dezelfde manier aan de [webapplicaties](/webapplicatie-laten-maken) en klantportalen die we maken.\n\nWil je weten hoe toegankelijk je huidige site is? [Neem contact op](/contact), dan kijken we vrijblijvend mee.`,
         },
       ],
     },
@@ -1077,17 +1077,17 @@ const postData = [
       imageAlt: "Person using a website on a laptop",
       title: "WCAG explained: what is WCAG 2.2 AA and does it apply to you?",
       metaDescription:
-        "What is WCAG, what does it stand for and what does level AA require? An explanation of WCAG 2.2, the European Accessibility Act and a checklist for your website.",
+        "What is WCAG and what does level AA require? An explanation of WCAG 2.2, the European Accessibility Act and a checklist for your website.",
       excerpt:
         "WCAG is the international standard for accessible websites. Read what it stands for, what levels A, AA and AAA mean, what's new in WCAG 2.2, whether it's mandatory for your business and how to check your own site.",
       sections: [
         {
           heading: "Short answer",
-          body: `**WCAG** stands for **Web Content Accessibility Guidelines**: international guidelines that describe how to make a website usable for everyone, including people with a visual, auditory, motor or cognitive disability.\n\nThe current version is **WCAG 2.2**, published in October 2023. The guidelines have three levels: A, AA and AAA. **Level AA** is the standard that legislation refers to, and the level most websites aim for.\n\nFor government websites WCAG is mandatory. Since 28 June 2025, the European Accessibility Act also requires many businesses to be accessible, for example webshops. For an ordinary business website it's usually not a legal requirement, but it is a smart choice.`,
+          body: `**WCAG** stands for **Web Content Accessibility Guidelines**: international guidelines that describe how to make a website usable for everyone, including people with a visual, auditory, motor or cognitive disability.\n\nThe current version is **WCAG 2.2** ([W3C](https://www.w3.org/TR/WCAG22/)), published in October 2023. The guidelines have three levels: A, AA and AAA. **Level AA** is the standard that legislation refers to, and the level most websites aim for.\n\nFor government websites WCAG is mandatory. Since 28 June 2025, the European Accessibility Act also requires many businesses to be accessible, for example webshops. For an ordinary business website it's usually not a legal requirement, but it is a smart choice.`,
         },
         {
           heading: "What does WCAG stand for and who makes it?",
-          body: `WCAG is written by the **W3C**, the organisation that also maintains the standards for HTML and CSS. Within the W3C, the Web Accessibility Initiative (WAI) works on accessibility.\n\nThe guidelines have been extended over the years:\n\n| Version | Year | What changed |\n|---|---|---|\n| WCAG 2.0 | 2008 | The foundation: the four principles and levels A, AA and AAA |\n| WCAG 2.1 | 2018 | Extra requirements for mobile, low vision and cognitive disabilities |\n| WCAG 2.2 | 2023 | Extra requirements for focus, target size, forms and logging in |\n\nEach new version builds on the previous one. If your site meets WCAG 2.2 AA, it also meets 2.1 AA and 2.0 AA. WCAG 3.0 is being worked on, but isn't an official standard yet.`,
+          body: `WCAG is written by the **W3C**, the organisation that also maintains the standards for HTML and CSS. Within the W3C, the Web Accessibility Initiative (WAI) works on accessibility.\n\nThe guidelines have been extended over the years:\n\n| Version | Year | What changed |\n|---|---|---|\n| WCAG 2.0 | 2008 | The foundation: the four principles and levels A, AA and AAA |\n| WCAG 2.1 | 2018 | Extra requirements for mobile, low vision and cognitive disabilities |\n| WCAG 2.2 | 2023 | Extra requirements for focus, target size, forms and logging in |\n\nEach new version builds on the previous one. If your site meets WCAG 2.2 AA, in practice it also meets 2.1 AA and 2.0 AA. Only criterion 4.1.1 (Parsing), which was removed in 2.2, may still be asked for separately under older requirements. WCAG 3.0 is being worked on, but isn't an official standard yet.`,
         },
         {
           heading: "Levels A, AA and AAA",
@@ -1103,15 +1103,15 @@ const postData = [
         },
         {
           heading: "Is WCAG mandatory for your website?",
-          body: `That depends on who you are and what you do online.\n\n**Government and public bodies**\n\nIn the Netherlands, government websites and apps must meet the European standard EN 301 549, which refers to WCAG AA, and publish an accessibility statement.\n\n**Businesses: the European Accessibility Act**\n\nSince **28 June 2025**, the European Accessibility Act (EU Directive 2019/882) applies to a number of products and services that businesses provide to consumers. For websites this includes:\n\n- Webshops and other online sales to consumers\n- Consumer banking services\n- E-books and the software to read them\n- Passenger transport services, such as buying tickets online\n\nMicro-enterprises providing services, with fewer than 10 employees and an annual turnover or balance sheet total of no more than 2 million euros, are exempt.\n\n**An ordinary business website**\n\nIf your site is mainly a business card, without online sales to consumers, you're usually not legally required to meet WCAG. It's still smart: you don't exclude customers, and an accessible site is also easier to find.\n\nThis is a general explanation, not legal advice. If you're unsure whether the law applies to you, check [digitoegankelijk.nl](https://www.digitoegankelijk.nl) or ask a lawyer.`,
+          body: `That depends on who you are and what you do online.\n\n**Government and public bodies**\n\nIn the Netherlands, government websites and apps must meet the European standard EN 301 549, which refers to WCAG AA, and publish an accessibility statement.\n\n**Businesses: the European Accessibility Act**\n\nSince **28 June 2025**, the European Accessibility Act (EU Directive 2019/882) applies to a number of products and services that businesses provide to consumers. For websites this includes:\n\n- Webshops and other online sales to consumers\n- Consumer banking services\n- E-books and the software to read them\n- Passenger transport services, such as buying tickets online\n\nMicro-enterprises providing services, with fewer than 10 employees and an annual turnover or balance sheet total of no more than 2 million euros, are exempt.\n\n**An ordinary business website**\n\nIf your site is mainly a business card, without online sales to consumers, you're usually not legally required to meet WCAG. It's still smart: you don't exclude customers, and an accessible site is often easier to find too.\n\nThis is a general explanation, not legal advice. If you're unsure whether the law applies to you, check [digitoegankelijk.nl](https://www.digitoegankelijk.nl) or ask a lawyer.`,
         },
         {
           heading: "Who benefits?",
-          body: `Accessibility concerns a larger group than you might think. Over two million people in the Netherlands live with a disability, and the group that benefits every day is even larger:\n\n- Blind and partially sighted visitors using a screen reader or magnification\n- People who can't use a mouse and navigate with the keyboard\n- Older people who struggle with small text or low contrast\n- People with a temporary impairment, such as a broken arm\n- Anyone looking at a phone in bright sunlight, or watching a video without sound on the train\n\nIf someone can't use your site, they go to a competitor. An accessible site is simply a better site, for everyone.`,
+          body: `Accessibility concerns a larger group than you might think. According to [CBS](https://www.cbs.nl/nl-nl/nieuws/2026/06/1-miljoen-mensen-voelen-zich-ernstig-beperkt), about 1 million people in the Netherlands feel severely limited, and many more have a milder limitation. The group that benefits every day is even larger:\n\n- Blind and partially sighted visitors using a screen reader or magnification\n- People who can't use a mouse and navigate with the keyboard\n- Older people who struggle with small text or low contrast\n- People with a temporary impairment, such as a broken arm\n- Anyone looking at a phone in bright sunlight, or watching a video without sound on the train\n\nIf someone can't use your site, they will probably leave. An accessible site is simply a better site, for everyone.`,
         },
         {
           heading: "Readability: write in plain language",
-          body: `Accessibility is more than technology. The text must be understandable too. At its highest level (AAA), WCAG asks that text can be understood without higher education, or that a simpler version is available.\n\nIn the Netherlands, **language level B1** is often recommended: short sentences, everyday words and one message per paragraph. A few rules of thumb:\n\n- Write short sentences, preferably under fifteen words\n- Use words you'd use in conversation, and explain jargon\n- Put the most important information first\n- Use subheadings and lists, so the text is easy to scan`,
+          body: `Accessibility is more than technology. The text must be understandable too. At its highest level (AAA), WCAG asks that text can be understood by someone with only lower secondary education, or that a simpler version is available.\n\nIn the Netherlands, **language level B1** is often recommended: short sentences, everyday words and one message per paragraph. A few rules of thumb:\n\n- Write short sentences, preferably under fifteen words\n- Use words you'd use in conversation, and explain jargon\n- Put the most important information first\n- Use subheadings and lists, so the text is easy to scan`,
         },
         {
           heading: "Accessibility and SEO",
@@ -1127,7 +1127,7 @@ const postData = [
         },
         {
           heading: "How we handle this",
-          body: `Every [custom website](/website-laten-maken) we build meets WCAG AA. We check this during the build with automated tests and by hand, with keyboard and screen reader. The same goes for the [web applications](/webapplicatie-laten-maken) and client portals we build.\n\nWant to know how accessible your current site is? [Get in touch](/contact) and we'll take a look, without obligation.`,
+          body: `We build every [custom website](/website-laten-maken) to WCAG AA. We check this during the build with automated tests and by hand, with keyboard and screen reader. No test finds everything, so if you do spot a problem, let us know. We work the same way on the [web applications](/webapplicatie-laten-maken) and client portals we build.\n\nWant to know how accessible your current site is? [Get in touch](/contact) and we'll take a look, without obligation.`,
         },
       ],
     },
@@ -1156,15 +1156,15 @@ const postData = [
         },
         {
           heading: "Wat is Static Site Generation (SSG)?",
-          body: `Bij SSG worden alle pagina's van tevoren gebouwd, bij het deployen van de website. De HTML-bestanden liggen klaar op een CDN (Content Delivery Network) en worden direct naar de bezoeker gestuurd, zonder serververwerking.\n\nHet resultaat: pagina's laden razendsnel, want er is geen server die werk moet doen. Ze worden geserveerd vanuit een datacenter dichtbij de bezoeker.\n\nWij bouwen onze websites met React en Vite, gecombineerd met SSG. De pagina's worden statisch gegenereerd bij elke deploy en geserveerd via een wereldwijd CDN. Dat is waarom onze sites Lighthouse-scores van 100/100 halen.`,
+          body: `Bij SSG worden alle pagina's van tevoren gebouwd, bij het deployen van de website. De HTML-bestanden liggen klaar op een CDN (Content Delivery Network) en worden direct naar de bezoeker gestuurd, zonder serververwerking.\n\nHet resultaat: pagina's laden meestal erg snel, want er is geen server die per bezoek werk moet doen. Ze worden geserveerd vanuit een datacenter in de buurt van de bezoeker.\n\nWij bouwen onze websites met [React](/blog/waarom-wij-react-gebruiken) en Vite, gecombineerd met SSG. De pagina's worden statisch gegenereerd bij elke deploy en geserveerd via een wereldwijd CDN. Dat is een belangrijke reden dat we streven naar groene scores in Lighthouse.`,
         },
         {
           heading: "Wanneer kies je voor welke aanpak?",
-          body: `**Kies SSG als:**\n- De inhoud van je site weinig verandert (bedrijfswebsite, portfolio, landingspagina)\n- Snelheid en SEO topprioriteit zijn\n- Je geen realtime data nodig hebt\n\n**Kies SSR als:**\n- De inhoud per gebruiker verschilt (ingelogde accounts, persoonlijke dashboards)\n- Je een grote webshop hebt met veel dynamische productpagina's\n- De data elk moment kan veranderen\n\nVoor de meeste bedrijfswebsites, portfoliosites en marketingpagina's is SSG de betere keuze. Sneller, goedkoper om te hosten, en beter voor SEO.`,
+          body: `**Kies SSG als:**\n- De inhoud van je site weinig verandert (bedrijfswebsite, portfolio, landingspagina)\n- Snelheid en SEO topprioriteit zijn\n- Je geen realtime data nodig hebt\n\n**Kies SSR als:**\n- De inhoud per gebruiker verschilt (ingelogde accounts, persoonlijke dashboards)\n- Je een grote webshop hebt met veel dynamische productpagina's\n- De data elk moment kan veranderen\n\nVoor de meeste bedrijfswebsites, portfoliosites en marketingpagina's is SSG de betere keuze. Meestal sneller en goedkoper om te hosten, en de HTML staat direct klaar voor zoekmachines. Hoe Google die snelheid meet, lees je in [Core Web Vitals uitgelegd](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "Wat betekent dit voor jouw website?",
-          body: `Als je een bedrijfswebsite of landingspagina wil laten bouwen, is SSG vrijwel altijd de juiste techniek. Je hoeft geen dure serverinfrastructuur te onderhouden, en de site laadt sneller dan bij SSR.\n\nBij BlueStar Development bouwen we standaard met SSG voor marketingwebsites en bedrijfssites. Voor web-applicaties die dynamische data vereisen, schakelen we over naar een hybride aanpak of SSR waar nodig.\n\nWil je weten welke aanpak voor jouw project het beste is? Neem contact op voor een vrijblijvend gesprek.`,
+          body: `Wil je een [bedrijfswebsite laten maken](/website-laten-maken) of een landingspagina? Dan is SSG meestal de juiste techniek. Je hoeft geen dure serverinfrastructuur te onderhouden, en de site laadt vaak sneller dan bij SSR.\n\nBij BlueStar Development bouwen we standaard met SSG voor marketingwebsites en bedrijfssites. Voor web-applicaties die dynamische data vereisen, schakelen we over naar een hybride aanpak of SSR waar nodig.\n\nWil je weten welke aanpak voor jouw project het beste is? Neem contact op voor een vrijblijvend gesprek.`,
         },
       ],
     },
@@ -1187,15 +1187,15 @@ const postData = [
         },
         {
           heading: "What is Static Site Generation (SSG)?",
-          body: `With SSG, all pages are built in advance, at the time the website is deployed. The HTML files sit ready on a CDN (Content Delivery Network) and are sent directly to the visitor, without any server processing.\n\nThe result: pages load blazing fast because no server has to do any work. They are served from a data centre close to the visitor.\n\nWe build our websites with React and Vite, combined with SSG. Pages are statically generated at every deploy and served via a global CDN. That is why our sites achieve Lighthouse scores of 100/100.`,
+          body: `With SSG, all pages are built in advance, at the time the website is deployed. The HTML files sit ready on a CDN (Content Delivery Network) and are sent directly to the visitor, without any server processing.\n\nThe result: pages usually load very fast because no server has to do work for each visit. They are served from a data centre near the visitor.\n\nWe build our websites with [React](/blog/waarom-wij-react-gebruiken) and Vite, combined with SSG. Pages are statically generated at every deploy and served via a global CDN. That is a key reason we aim for green scores in Lighthouse.`,
         },
         {
           heading: "When do you choose which approach?",
-          body: `**Choose SSG when:**\n- Your site's content changes infrequently (business website, portfolio, landing page)\n- Speed and SEO are top priorities\n- You do not need real-time data\n\n**Choose SSR when:**\n- Content differs per user (logged-in accounts, personal dashboards)\n- You run a large webshop with many dynamic product pages\n- Data can change at any moment\n\nFor most business websites, portfolio sites and marketing pages, SSG is the better choice. Faster, cheaper to host, and better for SEO.`,
+          body: `**Choose SSG when:**\n- Your site's content changes infrequently (business website, portfolio, landing page)\n- Speed and SEO are top priorities\n- You do not need real-time data\n\n**Choose SSR when:**\n- Content differs per user (logged-in accounts, personal dashboards)\n- You run a large webshop with many dynamic product pages\n- Data can change at any moment\n\nFor most business websites, portfolio sites and marketing pages, SSG is the better choice. Usually faster and cheaper to host, and the HTML is ready for search engines straight away. How Google measures that speed is explained in [Core Web Vitals explained](/blog/core-web-vitals-uitgelegd).`,
         },
         {
           heading: "What does this mean for your website?",
-          body: `If you want a business website or landing page built, SSG is almost always the right technique. You do not need to maintain expensive server infrastructure, and the site loads faster than with SSR.\n\nAt BlueStar Development we build with SSG as standard for marketing websites and business sites. For web applications that require dynamic data, we switch to a hybrid approach or SSR where needed.\n\nWant to know which approach suits your project best? Get in touch for a no-obligation conversation.`,
+          body: `Want a [business website built](/website-laten-maken) or a landing page? Then SSG is usually the right technique. You do not need to maintain expensive server infrastructure, and the site often loads faster than with SSR.\n\nAt BlueStar Development we build with SSG as standard for marketing websites and business sites. For web applications that require dynamic data, we switch to a hybrid approach or SSR where needed.\n\nWant to know which approach suits your project best? Get in touch for a no-obligation conversation.`,
         },
       ],
     },
@@ -1212,27 +1212,27 @@ const postData = [
       metaDescription:
         "Google Lighthouse is het standaard gereedschap om de kwaliteit van een website te meten. Wij leggen uit wat de score betekent en hoe je hem verbetert.",
       excerpt:
-        "Een Lighthouse-score van 100/100 klinkt indrukwekkend, maar wat meet het precies en waarom zou jij er als ondernemer om geven?",
+        "Een hoge Lighthouse-score klinkt indrukwekkend, maar wat meet het precies en waarom zou jij er als ondernemer om geven?",
       sections: [
         {
           heading: "Wat is Google Lighthouse?",
-          body: `Google Lighthouse is een open-source tool van Google die de kwaliteit van webpagina's analyseert. Je vindt hem ingebouwd in de Chrome browser (via Developer Tools) en online via pagespeed.web.dev.\n\nLighthouse geeft scores op vier categorieën: Performance, Accessibility, Best Practices en SEO. Elke categorie scoort van 0 tot 100. Een score van 90 of hoger geldt als goed.`,
+          body: `Google Lighthouse is een open-source tool van Google die de kwaliteit van webpagina's analyseert. Je vindt hem ingebouwd in de Chrome browser (via Developer Tools) en online via pagespeed.web.dev.\n\nLighthouse geeft scores op vier categorieën: Performance, Accessibility, Best Practices en SEO. Elke categorie scoort van 0 tot 100. Een score van 90 of hoger geldt als goed ([Chrome for Developers](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)).`,
         },
         {
           heading: "Wat meet elke categorie?",
-          body: `**Performance** meet hoe snel de pagina laadt en reageert. Dit zijn de Core Web Vitals plus aanvullende snelheidsmetrics. Een lage performance-score betekent dat bezoekers lang moeten wachten.\n\n**Accessibility** meet hoe goed de site werkt voor mensen met een beperking. Denk aan voldoende kleurcontrast, toetsenbordnavigatie en alt-teksten.\n\n**Best Practices** controleert technische kwaliteitsindicatoren: HTTPS, veilige links, moderne APIs, geen browserfouten in de console.\n\n**SEO** kijkt naar de basisfactoren die Google nodig heeft: meta-beschrijvingen, leesbare tekst, correcte robots.txt, en links met goede ankerteksten.`,
+          body: `**Performance** meet hoe snel de pagina laadt en reageert. Dit zijn onder meer LCP en CLS (twee van de Core Web Vitals) plus aanvullende snelheidsmetrics. Een lage performance-score betekent dat bezoekers lang moeten wachten.\n\n**Accessibility** meet hoe goed de site werkt voor mensen met een beperking. Denk aan voldoende kleurcontrast, toetsenbordnavigatie en alt-teksten.\n\n**Best Practices** controleert technische kwaliteitsindicatoren: HTTPS, veilige links, moderne APIs, geen browserfouten in de console.\n\n**SEO** kijkt naar de basisfactoren die Google nodig heeft: meta-beschrijvingen, leesbare tekst, correcte robots.txt, en links met goede ankerteksten.`,
         },
         {
-          heading: "Hoe halen wij 100/100?",
-          body: `Een perfecte Lighthouse-score is geen toeval. Het vereist bewuste technische keuzes bij elke stap van de bouw:\n\n- Afbeeldingen worden geconverteerd naar WebP-formaat en voorzien van de juiste dimensies\n- JavaScript wordt opgesplitst zodat alleen de code die nodig is voor de huidige pagina geladen wordt\n- Lettertypen worden lokaal gehost met font-display: swap\n- Alle afbeeldingen krijgen beschrijvende alt-teksten\n- De site wordt gebouwd als statische HTML (SSG), wat de laadtijd drastisch verlaagt\n- Caching-headers zijn ingesteld zodat terugkerende bezoekers niets opnieuw hoeven te laden\n\nHet resultaat: een Lighthouse-score van 100/100 op alle vier de categorieën.`,
+          heading: "Hoe werken wij aan een hoge score?",
+          body: `Een hoge Lighthouse-score is geen toeval. Het vraagt om bewuste technische keuzes bij elke stap van de bouw:\n\n- Afbeeldingen worden geconverteerd naar WebP-formaat en voorzien van de juiste dimensies\n- JavaScript wordt opgesplitst zodat alleen de code die nodig is voor de huidige pagina geladen wordt\n- Lettertypen worden lokaal gehost met font-display: swap\n- Alle afbeeldingen krijgen beschrijvende alt-teksten\n- De site wordt gebouwd als statische HTML ([SSG](/blog/ssg-vs-ssr-razendsnel-website)), wat de laadtijd flink kan verkorten\n- Caching-headers zijn ingesteld zodat terugkerende bezoekers niets opnieuw hoeven te laden\n\nHet resultaat: we streven op alle vier de categorieën naar een Lighthouse-score van 90 of hoger. Wat je site precies scoort, hangt af van de inhoud en de opzet.`,
         },
         {
           heading: "Waarom zou jij als ondernemer om Lighthouse geven?",
-          body: `Ten eerste: Google weegt de snelheid van je site mee in de zoekresultaten, via de Core Web Vitals die bij echte bezoekers worden gemeten. De Performance-score van Lighthouse is een goede voorspeller daarvan.\n\nTen tweede: een trage site kost klanten. Volgens onderzoek van Google haakt **53% van de mobiele bezoekers** af als een pagina langer dan 3 seconden laadt ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Elke seconde die je wint, houdt dus bezoekers vast.\n\nTen derde: een hoge Accessibility-score betekent dat jouw site werkt voor meer mensen. Meer mensen die jouw site kunnen gebruiken, betekent meer potentiële klanten.`,
+          body: `Ten eerste: Google weegt de snelheid van je site mee in de zoekresultaten, via de [Core Web Vitals](/blog/core-web-vitals-uitgelegd) die bij echte bezoekers worden gemeten. Lighthouse meet in een testomgeving: de Performance-score geeft een indicatie, maar kan afwijken van wat echte bezoekers ervaren.\n\nTen tweede: een trage site kost klanten. Volgens Google wordt **53% van de mobiele bezoeken** waarschijnlijk afgebroken als een pagina langer dan 3 seconden laadt ([Google, 2016](https://blog.google/products/admanager/the-need-for-mobile-speed/)). Elke seconde die je wint, kan dus bezoekers behouden.\n\nTen derde: een hoge Accessibility-score is een goed teken dat jouw site voor meer mensen werkt. Automatische tests vinden maar een deel van de problemen, dus de score is geen garantie. Meer mensen die jouw site kunnen gebruiken, betekent meer potentiële klanten.`,
         },
         {
           heading: "Test jouw eigen site",
-          body: `Ga naar pagespeed.web.dev, voer je URL in en kijk wat er uitkomt. Let vooral op de mobiele score, want Google indexeert tegenwoordig primair de mobiele versie van je site.\n\nZit je onder de 90? Dan is er waarschijnlijk winst te behalen. Neem contact met ons op. We kijken gratis wat de grootste verbeterpunten zijn.`,
+          body: `Ga naar pagespeed.web.dev, voer je URL in en kijk wat er uitkomt. Let vooral op de mobiele score, want Google indexeert tegenwoordig primair de mobiele versie van je site.\n\nZit je onder de 90? Dan is er waarschijnlijk winst te behalen. Neem contact met ons op. We kijken gratis wat de grootste verbeterpunten zijn. Wil je een nieuwe site die hier vanaf het begin op is gebouwd? Lees over [website laten maken](/website-laten-maken) of bekijk de [prijzen](/prijzen).`,
         },
       ],
     },
@@ -1243,27 +1243,27 @@ const postData = [
       metaDescription:
         "Google Lighthouse is the standard tool for measuring website quality. We explain what the score means and how you can improve it.",
       excerpt:
-        "A Lighthouse score of 100/100 sounds impressive, but what exactly does it measure and why should you as a business owner care?",
+        "A high Lighthouse score sounds impressive, but what exactly does it measure and why should you as a business owner care?",
       sections: [
         {
           heading: "What is Google Lighthouse?",
-          body: `Google Lighthouse is an open-source tool from Google that analyses the quality of web pages. You can find it built into Chrome (via Developer Tools) and online at pagespeed.web.dev.\n\nLighthouse gives scores across four categories: Performance, Accessibility, Best Practices and SEO. Each category scores from 0 to 100. A score of 90 or above is considered good.`,
+          body: `Google Lighthouse is an open-source tool from Google that analyses the quality of web pages. You can find it built into Chrome (via Developer Tools) and online at pagespeed.web.dev.\n\nLighthouse gives scores across four categories: Performance, Accessibility, Best Practices and SEO. Each category scores from 0 to 100. A score of 90 or above is considered good ([Chrome for Developers](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)).`,
         },
         {
           heading: "What does each category measure?",
-          body: `**Performance** measures how quickly the page loads and responds. This covers the Core Web Vitals plus additional speed metrics. A low performance score means visitors have to wait too long.\n\n**Accessibility** measures how well the site works for people with a disability. Think sufficient colour contrast, keyboard navigation and alt text.\n\n**Best Practices** checks technical quality indicators: HTTPS, safe links, modern APIs, no browser errors in the console.\n\n**SEO** looks at the basic factors Google needs: meta descriptions, readable text, a correct robots.txt, and links with good anchor text.`,
+          body: `**Performance** measures how quickly the page loads and responds. This covers LCP and CLS (two of the Core Web Vitals) plus additional speed metrics. A low performance score means visitors have to wait too long.\n\n**Accessibility** measures how well the site works for people with a disability. Think sufficient colour contrast, keyboard navigation and alt text.\n\n**Best Practices** checks technical quality indicators: HTTPS, safe links, modern APIs, no browser errors in the console.\n\n**SEO** looks at the basic factors Google needs: meta descriptions, readable text, a correct robots.txt, and links with good anchor text.`,
         },
         {
-          heading: "How do we achieve 100/100?",
-          body: `A perfect Lighthouse score is not an accident. It requires deliberate technical choices at every step of the build:\n\n- Images are converted to WebP format and given the correct dimensions\n- JavaScript is split so only the code needed for the current page is loaded\n- Fonts are hosted locally with font-display: swap\n- All images receive descriptive alt text\n- The site is built as static HTML (SSG), which dramatically reduces load time\n- Caching headers are set so returning visitors do not have to reload anything\n\nThe result: a Lighthouse score of 100/100 across all four categories.`,
+          heading: "How do we work towards a high score?",
+          body: `A high Lighthouse score is not an accident. It requires deliberate technical choices at every step of the build:\n\n- Images are converted to WebP format and given the correct dimensions\n- JavaScript is split so only the code needed for the current page is loaded\n- Fonts are hosted locally with font-display: swap\n- All images receive descriptive alt text\n- The site is built as static HTML ([SSG](/blog/ssg-vs-ssr-razendsnel-website)), which can cut load time considerably\n- Caching headers are set so returning visitors do not have to reload anything\n\nThe result: we aim for a Lighthouse score of 90 or higher across all four categories. What your site scores exactly depends on its content and setup.`,
         },
         {
           heading: "Why should you as a business owner care about Lighthouse?",
-          body: `First: Google takes your site's speed into account in search results, through the Core Web Vitals measured with real visitors. Lighthouse's Performance score is a good predictor of those.\n\nSecond: a slow site costs you customers. According to Google research, **53% of mobile visitors** leave if a page takes longer than 3 seconds to load ([Think with Google](https://www.thinkwithgoogle.com/consumer-insights/consumer-trends/mobile-site-load-time-statistics/)). Every second you gain keeps visitors on your site.\n\nThird: a high Accessibility score means your site works for more people. More people who can use your site means more potential customers.`,
+          body: `First: Google takes your site's speed into account in search results, through the [Core Web Vitals](/blog/core-web-vitals-uitgelegd) measured with real visitors. Lighthouse measures in a test environment: the Performance score is an indication, but can differ from what real visitors experience.\n\nSecond: a slow site costs you customers. According to Google, **53% of mobile visits** are likely to be abandoned if a page takes longer than 3 seconds to load ([Google, 2016](https://blog.google/products/admanager/the-need-for-mobile-speed/)). Every second you gain can keep visitors on your site.\n\nThird: a high Accessibility score is a good sign that your site works for more people. Automated tests only find part of the problems, so the score is no guarantee. More people who can use your site means more potential customers.`,
         },
         {
           heading: "Test your own site",
-          body: `Go to pagespeed.web.dev, enter your URL and see what comes back. Pay particular attention to the mobile score, because Google now primarily indexes the mobile version of your site.\n\nScoring below 90? There is probably room for improvement. Get in touch with us. We will take a free look at what the biggest wins are.`,
+          body: `Go to pagespeed.web.dev, enter your URL and see what comes back. Pay particular attention to the mobile score, because Google now primarily indexes the mobile version of your site.\n\nScoring below 90? There is probably room for improvement. Get in touch with us. We will take a free look at what the biggest wins are. Want a new site built with this in mind from the start? Read about [custom website design](/website-laten-maken) or see the [pricing](/prijzen).`,
         },
       ],
     },
@@ -1278,13 +1278,13 @@ const postData = [
       imageAlt: "Code editor met React code op een scherm",
       title: "Waarom wij React gebruiken voor onze websites",
       metaDescription:
-        "React is het meest gebruikte JavaScript-framework voor moderne websites. Wij leggen uit waarom wij voor React kiezen en wat dat voor jou als klant betekent.",
+        "React is het meest gebruikte JavaScript-framework voor moderne websites. Waarom wij voor React kiezen en wat dat voor jou als klant betekent.",
       excerpt:
-        "Er zijn tientallen manieren om een website te bouwen. Wij kiezen bewust voor React, niet omdat het populair is, maar omdat het de beste resultaten geeft voor onze klanten.",
+        "Er zijn tientallen manieren om een website te bouwen. Wij kiezen bewust voor React, niet omdat het populair is, maar omdat het voor onze klanten goed werkt.",
       sections: [
         {
           heading: "Wat is React?",
-          body: `React is een JavaScript-bibliotheek, oorspronkelijk ontwikkeld door Facebook (nu Meta), voor het bouwen van gebruikersinterfaces. Het is niet een volledig framework maar een gerichte tool die zich richt op het renderen van de interface.\n\nReact wordt gebruikt door bedrijven als Airbnb, Netflix, Atlassian en duizenden andere grote en kleine organisaties wereldwijd. Het is inmiddels de meest gebruikte UI-bibliotheek voor het web.`,
+          body: `React is een JavaScript-bibliotheek, oorspronkelijk ontwikkeld door Facebook (nu Meta), voor het bouwen van gebruikersinterfaces. Het is niet een volledig framework maar een gerichte tool die zich richt op het renderen van de interface.\n\nReact wordt wereldwijd door veel grote en kleine organisaties gebruikt en is een van de meest gebruikte UI-bibliotheken voor het web.`,
         },
         {
           heading: "Component-gebaseerd denken",
@@ -1292,15 +1292,15 @@ const postData = [
         },
         {
           heading: "React in combinatie met SSG",
-          body: `React op zichzelf levert een applicatie die client-side rendert: de browser bouwt de pagina op uit JavaScript. Dat is snel voor interacties, maar slecht voor SEO. Google ziet namelijk een lege pagina als de HTML niet vooraf gegenereerd is.\n\nWij combineren React daarom met Static Site Generation (SSG). Bij het bouwen van de site wordt React gebruikt om alle pagina's als statische HTML te genereren. Die HTML wordt direct naar de bezoeker gestuurd, zonder te wachten op JavaScript.\n\nHet resultaat: razendsnel voor bezoekers, perfect leesbaar voor Google, en toch alle voordelen van moderne React-interactiviteit zodra de pagina geladen is.`,
+          body: `React op zichzelf levert een applicatie die client-side rendert: de browser bouwt de pagina op uit JavaScript. Dat is snel voor interacties, maar riskant voor SEO. Google kan JavaScript wel uitvoeren, maar pas in een [tweede stap](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), en niet alle crawlers kunnen dat.\n\nWij combineren React daarom met [Static Site Generation (SSG)](/blog/ssg-vs-ssr-razendsnel-website). Bij het bouwen van de site wordt React gebruikt om alle pagina's als statische HTML te genereren. Die HTML wordt direct naar de bezoeker gestuurd, zonder te wachten op JavaScript.\n\nHet resultaat: snel voor bezoekers, direct leesbaar voor Google, en toch alle voordelen van moderne React-interactiviteit zodra de pagina geladen is.`,
         },
         {
           heading: "Onderhoud en toekomstbestendigheid",
-          body: `Een website is geen eenmalig product. Na de lancering komen er updates, nieuwe functies, aanpassingen aan de content. React maakt dat eenvoudig.\n\nOmdat de code gestructureerd is in componenten, is het voor elke React-ontwikkelaar snel te begrijpen. Je bent niet afhankelijk van één persoon die de enige is die de code begrijpt. De codebase is overdraagbaar.\n\nBovendien is React actief onderhouden. Er zijn geen zorgen over een framework dat over twee jaar verouderd is en niet meer ondersteund wordt.`,
+          body: `Een website is geen eenmalig product. Na de lancering komen er updates, nieuwe functies, aanpassingen aan de content. React maakt dat makkelijker, en met [onderhoud en support](/website-onderhoud) regelen wij dat voor je.\n\nOmdat de code gestructureerd is in componenten, is het voor een ervaren React-ontwikkelaar goed te volgen. Je bent niet afhankelijk van één persoon die de enige is die de code begrijpt. De codebase is overdraagbaar.\n\nBovendien wordt React actief onderhouden en heeft het een grote community. Dat verkleint het risico dat het snel verouderd raakt, al kan niemand de toekomst garanderen.`,
         },
         {
           heading: "Waarom niet WordPress of Webflow?",
-          body: `WordPress is het meest gebruikte CMS ter wereld, maar dat is tegelijk het probleem. Het is ontworpen voor content-beheer, niet voor performance. Een standaard WordPress-site haalt zelden een Lighthouse-score boven de 70 zonder extensieve optimalisatie.\n\nWebflow is beter dan WordPress op het gebied van performance, maar beperkt in maatwerk. Zodra je iets wil wat buiten het Webflow-systeem valt, loop je tegen muren aan.\n\nMet React bouwen we precies wat jij nodig hebt, niets meer en niets minder. Geen onnodige plugins, geen overhead, geen beperkingen.`,
+          body: `WordPress is het meest gebruikte CMS ter wereld ([HTTP Archive Web Almanac 2024](https://almanac.httparchive.org/en/2024/cms)) en voor veel sites een prima keuze. Het is gemaakt voor contentbeheer. Hoe snel zo'n site is, hangt sterk af van thema, plugins en hosting. Volgens dezelfde Web Almanac voldeed in 2024 ongeveer 40% van de WordPress-sites op mobiel aan alle Core Web Vitals. Dat percentage stijgt, maar blijft lager dan bij sommige andere platforms.\n\nWebflow is een goede keuze als je zonder code snel een visueel verzorgde site wilt bouwen. Heb je wensen die buiten wat het platform biedt vallen, dan zijn je mogelijkheden begrensd.\n\nMet React bouwen we wat jij nodig hebt, met weinig overhead en zonder onnodige plugins. Lees hoe dat in de praktijk werkt bij [website laten maken](/website-laten-maken).`,
         },
       ],
     },
@@ -1311,11 +1311,11 @@ const postData = [
       metaDescription:
         "React is the most widely used JavaScript library for modern websites. We explain why we choose React and what that means for you as a client.",
       excerpt:
-        "There are dozens of ways to build a website. We deliberately choose React, not because it is popular, but because it delivers the best results for our clients.",
+        "There are dozens of ways to build a website. We deliberately choose React, not because it is popular, but because it works well for our clients.",
       sections: [
         {
           heading: "What is React?",
-          body: `React is a JavaScript library, originally developed by Facebook (now Meta), for building user interfaces. It is not a full framework but a focused tool aimed specifically at rendering the interface.\n\nReact is used by companies like Airbnb, Netflix, Atlassian and thousands of other large and small organisations worldwide. It is now the most widely used UI library for the web.`,
+          body: `React is a JavaScript library, originally developed by Facebook (now Meta), for building user interfaces. It is not a full framework but a focused tool aimed specifically at rendering the interface.\n\nReact is used by many large and small organisations worldwide and is one of the most widely used UI libraries for the web.`,
         },
         {
           heading: "Component-based thinking",
@@ -1323,15 +1323,15 @@ const postData = [
         },
         {
           heading: "React combined with SSG",
-          body: `React on its own delivers an application that renders client-side: the browser builds the page from JavaScript. That is fast for interactions, but bad for SEO. Google sees an empty page when the HTML is not generated in advance.\n\nWe therefore combine React with Static Site Generation (SSG). When building the site, React is used to generate all pages as static HTML. That HTML is sent directly to the visitor, without waiting for JavaScript.\n\nThe result: blazing fast for visitors, perfectly readable for Google, and still all the benefits of modern React interactivity once the page has loaded.`,
+          body: `React on its own delivers an application that renders client-side: the browser builds the page from JavaScript. That is fast for interactions, but risky for SEO. Google can run JavaScript, but only in a [second step](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), and not all crawlers can.\n\nWe therefore combine React with [Static Site Generation (SSG)](/blog/ssg-vs-ssr-razendsnel-website). When building the site, React is used to generate all pages as static HTML. That HTML is sent directly to the visitor, without waiting for JavaScript.\n\nThe result: fast for visitors, readable for Google straight away, and still all the benefits of modern React interactivity once the page has loaded.`,
         },
         {
           heading: "Maintenance and future-proofing",
-          body: `A website is not a one-time product. After launch come updates, new features, content changes. React makes all of that straightforward.\n\nBecause the code is structured in components, any React developer can understand it quickly. You are not dependent on one person who is the only one who understands the code. The codebase is transferable.\n\nReact is also actively maintained. There is no concern about a framework becoming outdated in two years and losing support.`,
+          body: `A website is not a one-time product. After launch come updates, new features, content changes. React makes all of that easier, and with [maintenance and support](/website-onderhoud) we take care of it for you.\n\nBecause the code is structured in components, an experienced React developer can follow it well. You are not dependent on one person who is the only one who understands the code. The codebase is transferable.\n\nReact is also actively maintained and has a large community. That lowers the risk of it becoming outdated quickly, although nobody can guarantee the future.`,
         },
         {
           heading: "Why not WordPress or Webflow?",
-          body: `WordPress is the most widely used CMS in the world, but that is precisely the problem. It was designed for content management, not for performance. A standard WordPress site rarely achieves a Lighthouse score above 70 without extensive optimisation.\n\nWebflow is better than WordPress on performance, but limited in customisation. The moment you want something outside the Webflow system, you hit walls.\n\nWith React we build exactly what you need, nothing more and nothing less. No unnecessary plugins, no overhead, no limitations.`,
+          body: `WordPress is the most widely used CMS in the world ([HTTP Archive Web Almanac 2024](https://almanac.httparchive.org/en/2024/cms)) and a fine choice for many sites. It was designed for content management. How fast such a site is depends heavily on the theme, plugins and hosting. According to the same Web Almanac, about 40% of WordPress sites passed all Core Web Vitals on mobile in 2024. That share is rising, but remains lower than on some other platforms.\n\nWebflow is a good choice if you want to build a polished visual site quickly without code. If you have needs beyond what the platform offers, your options are limited.\n\nWith React we build what you need, with little overhead and without unnecessary plugins. Read how that works in practice at [custom website design](/website-laten-maken).`,
         },
       ],
     },

@@ -2546,7 +2546,7 @@ textarea.field {
 
 .flip.is-ours .v-speed__ring {
   stroke: var(--color-brand);
-  stroke-dashoffset: 0;
+  stroke-dashoffset: 10; /* 90+: de streefscore, geen belofte van 100 */
 }
 
 .v-speed__num {
@@ -2569,7 +2569,11 @@ textarea.field {
 }
 
 .flip.is-ours .v-speed__num {
-  --num: 100;
+  --num: 90;
+}
+
+.flip.is-ours .v-speed__num::after {
+  content: counter(num) "+";
 }
 
 .v-speed__spin {
@@ -3170,7 +3174,7 @@ html.has-open-menu .message-tab {
 .art-score__ring {
   stroke: var(--color-brand);
   stroke-linecap: round;
-  stroke-dasharray: 100 100;
+  stroke-dasharray: 90 100; /* 90+ */
 }
 
 .art-score__num {

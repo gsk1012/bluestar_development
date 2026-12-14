@@ -18,11 +18,11 @@ const BLOG_SLUGS = getLocalizedPosts('nl').map(p => p.slug)
 function getMetaForUrl(url) {
   if (url === '/blog') {
     return {
-      title: 'Webdevelopment tips voor ondernemers | BlueStar Development',
+      title: 'Webdevelopment tips voor ondernemers | BlueStar',
       description: 'Technische inzichten over hoe moderne websites worden gebouwd, hoe Google ze beoordeelt en waarom dat voor jou als ondernemer uitmaakt.',
       canonical: `${BASE}/blog`,
       ogType: 'website',
-      ogTitle: 'Blog | BlueStar Development',
+      ogTitle: 'Blog | BlueStar',
       ogDescription: 'Technische inzichten over websites, SEO en performance voor Nederlandse ondernemers.',
       ogImage: `${BASE}/logo.png`,
       jsonLd: {
@@ -136,12 +136,12 @@ function getMetaForUrl(url) {
 
   if (url === '/404') {
     return {
-      title: 'Pagina niet gevonden | BlueStar Development',
+      title: 'Pagina niet gevonden | BlueStar',
       description: 'Deze pagina bestaat niet (meer). Ga naar de homepage of bekijk onze diensten, prijzen en portfolio.',
       canonical: `${BASE}/`,
       noindex: true,
       ogType: 'website',
-      ogTitle: 'Pagina niet gevonden | BlueStar Development',
+      ogTitle: 'Pagina niet gevonden | BlueStar',
       ogDescription: 'Deze pagina bestaat niet (meer).',
       ogImage: `${BASE}/og/home.jpg`,
     }

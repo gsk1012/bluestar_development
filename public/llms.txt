@@ -26,7 +26,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 ## Wat we doen
 
 - **Basiswebsite** — Een one-pager met eenvoudig ontwerp, één contactformulier, hosting en SSL. Vanaf €495 (excl. btw).
-- **Website op maat** — Een snelle, vindbare bedrijfswebsite met een eigen ontwerp rond jouw merk. Lighthouse-score 100/100, toegankelijk volgens WCAG AA. Prijs in overleg.
+- **Website op maat** — Een snelle, vindbare bedrijfswebsite met een eigen ontwerp rond jouw merk. We streven naar groene Lighthouse-scores (90+), toegankelijk volgens WCAG AA. Prijs in overleg.
 - **Web-applicatie** — Maatwerk software in de browser: klantportalen, planningstools en meer.
 - **Onderhoud & support** — Software-updates, beveiligingspatches, controle van de back-ups en technische hulp. Vanaf €49 per maand (excl. btw).
 - **Hosting** — Betrouwbare hosting met SSL en dagelijkse back-ups.
@@ -50,7 +50,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 
 ## Waarom BlueStar Development
 
-- Een website op maat haalt standaard een Lighthouse-score van 100/100 (Performance, Accessibility, Best Practices, SEO).
+- Bij een website op maat streven we naar een Lighthouse-score van 90+ (Performance, Accessibility, Best Practices, SEO).
 - Bij een website op maat is toegankelijkheid volgens WCAG AA standaard inbegrepen.
 - Website op maat: eigen ontwerp, geen templates.
 - Eén vast aanspreekpunt, van eerste gesprek tot na de lancering.
@@ -93,17 +93,23 @@ Neem contact op voor een vrijblijvende offerte: info@bluestardevelopment.nl
 - [Prince Schilder](https://prince-schilder.vercel.app/) — Bedrijfswebsite voor een schildersbedrijf in Amsterdam met contactformulier en Google Maps.
 - [GSK Portfolio](https://gurpreetsingh-gsk.vercel.app/) — Moderne portfolio-website met donker futuristisch thema en scroll-animaties.
 
-## Blog — kennisartikelen
+## Blog
 
-- [Waarom levert mijn website geen aanvragen op?](https://bluestardevelopment.nl/blog/waarom-levert-mijn-website-geen-aanvragen-op) — Zeven oorzaken waardoor een website geen aanvragen oplevert, en hoe je elk ervan zelf controleert. Gepubliceerd: 2026-11-17.
-- [Hoe lang duurt het om een website te laten maken?](https://bluestardevelopment.nl/blog/hoe-lang-duurt-website-laten-maken) — Waar de tijd in gaat, wat een project vertraagt en hoe het sneller kan. Gepubliceerd: 2026-11-04.
-- [Website laten maken of zelf bouwen met een websitebouwer?](https://bluestardevelopment.nl/blog/website-laten-maken-of-zelf-bouwen) — Eerlijke vergelijking van websitebouwer en website op maat, met kosten naast elkaar. Gepubliceerd: 2026-11-04.
-- [Wat is een klantportaal en heb je er een nodig?](https://bluestardevelopment.nl/blog/wat-is-een-klantportaal) — Uitleg, voorbeelden en waar een goed klantportaal aan voldoet. Gepubliceerd: 2026-11-04.
-- [Core Web Vitals uitgelegd: wat Google écht meet](https://bluestardevelopment.nl/blog/core-web-vitals-uitgelegd) — LCP, INP en CLS: de drie meetwaarden die direct bepalen hoe Google jouw site rankt. Gepubliceerd: 2026-06-10.
-- [WCAG-toegankelijkheid: wat betekent het voor jouw website?](https://bluestardevelopment.nl/blog/wcag-toegankelijkheid-website) — Wat WCAG AA inhoudt, wie er baat bij heeft en hoe het SEO verbetert. Gepubliceerd: 2026-05-28.
-- [SSG vs SSR: hoe wij websites razendsnel maken](https://bluestardevelopment.nl/blog/ssg-vs-ssr-razendsnel-website) — Verschil tussen Static Site Generation en Server-Side Rendering, en wanneer je welke kiest. Gepubliceerd: 2026-05-14.
-- [Wat is een Lighthouse-score en waarom maakt het uit?](https://bluestardevelopment.nl/blog/wat-is-een-lighthouse-score) — Uitleg over de vier Lighthouse-categorieën en waarom een score van 100/100 loont. Gepubliceerd: 2026-04-30.
-- [Waarom wij React gebruiken voor onze websites](https://bluestardevelopment.nl/blog/waarom-wij-react-gebruiken) — Component-gebaseerde aanpak, SSG-integratie en vergelijking met WordPress en Webflow. Gepubliceerd: 2026-04-15.
+- [Wat kost een website per jaar? Alle vaste kosten op een rij](https://bluestardevelopment.nl/blog/wat-kost-een-website-per-jaar) — Domeinnaam, hosting, SSL, onderhoud en licenties op een rij, met indicaties per soort website.
+- [Website vindbaar maken in Google: een stappenplan](https://bluestardevelopment.nl/blog/website-vindbaar-maken-in-google) — Tien stappen om je website beter vindbaar te maken in Google, grotendeels gratis zelf te doen.
+- [Website laten maken met AI: slim of niet?](https://bluestardevelopment.nl/blog/website-laten-maken-met-ai) — Wat AI-websitebouwers goed doen, waar ze tekortschieten en wanneer je beter een webbouwer inschakelt.
+- [Website laten maken als zzp'er: wat heb je nodig?](https://bluestardevelopment.nl/blog/website-laten-maken-zzp) — Welke pagina's een zzp'er nodig heeft, wat er wettelijk op moet en wat het kost.
+- [Wat is een webapplicatie? Betekenis en voorbeelden](https://bluestardevelopment.nl/blog/wat-is-een-webapplicatie) — De betekenis in gewone taal, voorbeelden, het verschil met een website en een app.
+- [App laten maken: native app, web-app of PWA?](https://bluestardevelopment.nl/blog/app-laten-maken-of-webapplicatie) — Het verschil tussen een native app, web-app en PWA en welke bij jou past.
+- [Waarom levert mijn website geen aanvragen op?](https://bluestardevelopment.nl/blog/waarom-levert-mijn-website-geen-aanvragen-op) — Zeven oorzaken waardoor een website geen aanvragen oplevert, en hoe je elk ervan zelf controleert.
+- [Hoe lang duurt het om een website te laten maken?](https://bluestardevelopment.nl/blog/hoe-lang-duurt-website-laten-maken) — Waar de tijd in gaat, wat een project vertraagt en hoe het sneller kan.
+- [Website laten maken of zelf bouwen met een websitebouwer?](https://bluestardevelopment.nl/blog/website-laten-maken-of-zelf-bouwen) — Eerlijke vergelijking van websitebouwer en website op maat, met kosten naast elkaar.
+- [Wat is een klantportaal? Uitleg, voorbeelden en voordelen](https://bluestardevelopment.nl/blog/wat-is-een-klantportaal) — Uitleg, voorbeelden per branche en waar een goed klantportaal aan voldoet.
+- [Core Web Vitals uitgelegd: wat Google écht meet](https://bluestardevelopment.nl/blog/core-web-vitals-uitgelegd) — LCP, INP en CLS: de drie meetwaarden waarmee Google de snelheid en stabiliteit van je site beoordeelt.
+- [WCAG uitgelegd: wat is WCAG 2.2 AA en geldt het voor jou?](https://bluestardevelopment.nl/blog/wcag-toegankelijkheid-website) — Wat WCAG AA inhoudt, wie ermee te maken heeft en hoe toegankelijkheid je website helpt.
+- [SSG vs SSR: hoe wij websites razendsnel maken](https://bluestardevelopment.nl/blog/ssg-vs-ssr-razendsnel-website) — Verschil tussen Static Site Generation en Server-Side Rendering, en wanneer je welke kiest.
+- [Wat is een Lighthouse-score en waarom maakt het uit?](https://bluestardevelopment.nl/blog/wat-is-een-lighthouse-score) — Uitleg over de vier Lighthouse-categorieën en waarom een hoge score loont.
+- [Waarom wij React gebruiken voor onze websites](https://bluestardevelopment.nl/blog/waarom-wij-react-gebruiken) — Component-gebaseerde aanpak, SSG-integratie en vergelijking met WordPress en Webflow.
 
 ## Veelgestelde vragen
 

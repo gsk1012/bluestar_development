@@ -21,6 +21,7 @@ import {
   Wrench,
 } from "@phosphor-icons/react";
 import { getServicePage, getServicePages } from "../data/servicePages";
+import { getLocalizedPostBySlug } from "../data/posts";
 import { projects } from "../data/projects";
 import { useLanguage } from "../i18n/LanguageContext";
 import { sendIntent } from "../lib/intent";
@@ -252,6 +253,7 @@ function Related({ page, lang, ui }) {
   const others = page.related
     ? page.related.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean)
     : all.filter((p) => p.slug !== page.slug && !p.local);
+  const articles = (page.articles ?? []).map((slug) => getLocalizedPostBySlug(slug, lang)).filter(Boolean);
   return (
     <section className="section">
       <div className="wrap">
@@ -289,6 +291,20 @@ function Related({ page, lang, ui }) {
             );
           })}
         </div>
+        {articles.length > 0 && (
+          <div className="mt-12 border-t border-line pt-8">
+            <h3 className="text-xl">{ui.readAlso}</h3>
+            <ul className="mt-4 space-y-2">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link to={`/blog/${a.slug}`} className="text-link">
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

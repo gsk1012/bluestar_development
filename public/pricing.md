@@ -38,7 +38,7 @@ Geen verborgen kosten: je weet vooraf wat je krijgt en wat het kost. Alle prijze
 - Uniek ontwerp (geen templates)
 - Zoveel pagina's als nodig
 - Responsive op alle schermformaten en apparaten
-- Lighthouse-score 100/100 (Performance, Accessibility, Best Practices, SEO)
+- Streven naar een Lighthouse-score van 90+ (Performance, Accessibility, Best Practices, SEO)
 - SSL-certificaat
 - Dagelijkse back-ups
 - WCAG AA toegankelijkheid

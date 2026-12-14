@@ -274,7 +274,7 @@ function ArtWebsite({ v }) {
           <circle cx="22" cy="22" r="19" className="art-score__track" />
           <circle cx="22" cy="22" r="19" className="art-score__ring" pathLength="100" />
         </svg>
-        <span className="art-score__num tabular">100</span>
+        <span className="art-score__num tabular">90+</span>
         <span className="art-score__cap">{v.score}</span>
       </div>
     </div>
