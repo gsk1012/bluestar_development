@@ -46,6 +46,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 - [Portfolio](https://bluestardevelopment.nl/portfolio): opgeleverde websites, met per project een case ([Prince Schilder](https://bluestardevelopment.nl/portfolio/prince-schilder)).
 - [Over ons](https://bluestardevelopment.nl/over-ons): uitgangspunten, werkwijze en techniek.
 - [Contact](https://bluestardevelopment.nl/contact): e-mail, telefoon en contactformulier; reactie binnen 24 uur.
+- [Veelgestelde vragen](https://bluestardevelopment.nl/veelgestelde-vragen): antwoorden over prijzen, planning, websites, webapplicaties, hosting, onderhoud en samenwerking.
 - [Privacybeleid](https://bluestardevelopment.nl/privacybeleid), [Algemene voorwaarden](https://bluestardevelopment.nl/algemene-voorwaarden), [Disclaimer](https://bluestardevelopment.nl/disclaimer).
 
 ## Waarom BlueStar Development

@@ -184,7 +184,6 @@ function LangMenu({ lang, setLang, label }) {
 export default function Navbar() {
   const { lang, setLang, t } = useLanguage();
   const { pathname } = useLocation();
-  const onHome = pathname === "/";
   const { menuOpen: open, setMenuOpen: setOpen } = useMenu();
 
   // Het volschermmenu bedekt de pagina; die scrolt er dan niet onder mee.
@@ -233,7 +232,6 @@ export default function Navbar() {
   const dark = open || (!scrolled && overDark);
 
   const closeMenu = () => setOpen(false);
-  const anchor = (hash) => (onHome ? hash : `/${hash}`);
   // Het contactformulier staat onder bijna elke pagina; alleen de blog en de
   // juridische pagina's hebben het niet.
   const noContact =
@@ -247,7 +245,7 @@ export default function Navbar() {
     { label: t.nav.about, href: "/over-ons", external: true },
     { label: t.nav.pricing, href: "/prijzen", external: true },
     // Op smallere desktops past de balk niet met alle links; FAQ wijkt dan.
-    { label: t.nav.faq, href: anchor("#faq"), wideOnly: true },
+    { label: t.nav.faq, href: "/veelgestelde-vragen", external: true, wideOnly: true },
     { label: t.nav.blog, href: "/blog", external: true },
     { label: t.nav.contact, href: "/contact", external: true },
   ];

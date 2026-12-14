@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CaretDown } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
+import { ArrowRight, CaretDown } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import Heading from "./Heading";
 import { inline } from "./inline";
@@ -33,7 +34,11 @@ function useCollapse(ref, open) {
   }, [open]);
 }
 
-function FAQItem({ item, index, open, onToggle }) {
+/**
+ * Eén vraag met uitklapbaar antwoord. `id` moet uniek zijn op de pagina; de
+ * FAQ-pagina heeft meerdere lijsten onder elkaar.
+ */
+export function FAQItem({ item, id, open, onToggle }) {
   const panelRef = useRef(null);
   useCollapse(panelRef, open);
 
@@ -49,8 +54,8 @@ function FAQItem({ item, index, open, onToggle }) {
         <button
           type="button"
           aria-expanded={open}
-          aria-controls={`faq-answer-${index}`}
-          id={`faq-question-${index}`}
+          aria-controls={`${id}-answer`}
+          id={`${id}-question`}
           onClick={onToggle}
           className="flex w-full items-center justify-between gap-4 rounded-card px-6 py-5 text-left text-[1.0625rem] font-semibold sm:px-7"
         >
@@ -65,10 +70,12 @@ function FAQItem({ item, index, open, onToggle }) {
 
       <div
         ref={panelRef}
-        id={`faq-answer-${index}`}
+        id={`${id}-answer`}
         role="region"
-        aria-labelledby={`faq-question-${index}`}
+        aria-labelledby={`${id}-question`}
         className="overflow-hidden"
+        // Dicht: links in het antwoord niet bereikbaar met Tab.
+        inert={!open}
         style={{ height: open ? "auto" : 0 }}
       >
         <p className="max-w-[60ch] px-6 pb-6 text-ink-soft sm:px-7">{inline(item.answer)}</p>
@@ -100,6 +107,13 @@ export default function FAQ({ heading, subheading, items }) {
             </a>
             .
           </p>
+          {/* Alleen de algemene FAQ (homepage) verwijst naar de volledige pagina. */}
+          {!items && (
+            <Link to="/veelgestelde-vragen" className="text-link mt-4 inline-flex items-center gap-1.5">
+              {faq.allLink}
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         <div className="flex flex-col gap-3">
@@ -107,7 +121,7 @@ export default function FAQ({ heading, subheading, items }) {
             <FAQItem
               key={item.question}
               item={item}
-              index={i}
+              id={`faq-${i}`}
               open={openIndex === i}
               onToggle={() => setOpenIndex(openIndex === i ? null : i)}
             />

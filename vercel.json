@@ -8,6 +8,7 @@
       "permanent": true
     },
     { "source": "/about", "destination": "/over-ons", "permanent": true },
+    { "source": "/faq", "destination": "/veelgestelde-vragen", "permanent": true },
     { "source": "/privacy", "destination": "/privacybeleid", "permanent": true },
     { "source": "/terms", "destination": "/algemene-voorwaarden", "permanent": true }
   ],
@@ -21,6 +22,7 @@
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/over-ons", "destination": "/over-ons/index.html" },
     { "source": "/portfolio", "destination": "/portfolio/index.html" },
+    { "source": "/veelgestelde-vragen", "destination": "/veelgestelde-vragen/index.html" },
     { "source": "/privacybeleid", "destination": "/privacybeleid/index.html" },
     { "source": "/algemene-voorwaarden", "destination": "/algemene-voorwaarden/index.html" },
     { "source": "/disclaimer", "destination": "/disclaimer/index.html" },

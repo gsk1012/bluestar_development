@@ -12,6 +12,7 @@ import { chromium } from 'playwright'
 import { getServicePages } from '../src/data/servicePages.js'
 import { getAboutPage, getCases, getContactPage, getPortfolioPage, getServicesPage } from '../src/data/sitePages.js'
 import { getLegalPages } from '../src/data/legalPages.js'
+import { getFaqPage } from '../src/data/faqPage.js'
 import { getLocalizedPosts } from '../src/data/posts.js'
 import { ogImageName } from './og-name.js'
 
@@ -38,6 +39,7 @@ const cards = [
   })),
   { path: '/contact', label: 'Contact', heading: getContactPage('nl').heading },
   { path: '/over-ons', label: 'Over ons', heading: getAboutPage('nl').heading },
+  { path: '/veelgestelde-vragen', label: 'FAQ', heading: getFaqPage('nl').heading },
   { path: '/portfolio', label: 'Portfolio', heading: getPortfolioPage('nl').heading },
   ...getCases('nl').map((c) => ({ path: `/portfolio/${c.slug}`, label: `Case · ${c.kind}`, heading: c.heading })),
   ...getLegalPages().map((p) => ({ path: `/${p.slug}`, label: 'BlueStar Development', heading: p.heading })),

@@ -586,7 +586,7 @@ const pageData = [
       secondary: { label: "Wat is een klantportaal?", href: "/blog/wat-is-een-klantportaal" },
       panel: {
         price: { from: false, value: "Op aanvraag", unit: "offerte op maat" },
-        facts: ["Offerte na een scopinggesprek", "In je eigen huisstijl", "Veilig inloggen, ook met tweestapsverificatie", "Werkt op computer, tablet en telefoon"],
+        facts: ["In je eigen huisstijl", "Veilig inloggen, ook met tweestapsverificatie", "Werkt op computer, tablet en telefoon"],
       },
       card: { title: "Klantportaal", desc: "Een beveiligde omgeving waar klanten zelf hun gegevens en documenten vinden." },
       included: {
@@ -686,7 +686,7 @@ const pageData = [
       secondary: { label: "What is a client portal?", href: "/blog/wat-is-een-klantportaal" },
       panel: {
         price: { from: false, value: "On request", unit: "custom quote" },
-        facts: ["Quote after a scoping call", "In your own branding", "Secure login, including two-factor authentication", "Works on computer, tablet and phone"],
+        facts: ["In your own branding", "Secure login, including two-factor authentication", "Works on computer, tablet and phone"],
       },
       card: { title: "Client portal", desc: "A secure environment where customers find their own details and documents." },
       included: {

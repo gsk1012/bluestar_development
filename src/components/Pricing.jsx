@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Clock, Wrench } from "@phosphor-icons/react";
+import { ArrowRight, Check, Clock } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { sendIntent } from "../lib/intent";
 import Heading from "./Heading";
@@ -124,34 +124,27 @@ export default function Pricing({ heading, subheading, plain = false, moreLink =
           })}
         </div>
 
-        <div className="mt-10 grid gap-6 rounded-card bg-ground p-[clamp(1.5rem,3vw,2.25rem)] shadow-soft md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10">
-          {/* Onderhoud is geen los pakket maar iets wat je bij elke site afneemt. */}
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-inner bg-bone text-brand">
-              <Wrench size={24} aria-hidden="true" />
-            </span>
-            <div>
-              <h3 className="text-lg font-bold">
-                {pr.maintenanceTitle} <span className="font-semibold text-brand">· {pr.maintenancePrice}</span>
-              </h3>
-              <p className="mt-1 text-[0.9375rem] text-ink-soft">{pr.maintenanceBody}</p>
-              <a
-                href="#contact"
-                onClick={() => sendIntent(`${pr.intentMessage}: ${pr.maintenanceTitle}.`)}
-                className="text-link mt-3 inline-flex items-center gap-1.5 text-[0.9375rem]"
-              >
-                {pr.maintenanceCta}
-                <ArrowRight size={15} weight="bold" aria-hidden="true" />
-              </a>
-            </div>
+        {/* Onderhoud is geen los pakket maar iets wat je bij elke site afneemt:
+            links de prijs en wat je krijgt, rechts de extra's als rustige lijst. */}
+        <div className="upkeep mt-10">
+          <div className="upkeep__main">
+            <h3 className="upkeep__title">{pr.maintenanceTitle}</h3>
+            <p className="upkeep__price">{pr.maintenancePrice}</p>
+            <p className="upkeep__body">{pr.maintenanceBody}</p>
+            <a
+              href="#contact"
+              onClick={() => sendIntent(`${pr.intentMessage}: ${pr.maintenanceTitle}.`)}
+              className="text-link mt-5 inline-flex items-center gap-1.5 text-[0.9375rem]"
+            >
+              {pr.maintenanceCta}
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </a>
           </div>
-          <div className="md:border-l md:border-line md:pl-10">
-            <p className="text-[0.9375rem] font-semibold">{pr.extrasTitle}</p>
-            <ul className="mt-2.5 flex flex-wrap gap-2">
+          <div className="upkeep__extras">
+            <p className="upkeep__title">{pr.extrasTitle}</p>
+            <ul className="upkeep__list">
               {pr.extras.map((extra) => (
-                <li key={extra} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-semibold">
-                  {extra}
-                </li>
+                <li key={extra}>{extra}</li>
               ))}
             </ul>
           </div>

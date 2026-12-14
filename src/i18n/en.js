@@ -241,6 +241,7 @@ const en = {
     subheading:
       "Still in doubt, or want to know how it works first? These are the questions business owners ask us most, about price, planning and what happens after launch.",
     notFound: "Can't find your question?",
+    allLink: "See all questions",
     notFoundLink: "Get in touch",
     items: [
       {
@@ -349,7 +350,7 @@ const en = {
       { label: "Services", href: "/diensten", external: true },
       { label: "Work", href: "/portfolio", external: true },
       { label: "Approach", href: "#aanpak" },
-      { label: "FAQ", href: "#faq" },
+      { label: "FAQ", href: "/veelgestelde-vragen", external: true },
       { label: "Blog", href: "/blog", external: true },
       { label: "About us", href: "/over-ons", external: true },
       { label: "Contact", href: "/contact", external: true },

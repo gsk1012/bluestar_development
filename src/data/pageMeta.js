@@ -4,6 +4,9 @@
 
 import { aboutPage, contactPage, getCases, pageJsonLd, portfolioPage, servicesPage } from "./sitePages.js";
 import { getLegalPages } from "./legalPages.js";
+import { getFaqPage } from "./faqPage.js";
+
+const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
 
 const BASE = "https://bluestardevelopment.nl";
 
@@ -17,6 +20,7 @@ export function getExtraPages() {
   const portfolio = nl(portfolioPage);
   const services = nl(servicesPage);
   const cases = getCases("nl");
+  const faq = getFaqPage("nl");
 
   const page = (path, p, type, crumbs, extra) => ({
     path,
@@ -28,6 +32,18 @@ export function getExtraPages() {
 
   return [
     page("/contact", contact, "ContactPage", [{ name: contact.breadcrumb, path: "/contact" }]),
+    // FAQPage is zelf een WebPage-subtype: één knoop met kruimelpad én vragen.
+    (() => {
+      const p = page(faq.path, faq, "FAQPage", [{ name: faq.breadcrumb, path: faq.path }]);
+      p.jsonLd["@graph"][0].mainEntity = faq.topics.flatMap((topic) =>
+        topic.items.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: plain(item.answer) },
+        }))
+      );
+      return p;
+    })(),
     page("/diensten", services, "CollectionPage", [{ name: services.breadcrumb, path: "/diensten" }], [
       {
         "@type": "ItemList",

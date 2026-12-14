@@ -26,6 +26,7 @@ import DienstenPage from './pages/DienstenPage'
 import CasePage from './pages/CasePage'
 import LegalPage from './pages/LegalPage'
 import NotFoundPage from './pages/NotFoundPage'
+import FaqPage from './pages/FaqPage'
 import { LEGAL_SLUGS } from './data/legalPages'
 
 function HomePage() {
@@ -62,6 +63,8 @@ function ServerApp({ url }) {
     content = <DienstenPage />
   } else if (url === '/over-ons') {
     content = <AboutPage />
+  } else if (url === '/veelgestelde-vragen') {
+    content = <FaqPage />
   } else if (url === '/portfolio') {
     content = <PortfolioPage />
   } else if (url.startsWith('/portfolio/')) {

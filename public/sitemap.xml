@@ -49,6 +49,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://bluestardevelopment.nl/veelgestelde-vragen</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://bluestardevelopment.nl/diensten</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>

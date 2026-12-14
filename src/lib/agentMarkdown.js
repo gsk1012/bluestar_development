@@ -8,11 +8,12 @@ import { getServicePage, getServicePages, SERVICE_SLUGS } from "../data/serviceP
 import { EMAIL, PHONE, getAboutPage, getCase, getCases, getContactPage, getPortfolioPage, getServicesPage } from "../data/sitePages.js";
 import { getLegalPage, LEGAL_SLUGS } from "../data/legalPages.js";
 import { getLocalizedPostBySlug, getLocalizedPosts } from "../data/posts.js";
+import { getFaqPage } from "../data/faqPage.js";
 
 const BASE = "https://bluestardevelopment.nl";
 
 // Gangbare Engelse paden die agents proberen, naar de Nederlandse pagina.
-const ALIASES = { "/services": "/diensten", "/about": "/over-ons", "/privacy": "/privacybeleid", "/terms": "/algemene-voorwaarden" };
+const ALIASES = { "/services": "/diensten", "/about": "/over-ons", "/faq": "/veelgestelde-vragen", "/privacy": "/privacybeleid", "/terms": "/algemene-voorwaarden" };
 
 const heading = (parts) => parts.join("").trim();
 
@@ -137,6 +138,17 @@ function about() {
   );
 }
 
+function faqPage() {
+  const p = getFaqPage("nl");
+  return doc(
+    `# ${heading(p.heading)}`,
+    p.lead,
+    ...p.topics.map((topic) => faqBlock(topic.items, topic.title)),
+    `${p.notFound} ${p.notFoundBody} Stel je vraag via het [contactformulier](/contact).`,
+    footer()
+  );
+}
+
 function contact() {
   const p = getContactPage("nl");
   return doc(
@@ -234,6 +246,7 @@ export function markdownFor(pathname) {
   if (path === "/diensten") return { status: 200, body: services() };
   if (path === "/over-ons") return { status: 200, body: about() };
   if (path === "/contact") return { status: 200, body: contact() };
+  if (path === "/veelgestelde-vragen") return { status: 200, body: faqPage() };
   if (path === "/portfolio") return { status: 200, body: portfolio() };
   if (path.startsWith("/portfolio/") && getCase(path.slice(11), "nl")) return { status: 200, body: casePage(path.slice(11)) };
   if (path === "/blog") return { status: 200, body: blogIndex() };

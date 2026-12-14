@@ -1078,11 +1078,6 @@ h3 {
   border-radius: 2px;
 }
 
-/* Het formulier op /contact blijft na de sprong vanuit de navigatie onder de balk. */
-.contact-form-slot {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
-}
-
 .sky-intro__img {
   position: absolute;
   inset: 0;
@@ -2450,6 +2445,165 @@ textarea.field {
 
 .field[aria-invalid="true"] {
   border-color: var(--color-accent-strong);
+}
+
+/* /veelgestelde-vragen: rechts in de hero de onderwerpen als ankerlinks, in
+   de stijl van de prijsfeiten. Alleen vanaf lg. */
+.faq-index {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .faq-index {
+    display: block;
+  }
+}
+
+.faq-index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-on-brand-line);
+}
+
+.faq-index__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--color-on-brand-line);
+  color: var(--color-on-brand);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms var(--ease-out);
+}
+
+.faq-index__list a::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0.6;
+}
+
+.faq-index__list a:hover {
+  color: var(--color-accent-soft);
+}
+
+.faq-index__list a:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Elk onderwerp: titel links (blijft staan tijdens het lezen), vragen rechts. */
+.faq-topic {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.faq-topic:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (min-width: 64rem) {
+  .faq-topic {
+    grid-template-columns: 4fr 8fr;
+    gap: 4rem;
+  }
+}
+
+.faq-topic__title {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .faq-topic__title {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    align-self: start;
+    padding-top: 1.125rem;
+  }
+}
+
+.faq-closer {
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+}
+
+/* Prijzen: onderhoud & support onder de pakketten. Geen icoon en geen pillen:
+   links de prijs groot, rechts de extra's als lijst met haarlijnen, net als
+   de feiten naast de prijs in de hero's. */
+.upkeep {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--radius-card, 24px);
+  background: var(--color-ground);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (min-width: 48rem) {
+  .upkeep {
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.upkeep__title {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.upkeep__price {
+  margin: 0.625rem 0 0;
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.upkeep__body {
+  max-width: 36rem;
+  margin: 0.875rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
+.upkeep__list {
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.upkeep__list li {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 /* ── Reduced motion ──────────────────────────────────────────────────────── */
@@ -3854,7 +4008,6 @@ html.has-open-menu .message-tab {
   display: grid;
   align-items: center;
   gap: clamp(2.5rem, 5vw, 5rem);
-  scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
 @media (min-width: 1024px) {

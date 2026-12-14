@@ -153,7 +153,7 @@ function TopicCard({ topic, Icon, featured = false, wide = false }) {
   return (
     <article
       id={topic.id}
-      className={`relative scroll-mt-[calc(var(--header-height)+1.5rem)] overflow-hidden rounded-card p-[clamp(1.5rem,3.5vw,2.75rem)] ${
+      className={`relative overflow-hidden rounded-card p-[clamp(1.5rem,3.5vw,2.75rem)] ${
         featured ? "bg-brand text-white shadow-lift" : "border border-line bg-ground shadow-soft"
       } ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[5fr_7fr] lg:gap-12" : ""}`}
     >

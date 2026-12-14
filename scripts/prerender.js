@@ -264,7 +264,7 @@ function generateSitemap() {
     <loc>${BASE}${p.path}</loc>
     <lastmod>${p.updatedAt}</lastmod>
     <changefreq>${p.path.startsWith('/portfolio') ? 'monthly' : 'yearly'}</changefreq>
-    <priority>${p.path.startsWith('/portfolio') || p.path === '/contact' || p.path === '/over-ons' ? '0.7' : p.path === '/diensten' ? '0.9' : '0.3'}</priority>
+    <priority>${p.path.startsWith('/portfolio') || p.path === '/contact' || p.path === '/over-ons' || p.path === '/veelgestelde-vragen' ? '0.7' : p.path === '/diensten' ? '0.9' : '0.3'}</priority>
   </url>`).join('\n')
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

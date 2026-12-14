@@ -25,6 +25,7 @@ const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const CasePage     = lazy(() => import("./pages/CasePage"));
 const LegalPage    = lazy(() => import("./pages/LegalPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const FaqPage      = lazy(() => import("./pages/FaqPage"));
 
 // ── Scrollgedrag ───────────────────────────────────────────────────────────
 // Een nieuwe pagina opent bovenaan, een anker scrolt naar zijn sectie, en met
@@ -214,6 +215,7 @@ function App() {
           <Route path="/diensten" element={<DienstenPage />} />
           <Route path="/over-ons" element={<AboutPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/veelgestelde-vragen" element={<FaqPage />} />
           <Route path="/portfolio/:slug" element={<CasePage />} />
           {/* Juridisch (data/legalPages.js). Vaste paden, zodat die tekst niet in de hoofdbundel belandt. */}
           {["privacybeleid", "algemene-voorwaarden", "disclaimer"].map((slug) => (

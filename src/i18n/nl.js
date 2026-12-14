@@ -246,6 +246,7 @@ const nl = {
     subheading:
       "Twijfel je nog, of wil je eerst weten hoe het werkt? Hier staan de vragen die ondernemers ons het vaakst stellen, over prijs, planning en wat er na de lancering gebeurt.",
     notFound: "Staat je vraag er niet bij?",
+    allLink: "Bekijk alle vragen",
     notFoundLink: "Neem contact op",
     items: [
       {
@@ -354,7 +355,7 @@ const nl = {
       { label: "Diensten", href: "/diensten", external: true },
       { label: "Werk", href: "/portfolio", external: true },
       { label: "Aanpak", href: "#aanpak" },
-      { label: "FAQ", href: "#faq" },
+      { label: "FAQ", href: "/veelgestelde-vragen", external: true },
       { label: "Blog", href: "/blog", external: true },
       { label: "Over ons", href: "/over-ons", external: true },
       { label: "Contact", href: "/contact", external: true },
