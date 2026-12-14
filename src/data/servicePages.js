@@ -36,7 +36,7 @@ const pageData = [
         "Website laten maken die snel laadt, goed vindbaar is in Google en klanten oplevert. Eigen ontwerp, prijs in overleg en meestal binnen 4 tot 8 weken live.",
       heading: ["", "Website laten maken", " die klanten oplevert"],
       lead:
-        "Je website is vaak de eerste kennismaking met je bedrijf. Wij ontwerpen en bouwen bedrijfswebsites op maat voor zzp'ers, kleine bedrijven en het mkb: snel, vindbaar in Google en gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen. Je hebt één aanspreekpunt, van het eerste gesprek tot ver na de lancering.",
+        "Wij ontwerpen en bouwen bedrijfswebsites op maat voor zzp'ers en het mkb: snel, vindbaar in Google en gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen.",
       intent: "Ik wil graag een website laten maken.",
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
@@ -131,7 +131,7 @@ const pageData = [
         "A website that loads fast, ranks well in Google and brings in customers. A design of your own, price by arrangement and usually live within 4 to 8 weeks.",
       heading: ["A ", "custom website", " that brings in customers"],
       lead:
-        "Your website is often the first introduction to your business. We design and build custom business websites for freelancers, small businesses and SMEs: fast, findable in Google and made to get visitors to call, email or request a quote. You have one point of contact, from the first conversation until well after launch.",
+        "We design and build custom business websites for freelancers and SMEs: fast, findable in Google and made to get visitors to call, email or request a quote.",
       intent: "I would like to have a website built.",
       secondary: { label: "View pricing", href: "/prijzen" },
       panel: {
@@ -225,7 +225,7 @@ const pageData = [
         "Website laten maken in Amsterdam? Lokaal webbureau voor webdesign en website bouwen op maat. Persoonlijk contact, meestal 4 tot 8 weken live.",
       heading: ["", "Website laten maken in Amsterdam", " bij een lokaal webbureau"],
       lead:
-        "BlueStar Development zit in Amsterdam en bouwt snelle, goed vindbare websites op maat voor horeca, winkels, zzp'ers en creatieve bedrijven. Je maakt persoonlijk kennis en houdt één vast aanspreekpunt, van het eerste gesprek tot na de lancering.",
+        "BlueStar Development zit in Amsterdam en bouwt snelle, goed vindbare websites op maat voor horeca, winkels, zzp'ers en creatieve bedrijven. Persoonlijk, met één vast aanspreekpunt.",
       intent: "Ik wil graag een website laten maken in Amsterdam.",
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
@@ -330,7 +330,7 @@ const pageData = [
         "Website design in Amsterdam by a local web agency. Custom websites, meet in person, price by arrangement and usually live within 4 to 8 weeks.",
       heading: ["", "Website design in Amsterdam", " from a local web agency"],
       lead:
-        "BlueStar Development is based in Amsterdam and builds fast, easy-to-find custom websites for restaurants, shops, freelancers and creative businesses. You meet us in person and keep one fixed point of contact, from the first conversation until after launch.",
+        "BlueStar Development is based in Amsterdam and builds fast, easy-to-find custom websites for restaurants, shops, freelancers and creative businesses. In person, with one fixed point of contact.",
       intent: "I would like to have a website built in Amsterdam.",
       secondary: { label: "View pricing", href: "/prijzen" },
       panel: {
@@ -399,7 +399,7 @@ const pageData = [
         "Webapplicatie laten maken die past bij jouw werkproces: klantportalen, planningstools en interne dashboards. Maatwerk in de browser, offerte op maat.",
       heading: ["", "Webapplicatie laten maken", " rond jouw werkproces"],
       lead:
-        "Loopt je bedrijf vast in spreadsheets, losse mails en handwerk? Een webapplicatie op maat brengt dat samen in één overzichtelijk systeem dat je team en je klanten gewoon in de browser gebruiken. We bouwen wat jouw proces nodig heeft, zonder overbodige functies, voor ondernemers in Amsterdam en de rest van Nederland.",
+        "Loopt je bedrijf vast in spreadsheets, losse mails en handwerk? Een webapplicatie op maat brengt dat samen in één overzichtelijk systeem in de browser, zonder overbodige functies.",
       intent: "Ik wil graag een webapplicatie laten maken.",
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
@@ -508,7 +508,7 @@ const pageData = [
         "A custom web application that fits your workflow: client portals, planning tools and internal dashboards. Built for the browser, quoted after a call.",
       heading: ["A ", "custom web application", " built around your workflow"],
       lead:
-        "Is your business stuck in spreadsheets, scattered emails and manual work? A custom web application brings it together in one clear system that your team and customers simply use in the browser. We build what your process needs, without unnecessary features.",
+        "Is your business stuck in spreadsheets, scattered emails and manual work? A custom web application brings it together in one clear system in the browser, without unnecessary features.",
       intent: "I would like to have a web application built.",
       secondary: { label: "View pricing", href: "/prijzen" },
       panel: {
@@ -581,7 +581,7 @@ const pageData = [
         "Klantportaal laten maken? Een veilig klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken. Gebouwd rond jouw proces.",
       heading: ["", "Klantportaal laten maken", " waar je klanten zelf alles vinden"],
       lead:
-        "Beantwoord je steeds dezelfde vragen over de status van een opdracht, een factuur of een document? Met een klantportaal op maat loggen klanten in en vinden ze het zelf, op elk moment en op elk apparaat. Jij houdt tijd over voor het echte werk.",
+        "Beantwoord je steeds dezelfde vragen over een opdracht, factuur of document? Met een klantportaal op maat loggen klanten in en vinden ze het zelf, op elk moment.",
       intent: "Ik wil graag een klantportaal laten maken.",
       secondary: { label: "Wat is een klantportaal?", href: "/blog/wat-is-een-klantportaal" },
       panel: {
@@ -681,7 +681,7 @@ const pageData = [
         "A secure custom client portal where customers view their own documents, invoices and status. Built around your process, in your own branding.",
       heading: ["", "Client portal development", " where customers find everything themselves"],
       lead:
-        "Do you keep answering the same questions about the status of a job, an invoice or a document? With a custom client portal, customers log in and find it themselves, at any time and on any device. You keep time for the real work.",
+        "Do you keep answering the same questions about a job, an invoice or a document? With a custom client portal, customers log in and find it themselves, at any time.",
       intent: "I'd like to have a client portal built.",
       secondary: { label: "What is a client portal?", href: "/blog/wat-is-een-klantportaal" },
       panel: {
@@ -751,7 +751,7 @@ const pageData = [
         "Website onderhoud vanaf €49 per maand: updates, beveiliging, back-ups en technische hulp. Hosting met SSL en dagelijkse back-ups inbegrepen.",
       heading: ["", "Website onderhoud", " en hosting"],
       lead:
-        "Een website is nooit helemaal af. Software veroudert, er komen beveiligingslekken aan het licht en soms gaat er iets mis. Met ons onderhoud blijft je site veilig, snel en actueel, en heb je één vast aanspreekpunt als je een vraag hebt.",
+        "Een website is nooit helemaal af. Met ons onderhoud blijft je site veilig, snel en actueel, en heb je één vast aanspreekpunt als je een vraag hebt.",
       intent: "Ik wil graag meer weten over onderhoud en hosting.",
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
@@ -838,7 +838,7 @@ const pageData = [
         "Website maintenance from €49 per month: software updates, security patches, backup checks and technical help. Hosting with SSL and daily backups included.",
       heading: ["", "Website maintenance", " and hosting"],
       lead:
-        "A website is never quite finished. Software ages, security holes come to light and sometimes something breaks. With our maintenance your site stays secure, fast and up to date, and you have one fixed point of contact when you have a question.",
+        "A website is never quite finished. With our maintenance your site stays secure, fast and up to date, and you have one fixed point of contact when you have a question.",
       intent: "I would like to know more about maintenance and hosting.",
       secondary: { label: "View pricing", href: "/prijzen" },
       panel: {
@@ -897,7 +897,7 @@ const pageData = [
         "Wat kost een website laten maken? Basiswebsite vanaf €495, op maat in overleg, onderhoud vanaf €49 per maand. Webapplicaties op aanvraag. Excl. btw.",
       heading: ["Wat kost een ", "website laten maken", "?"],
       lead:
-        "Bij ons weet je vooraf waar je aan toe bent: een basiswebsite vanaf €495, onderhoud vanaf €49 per maand, en voor een website op maat of webapplicatie een offerte op maat.",
+        "Je weet vooraf waar je aan toe bent: een basiswebsite vanaf €495, onderhoud vanaf €49 per maand en maatwerk op offerte.",
       intent: "Ik wil graag een offerte.",
       secondary: { label: "Bekijk wat je krijgt", href: "/website-laten-maken" },
       panel: {
@@ -953,7 +953,7 @@ const pageData = [
         "What does a website cost? A basic website from €495, custom by arrangement, maintenance from €49 per month, web apps on request. Excl. VAT.",
       heading: ["What does a ", "website", " cost?"],
       lead:
-        "With us you know where you stand in advance: a basic website from €495, maintenance from €49 per month, and a custom quote for a custom website or web application.",
+        "You know where you stand in advance: a basic website from €495, maintenance from €49 per month and custom work on quote.",
       intent: "I would like a quote.",
       secondary: { label: "See what you get", href: "/website-laten-maken" },
       panel: {
