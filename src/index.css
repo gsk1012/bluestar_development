@@ -1426,7 +1426,8 @@ h3 {
 .hero-intro .home-hero__content,
 .hero-intro .home-hero__star,
 .hero-intro .home-hero__clouds-scroll,
-.hero-intro .home-hero__bank-scroll {
+.hero-intro .home-hero__bank-scroll,
+.hero-intro .site-nav__bar > * {
   visibility: hidden;
 }
 

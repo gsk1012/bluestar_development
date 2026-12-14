@@ -48,38 +48,70 @@ export default function Hero() {
         // eindstand al in beeld: de opening dan overslaan in plaats van alles
         // weer te verbergen en opnieuw te tonen.
         if (window.__heroIntroExpired) done();
-        else
-          gsap
-            .timeline({ defaults: { ease: "power3.out" }, onStart: done })
+        else {
+          // Het logo uit de navbar begint groot in het midden van het scherm
+          // en glijdt dan naar zijn plek; de rest van de balk komt daarna op.
+          const brand = document.querySelector(".site-header .brand");
+          const barRest = document.querySelectorAll(".site-nav__bar > :not(.brand)");
+          const r = brand?.getBoundingClientRect();
+          const big = window.innerWidth < 640 ? 1.7 : 2.4;
+          const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onStart: done });
+
+          if (brand && r) {
+            tl.fromTo(
+              brand,
+              {
+                x: window.innerWidth / 2 - (r.left + r.width / 2),
+                y: window.innerHeight * 0.44 - (r.top + r.height / 2),
+                scale: big * 0.85,
+                autoAlpha: 0,
+                transformOrigin: "50% 50%",
+              },
+              { scale: big, autoAlpha: 1, duration: 0.6, ease: "power2.out" },
+              0,
+            )
+              .to(brand, { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, 0.85)
+              .set(brand, { clearProps: "transform,opacity,visibility" })
+              .fromTo(
+                barRest,
+                { y: -8, autoAlpha: 0 },
+                { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, clearProps: "transform,opacity,visibility" },
+                1.75,
+              );
+          }
+
+          // De wolken gaan open terwijl het logo naar boven vliegt.
+          const o = brand ? 0.7 : 0;
+          tl
             .fromTo(
               ".home-hero__sky",
               { scale: 1.14 },
               { scale: 1, duration: 3.2, ease: "power2.out" },
-              0,
+              o,
             )
             .fromTo(
               ".home-hero__cloud--left",
               { xPercent: 38, scale: 1.25, autoAlpha: 0.95 },
               { xPercent: 0, scale: 1, autoAlpha: 1, duration: 2.8 },
-              0,
+              o,
             )
             .fromTo(
               ".home-hero__cloud--right",
               { xPercent: -38, scale: 1.25, autoAlpha: 0.95 },
               { xPercent: 0, scale: 1, autoAlpha: 1, duration: 2.8 },
-              0,
+              o,
             )
             .fromTo(
               ".home-hero__bank",
               { yPercent: 18 },
               { yPercent: 0, duration: 2.6 },
-              0.2,
+              o + 0.2,
             )
             .fromTo(
               ".home-hero__content > *",
               { y: 28, autoAlpha: 0 },
               { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 },
-              1.1,
+              o + 1.1,
             )
             .fromTo(
               ".home-hero__star",
@@ -91,8 +123,9 @@ export default function Hero() {
                 duration: 0.9,
                 ease: "back.out(2)",
               },
-              1.9,
+              o + 1.9,
             );
+        }
 
         // Bij scrollen: de wolken schuiven verder open, de bank zakt, de lucht blijft staan.
         gsap
