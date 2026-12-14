@@ -65,11 +65,11 @@ export const aboutPage = {
     // Het paneel naast de kop beantwoordt de drie vragen uit de inleiding,
     // met feiten die elders op de site staan (servicePages, vergelijking).
     upfront: {
-      title: "Voordat we beginnen, weet je",
+      title: "Dit weet je vooraf",
       rows: [
-        { q: "Wat het kost", a: "Vooraf vastgelegd. Achteraf komt er niets bij." },
-        { q: "Wanneer het klaar is", a: "Vooraf gepland. Maatwerk staat meestal binnen 4 tot 8 weken live." },
-        { q: "Wie eraan werkt", a: "Gurpreet Singh, van het eerste gesprek tot na de lancering." },
+        { q: "Wat het kost", label: "Vaste prijs", a: "Vooraf vastgelegd. Achteraf komt er niets bij." },
+        { q: "Wanneer het klaar is", label: "Live in 4 tot 8 weken", a: "Vooraf gepland. Maatwerk staat meestal binnen 4 tot 8 weken live." },
+        { q: "Wie eraan werkt", label: "Eén aanspreekpunt", a: "Gurpreet Singh, van het eerste gesprek tot na de lancering." },
       ],
     },
     founder: {
@@ -152,11 +152,11 @@ export const aboutPage = {
       "What does it cost? When will it be ready? And who is actually working on your site? Too often you only find out along the way. At BlueStar you know before we start, and you talk to the same person the whole time.",
     seeDifference: "See the difference",
     upfront: {
-      title: "Before we start, you know",
+      title: "What you know up front",
       rows: [
-        { q: "What it costs", a: "Agreed up front. Nothing is added afterwards." },
-        { q: "When it's ready", a: "Planned up front. Custom sites usually go live within 4 to 8 weeks." },
-        { q: "Who works on it", a: "Gurpreet Singh, from the first conversation until after launch." },
+        { q: "What it costs", label: "Fixed price", a: "Agreed up front. Nothing is added afterwards." },
+        { q: "When it's ready", label: "Live in 4 to 8 weeks", a: "Planned up front. Custom sites usually go live within 4 to 8 weeks." },
+        { q: "Who works on it", label: "One point of contact", a: "Gurpreet Singh, from the first conversation until after launch." },
       ],
     },
     founder: {
@@ -243,7 +243,7 @@ export const servicesPage = {
       "Website laten maken, een webapplicatie of klantportaal op maat, of onderhoud en hosting: alle diensten van BlueStar, met prijzen en doorlooptijden.",
     heading: ["Alles voor je website, ", "onder één dak"],
     lead:
-      "Een nieuwe bedrijfswebsite, software rond je werkproces of iemand die je huidige site bijhoudt: we ontwerpen, bouwen en onderhouden het zelf. Je weet vooraf wat het kost en hebt één aanspreekpunt, van het eerste gesprek tot ver na de lancering.",
+      "Een nieuwe website, software op maat of onderhoud van je huidige site. We doen het zelf, met een vaste prijs en één aanspreekpunt.",
     chooserLink: "Welke dienst past bij mij?",
     index: { title: "In één oogopslag", from: "vanaf" },
     catalog: {
@@ -325,24 +325,6 @@ export const servicesPage = {
         },
       ],
     },
-    always: {
-      heading: ["Bij elke dienst, ", "zonder meerprijs"],
-      lead: "Wat je ook laat maken, dit zit er standaard in. Je hoeft er niet om te vragen en het komt nooit als meerwerk op de factuur.",
-      body: [
-        "Bij veel aanbieders zijn hosting, een beveiligde verbinding of de overdracht van je bestanden losse posten. Of je merkt pas na de lancering dat je vastzit aan hun systeem. Bij ons hoort het er gewoon bij, of het nu om een website, een webapplicatie of onderhoud gaat.",
-        "Wat de prijs wél bepaalt, is wat er gebouwd wordt: het aantal pagina's, de functies die je nodig hebt en of je teksten en beelden al klaar zijn. Dat spreken we vooraf af, zodat je precies weet waar je aan toe bent voordat we beginnen.",
-      ],
-      link: { label: "Bekijk de prijzen", href: "/prijzen" },
-      receipt: { title: "Standaard inbegrepen", lines: "posten", included: "Inbegrepen", total: "Meerprijs", amount: "€ 0,00" },
-      items: [
-        { title: "Vooraf een vaste prijs", text: "Je weet wat je krijgt en wat het kost voordat we beginnen. Achteraf komt er niets bij." },
-        { title: "Eén vast aanspreekpunt", text: "Je praat met Gurpreet, van het eerste gesprek tot na de lancering. Geen doorverwijzingen." },
-        { title: "Hosting met SSL", text: "Je site draait op een snel, wereldwijd netwerk met een beveiligde verbinding." },
-        { title: "Alles is van jou", text: "Na de oplevering krijg je alle bestanden en toegangen. Je zit nergens aan vast." },
-        { title: "Werkt op elk scherm", text: "Wat we bouwen werkt op telefoon, tablet en computer, voor elke bezoeker." },
-        { title: "Snel antwoord", text: "Een vraag of bericht? Je krijgt binnen 24 uur een reactie." },
-      ],
-    },
   },
   en: {
     breadcrumb: "Services",
@@ -351,7 +333,7 @@ export const servicesPage = {
       "A custom website, a web application or client portal, or maintenance and hosting: see all services from BlueStar Development, with prices and timelines.",
     heading: ["Everything for your website, ", "under one roof"],
     lead:
-      "A new business website, software built around your workflow or someone to look after your current site: we design, build and maintain it ourselves. You know the cost up front and have one point of contact, from the first conversation until well after launch.",
+      "A new website, custom software or maintenance of your current site. We do it ourselves, with a fixed price and one point of contact.",
     chooserLink: "Which service suits me?",
     index: { title: "At a glance", from: "from" },
     catalog: {
@@ -432,24 +414,6 @@ export const servicesPage = {
         },
       ],
     },
-    always: {
-      heading: ["With every service, ", "at no extra cost"],
-      lead: "Whatever you have built, this comes as standard. You don't have to ask for it and it never shows up as extra work on the invoice.",
-      body: [
-        "With many providers, hosting, a secure connection or the handover of your files are separate line items. Or you only find out after launch that you're locked into their system. With us it's simply part of the deal, whether it's a website, a web application or maintenance.",
-        "What does determine the price is what gets built: the number of pages, the features you need and whether your copy and images are ready. We agree on that up front, so you know exactly where you stand before we start.",
-      ],
-      link: { label: "See pricing", href: "/prijzen" },
-      receipt: { title: "Included as standard", lines: "items", included: "Included", total: "Extra cost", amount: "€0.00" },
-      items: [
-        { title: "A fixed price up front", text: "You know what you get and what it costs before we start. Nothing is added afterwards." },
-        { title: "One point of contact", text: "You talk to Gurpreet, from the first conversation until after launch. No handoffs." },
-        { title: "Hosting with SSL", text: "Your site runs on a fast, worldwide network with a secure connection." },
-        { title: "Everything is yours", text: "After delivery you get all files and access. You're never locked in." },
-        { title: "Works on every screen", text: "What we build works on phone, tablet and computer, for every visitor." },
-        { title: "Quick replies", text: "A question or message? You get a response within 24 hours." },
-      ],
-    },
   },
 };
 
@@ -463,7 +427,8 @@ export const portfolioPage = {
       "Bekijk websites die BlueStar Development ontwierp en bouwde: snelle, vindbare sites met een eigen ontwerp, van bedrijfswebsite tot portfolio.",
     heading: ["", "Websites", " die we bouwden"],
     lead:
-      "Elk project begint bij het bedrijf erachter: wie zijn de klanten, wat zoeken ze en wat moeten ze kunnen doen? Daar ontwerpen we de site omheen, steeds met een eigen ontwerp in plaats van een template. Hier lees je per project wat we bouwden en waarom.",
+      "Elk ontwerp begint bij jouw klanten en wat zij op je site moeten kunnen doen. Altijd een eigen ontwerp, nooit een template.",
+    seeWork: "Bekijk de projecten",
     viewCase: "Bekijk de case",
   },
   en: {
@@ -473,7 +438,8 @@ export const portfolioPage = {
       "See websites designed and built by BlueStar Development: fast, findable sites with a design of their own, from business website to portfolio.",
     heading: ["", "Websites", " we built"],
     lead:
-      "Every project starts with the business behind it: who are the customers, what are they looking for and what do they need to do? We design the site around that, always with a design of its own instead of a template. Here you can read per project what we built and why.",
+      "Every design starts with your customers and what they need to do on your site. Always a design of its own, never a template.",
+    seeWork: "See the projects",
     viewCase: "View the case",
   },
 };

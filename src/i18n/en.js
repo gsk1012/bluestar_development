@@ -183,7 +183,7 @@ const en = {
   process: {
     heading: ["How we ", "work"],
     subheading:
-      "A new website shouldn't be a gamble. That's why we work in four clear steps, with firm agreements on what you get and when. You see the design before we start building, and you can steer at every step. After launch we stay available for updates, questions and changes.",
+      "Four clear steps, with firm agreements on what you get and when. You see the design before we build and can steer along the way.",
     steps: [
       {
         title: "Introduction",

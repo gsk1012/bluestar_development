@@ -30,7 +30,7 @@ export default function ContactPage() {
           arrow={false}
           aside={
             <div id="contact" className="contact-form-slot lg:col-start-2 lg:row-start-1 lg:row-span-2">
-              <ContactForm className="shadow-lift" />
+              <ContactForm onSky />
             </div>
           }
           details={

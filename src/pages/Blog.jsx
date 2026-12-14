@@ -8,6 +8,57 @@ import { useLanguage } from "../i18n/LanguageContext";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
+/**
+ * Een hangend lampje naast de kop: dunne witte lijnen zoals de grachtenpanden
+ * op /diensten, met een gloeidraad in perzik. Een idee,
+ * een tip. Puur decoratief en statisch; alleen vanaf lg.
+ */
+// Korte stralen rondom de bol (graden; 0 = rechts, 90 = onder). Niet recht
+// omhoog, daar hangt het snoer.
+const RAYS = [-150, -120, -60, -30, 0, 180, 30, 150, 60, 120];
+const BULB = { x: 100, y: 204 };
+
+function ray(deg, inner, outer) {
+  const r = (deg * Math.PI) / 180;
+  return {
+    x1: BULB.x + Math.cos(r) * inner,
+    y1: BULB.y + Math.sin(r) * inner,
+    x2: BULB.x + Math.cos(r) * outer,
+    y2: BULB.y + Math.sin(r) * outer,
+  };
+}
+
+function Lamp() {
+  return (
+    <div className="lamp" aria-hidden="true">
+      <svg viewBox="0 0 200 300" className="lamp__art">
+        <defs>
+          {/* userSpaceOnUse: een verloop op een rechte lijn heeft geen breedte om op te schalen. */}
+          <linearGradient id="lamp-cord" gradientUnits="userSpaceOnUse" x1="0" y1="-140" x2="0" y2="100">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0.85" />
+          </linearGradient>
+        </defs>
+        <line x1="100" y1="-140" x2="100" y2="100" stroke="url(#lamp-cord)" strokeWidth="1.5" />
+        <rect className="lamp__line" x="88" y="100" width="24" height="28" rx="3" />
+        <path className="lamp__line" d="M88 110h24M88 119h24" />
+        <path
+          className="lamp__line"
+          d="M91 128v16c0 12-35 20-35 60 0 28 20 48 44 48s44-20 44-48c0-40-35-48-35-60v-16"
+        />
+        <path className="lamp__filament" d="M95 128v60M105 128v60M95 188c1.7-7 3.3-7 5 0s3.3 7 5 0" />
+        {/* Glans in het glas en het contactpunt onder de fitting. */}
+        <path className="lamp__shine" d="M72 196c0-14 6-24 14-30" />
+        <path className="lamp__line" d="M94 132h12" />
+        {/* De stralen: lang en kort om en om, zodat het licht trilt. */}
+        {RAYS.map((deg, i) => (
+          <line key={deg} className="lamp__ray" {...ray(deg, 64, i % 2 ? 76 : 84)} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 function PostCard({ post, featured = false, lang = "nl", b }) {
   return (
     <article
@@ -99,7 +150,7 @@ export default function Blog() {
     <>
       <Navbar />
       <main className="min-h-screen bg-ground">
-        <PageIntro current="Blog" heading={b.pageHeading} lead={b.pageSubheading} />
+        <PageIntro current="Blog" heading={b.pageHeading} lead={b.pageSubheading} aside={<Lamp />} />
         <div className="wrap section">
           <div role="group" aria-label={b.filterLabel} className="flex flex-wrap gap-2">
             <button type="button" aria-pressed={active === null} onClick={() => setCategory(null)} className={pill(active === null)}>

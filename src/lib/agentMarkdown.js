@@ -110,10 +110,6 @@ function services() {
     ...rows,
     `## ${heading(p.chooser.heading)}`,
     p.chooser.options.map((o) => `- **${o.situation}**: ${titles[o.service]}. ${o.why}`).join("\n"),
-    `## ${heading(p.always.heading)}`,
-    p.always.lead,
-    ...p.always.body,
-    p.always.items.map((i) => `- **${i.title}**: ${i.text}`).join("\n"),
     footer()
   );
 }

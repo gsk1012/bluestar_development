@@ -187,7 +187,7 @@ const nl = {
   process: {
     heading: ["Zo ", "werken", " we"],
     subheading:
-      "Een nieuwe website hoort geen gok te zijn. Daarom werken we in vier duidelijke stappen, met vaste afspraken over wat je krijgt en wanneer. Je ziet het ontwerp voordat we gaan bouwen en je kunt bij elke stap bijsturen. Na de lancering blijven we bereikbaar voor updates, vragen en aanpassingen.",
+      "Vier duidelijke stappen, met vaste afspraken over wat je krijgt en wanneer. Je ziet het ontwerp voordat we bouwen en stuurt bij waar nodig.",
     steps: [
       {
         title: "Kennismaking",

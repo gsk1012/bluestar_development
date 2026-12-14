@@ -275,7 +275,7 @@ export default function Navbar() {
             <a
               ref={ctaRef}
               href={contactHref}
-              className={`btn ${dark || (!scrolled && ctaOverDark) ? "btn-light" : "btn-primary"}`}
+              className={`btn ${dark || (!scrolled && ctaOverDark) ? "btn-glass" : "btn-primary"}`}
             >
               {t.nav.cta}
             </a>

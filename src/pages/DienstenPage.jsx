@@ -3,19 +3,10 @@ import { Link } from "react-router-dom";
 import {
   ArrowDown,
   ArrowRight,
-  Browser,
   Check,
   Clock,
-  Code,
-  CloudCheck,
-  Devices,
-  Handshake,
-  Key,
-  Lightning,
   LockSimple,
   Tag,
-  UserCircle,
-  Wrench,
 } from "@phosphor-icons/react";
 import { getServicesPage } from "../data/sitePages";
 import { getServicePage } from "../data/servicePages";
@@ -26,21 +17,18 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Heading from "../components/Heading";
 import PageIntro from "../components/PageIntro";
-import Process from "../components/Process";
 import Contact from "../components/Contact";
 
-const ICONS = { website: Browser, webapplicatie: Code, klantportaal: UserCircle, onderhoud: Wrench };
-const ALWAYS_ICONS = [Tag, Handshake, CloudCheck, Key, Devices, Lightning];
 
 /*
  * /diensten in losse secties, elk met een eigen vorm:
- * 1. Kop: de standaard bone band met chevron; het paneel ernaast is een index
- *    van de vier diensten met prijs, die naar de rijen hieronder springt.
+ * 1. Kop: de standaard bone band met chevron; ernaast staan op de nachtlucht
+ *    vier grachtenpanden als lijntekening, één per dienst, met naam en prijs.
+ *    Elk pand springt naar zijn rij hieronder.
  * 2. De vier diensten als rijen, om en om links en rechts, elk met een eigen
  *    illustratie uit code die tekent als de rij in beeld komt.
  * 3. Keuzehulp op een bone band: kies je situatie, zie welk advies erbij hoort.
- * 4. Wat bij elke dienst hoort, als bon uit een terracotta printer.
- * 5. Werkwijze en gesprek.
+ * 4. Gesprek.
  *
  * Prijzen en links komen uit servicePages.js, de rest uit sitePages.js.
  */
@@ -80,8 +68,6 @@ export default function DienstenPage() {
 
         <Catalog page={page} services={services} />
         <Chooser chooser={page.chooser} services={services} />
-        <Always always={page.always} />
-        <Process />
         <Contact />
       </main>
       <Footer />
@@ -96,25 +82,58 @@ function priceText(price, from) {
 
 /* ── 1. Index naast de kop ───────────────────────────────────────────────── */
 
+/*
+ * Vier grachtenpanden, één per dienst, elk met een eigen gevel: trapgevel,
+ * halsgevel, klokgevel en puntgevel. Raster per pand: 110 × 220, grond op 218.
+ * In elk pand brandt één raam (LIT), steeds op een andere plek.
+ */
+const GABLES = [
+  "M8 218V110h12V92h12V74h12V56h22v18h12v18h12v18h12v108",
+  "M8 218V120q0-16 16-16h12V62l19-14 19 14v42h12q16 0 16 16v98",
+  "M8 218V130c0-20 22-20 26-38s0-32 21-48c21 16 17 30 21 48s26 18 26 38v88",
+  "M8 218V98l47-56 47 56v120",
+];
+const WINDOWS = [
+  [30, 126], [66, 126], [30, 158], [66, 158], [30, 190], [66, 190],
+];
+const LIT = [1, 2, 5, 0];
+
+// Lange samenstellingen mogen alleen op de naad afbreken (Web-applicatie,
+// Klant-portaal), en alleen als het pand te smal is.
+const softBreak = (title) =>
+  title.replace("Webapplicatie", "Web\u00ADapplicatie").replace("Klantportaal", "Klant\u00ADportaal");
+
 function ServiceIndex({ index, services }) {
   return (
-    <aside className="rounded-card bg-ground p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift">
-      <h2 className="text-xl font-bold tracking-[-0.012em]">{index.title}</h2>
-      <ul className="register mt-4">
-        {services.map((s) => {
-          const Icon = ICONS[s.id];
-          return (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="svc-index__row group">
-                <Icon size={20} aria-hidden="true" className="shrink-0 text-brand" />
-                <span className="font-semibold transition-colors duration-150 group-hover:text-brand">{s.title}</span>
-                <span className="ml-auto whitespace-nowrap text-sm text-ink-soft">{priceText(s.price, index.from)}</span>
-              </a>
-            </li>
-          );
-        })}
+    <div className="canal">
+      <h2 className="sky-panel__title">{index.title}</h2>
+      <ul className="canal__row">
+        {services.map((s, i) => (
+          <li key={s.id}>
+            <a href={`#${s.id}`} className="canal__house">
+              <svg className="canal__art" viewBox="0 0 110 220" aria-hidden="true">
+                <path className="canal__gable" d={GABLES[i]} />
+                <rect className="canal__attic" x="49" y="80" width="12" height="14" rx="1" />
+                {WINDOWS.map(([x, y], w) => (
+                  <rect
+                    key={w}
+                    className={w === LIT[i] ? "canal__window is-lit" : "canal__window"}
+                    x={x}
+                    y={y}
+                    width="14"
+                    height="20"
+                    rx="1"
+                  />
+                ))}
+                <line className="canal__ground" x1="0" y1="218" x2="110" y2="218" />
+              </svg>
+              <span className="canal__name">{softBreak(s.title)}</span>
+              <span className="canal__price">{priceText(s.price, index.from)}</span>
+            </a>
+          </li>
+        ))}
       </ul>
-    </aside>
+    </div>
   );
 }
 
@@ -166,7 +185,6 @@ function Catalog({ page, services }) {
 
 function ServiceRow({ service: s, flip, c, visuals, from }) {
   const [ref, inView] = useInView();
-  const Icon = ICONS[s.id];
   const Art = ART[s.id];
 
   return (
@@ -176,51 +194,21 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
       </div>
 
       <div>
-        <span className="flex h-11 w-11 items-center justify-center rounded-inner bg-brand text-white">
-          <Icon size={22} aria-hidden="true" />
-        </span>
-        <h3 id={`${s.id}-title`} className="mt-4 text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-normal leading-[1.1] tracking-[-0.02em]">
+        <h3 id={`${s.id}-title`} className="text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-normal leading-[1.1] tracking-[-0.02em]">
           <Link to={`/${s.slug}`} className="accent transition-colors duration-150 hover:text-brand-deep">
             {s.title}
           </Link>
         </h3>
         <p className="lead mt-4">{s.tagline}</p>
 
-        <ul className="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-          {s.points.map((p) => (
-            <li key={p} className="flex items-start gap-2.5 text-[0.9375rem]">
-              <Check size={16} weight="bold" aria-hidden="true" className="mt-1 shrink-0 text-brand" />
-              {p}
-            </li>
-          ))}
-        </ul>
-
-        <dl className="svc-facts mt-8">
-          <div>
-            <dt>{c.priceLabel}</dt>
-            <dd>
-              {s.price.from && <span className="font-normal text-ink-soft">{from} </span>}
-              {s.price.value}
-              <span className="block text-sm font-normal text-ink-soft">{s.price.unit}</span>
-            </dd>
-          </div>
-          <div>
-            <dt>{c.termLabel}</dt>
-            <dd className="flex items-start gap-2">
-              <Clock size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
-              {s.term}
-            </dd>
-          </div>
-        </dl>
-
-        {s.note && (
-          <p className="mt-5 text-[0.9375rem] text-ink-soft">
-            {s.note.text}{" "}
-            <Link to={s.note.href} className="text-link">
-              {s.note.link}
-            </Link>
-          </p>
-        )}
+        <p className="svc-meta mt-5">
+          <span className="sr-only">{c.priceLabel}: </span>
+          {s.price.from && `${from} `}
+          {s.price.value}
+          <span aria-hidden="true"> · </span>
+          <span className="sr-only">{c.termLabel}: </span>
+          {s.term}
+        </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <Link to={`/${s.slug}`} className="btn btn-primary">
@@ -385,7 +373,6 @@ function Chooser({ chooser, services }) {
   const [picked, setPicked] = useState(0);
   const option = chooser.options[picked];
   const service = services.find((s) => s.id === option.service);
-  const Icon = ICONS[service.id];
 
   return (
     <div id="keuzehulp" className="band">
@@ -421,10 +408,7 @@ function Chooser({ chooser, services }) {
             <div className="chooser__result" aria-live="polite">
               <div key={option.service} className="chooser__body">
                 <p className="text-[0.9375rem] font-semibold text-on-dark-soft">{chooser.resultLabel}</p>
-                <p className="mt-4 flex items-center gap-3 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold leading-tight tracking-[-0.015em]">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-inner bg-white text-brand">
-                    <Icon size={22} aria-hidden="true" />
-                  </span>
+                <p className="mt-4 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-bold leading-tight tracking-[-0.015em]">
                   {service.title}
                 </p>
                 <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/90">{option.why}</p>
@@ -453,70 +437,5 @@ function Chooser({ chooser, services }) {
         </div>
       </section>
     </div>
-  );
-}
-
-/* ── 4. Bij elke dienst: de bon ──────────────────────────────────────────── */
-
-/**
- * Wat bij elke dienst hoort, als bon die uit een terracotta printer komt:
- * elke post "inbegrepen", onderaan een meerprijs van nul. De bon schuift
- * één keer naar buiten als hij in beeld komt; zonder animatie staat hij er direct.
- */
-function Always({ always }) {
-  const [ref, inView] = useInView(0.15);
-  const r = always.receipt;
-
-  return (
-    <section className="section" aria-labelledby="always-title">
-      <div className="wrap grid items-start gap-[clamp(3rem,6vw,6rem)] lg:grid-cols-[5fr_6fr]">
-        <div className="max-w-[34rem]">
-          <Heading id="always-title" parts={always.heading} />
-          <p className="lead mt-4">{always.lead}</p>
-          {always.body.map((text) => (
-            <p key={text} className="mt-5 text-ink-soft">
-              {text}
-            </p>
-          ))}
-          <Link to={always.link.href} className="text-link mt-8 inline-flex items-center gap-1.5">
-            {always.link.label}
-            <ArrowRight size={15} weight="bold" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div ref={ref} className={`receipt${inView ? " is-in" : ""}`}>
-          <div className="receipt__slot" aria-hidden="true" />
-          <div className="receipt__feed">
-            <div className="receipt__paper">
-              <p className="receipt__head">
-                <span>{r.title}</span>
-                <span className="tabular">
-                  {always.items.length} {r.lines}
-                </span>
-              </p>
-              <ul>
-                {always.items.map((item, i) => {
-                  const Icon = ALWAYS_ICONS[i];
-                  return (
-                    <li key={item.title} className="receipt__row" style={{ "--i": i }}>
-                      <Icon size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
-                      <div>
-                        <h3 className="text-[1.0625rem]">{item.title}</h3>
-                        <p className="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{item.text}</p>
-                      </div>
-                      <span className="receipt__incl">{r.included}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="receipt__total">
-                <span>{r.total}</span>
-                <strong>{r.amount}</strong>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }

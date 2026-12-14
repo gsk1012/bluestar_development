@@ -196,16 +196,39 @@ h3 {
   padding: 0 1.875rem;
 }
 
-/* Op een donker of indigo vlak keert de knop om. */
+/* Op een donker of indigo vlak keert de knop om: wit met nachtblauwe tekst,
+   zodat hij bij de lucht past in plaats van ertegen in te gaan. */
 .btn-light {
   background: #fff;
-  color: var(--color-brand);
+  color: var(--color-sky-night);
+  box-shadow: 0 10px 30px -12px rgb(3 10 40 / 0.55);
 }
 
 .btn-light:hover {
   background: var(--color-accent-soft);
   color: var(--color-on-accent);
   transform: translateY(-2px);
+}
+
+/* Glas: de tweede knop op de nachtlucht, en de navigatieknop zolang de
+   balk nog op de lucht ligt. Zelfde taal als het glazen formulier op /contact. */
+.btn-glass {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+
+.btn-glass:hover {
+  border-color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.18);
+  transform: translateY(-2px);
+}
+
+.btn-glass:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 /* De enige secundaire actie: een tekstlink, geen omlijnde knop. */
@@ -933,10 +956,72 @@ h3 {
   );
 }
 
-/* De witte kaart rechts (aside, of het formulier op /contact) houdt de gewone tekstkleur. */
-.sky-intro aside,
-.sky-intro .contact-form-slot {
+/* Een witte kaart rechts (aside) houdt de gewone tekstkleur. */
+.sky-intro aside {
   color: var(--color-ink);
+}
+
+/* Het formulier op /contact staat direct op de nachtlucht, net als de
+   rechterkant van de andere hero's: witte labels, doorschijnende velden en
+   de witte knop van de actierij. Onderaan andere pagina's blijft het een
+   witte kaart (zie ContactForm, prop onSky). */
+.contact-form--sky {
+  /* Een glazen paneel: dezelfde vorm als de witte kaart, maar doorschijnend. */
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.07);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -24px rgb(3 10 40 / 0.6);
+  color: var(--color-on-brand);
+}
+
+.contact-form--sky .field {
+  border-color: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+
+.contact-form--sky .field::placeholder {
+  color: rgb(255 255 255 / 0.55);
+}
+
+.contact-form--sky .field:hover {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.contact-form--sky .field:focus {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.15);
+}
+
+.contact-form--sky .field[aria-invalid="true"] {
+  border-color: var(--color-accent-soft);
+}
+
+.contact-form--sky .btn-primary {
+  background: #fff;
+  color: var(--color-sky-night);
+  box-shadow: 0 10px 30px -12px rgb(3 10 40 / 0.55);
+}
+
+.contact-form--sky .btn-primary:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent);
+}
+
+.contact-form--sky .text-ink-soft {
+  color: var(--color-on-brand-soft);
+}
+
+.contact-form--sky .text-brand {
+  color: #fff;
+}
+
+/* Foutmelding onder een veld: perzik in plaats van donker terracotta. De
+   foutbalk onderaan houdt zijn lichte vlak en donkere tekst. */
+.contact-form--sky .text-accent-text:not(.bg-accent-tint) {
+  color: var(--color-accent-soft);
 }
 
 /* Contactgegevens direct op de nachtlucht (/contact): wit, zonder kaart. */
@@ -1478,13 +1563,226 @@ h3 {
    tekstlink wordt wit. Alleen in de actierij: de witte kaart rechts (aside)
    houdt zijn eigen kleuren. */
 .sky-intro__actions .btn-primary {
-  background: var(--color-on-brand);
-  color: var(--color-brand);
+  background: #fff;
+  color: var(--color-sky-night);
+  box-shadow: 0 10px 30px -12px rgb(3 10 40 / 0.55);
 }
 
 .sky-intro__actions .btn-primary:hover {
   background: var(--color-accent-soft);
   color: var(--color-on-accent);
+}
+
+/* Op mobiel valt de rechterkant van elke hero weg (sterren, prijs, case-
+   feiten); de tekst en knoppen blijven. Het formulier op /contact niet: dat is
+   geen aanvulling maar de inhoud zelf. Grachten en lamp regelen dit zelf. */
+@media (max-width: 63.99rem) {
+  .constellation,
+  .price-sky,
+  .case-facts {
+    display: none;
+  }
+}
+
+/* Werk: een potlood dat een lijn met een ster trekt, naast de kop. Alleen
+   vanaf lg. */
+.pencil {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .pencil {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.pencil__svg {
+  width: min(100%, 25rem);
+  height: auto;
+  overflow: visible;
+}
+
+.pencil__line,
+.pencil__stroke,
+.pencil__faint {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pencil__line {
+  stroke: rgb(255 255 255 / 0.85);
+}
+
+.pencil__stroke {
+  stroke: rgb(255 255 255 / 0.7);
+}
+
+.pencil__faint {
+  stroke: rgb(255 255 255 / 0.35);
+}
+
+.pencil__lead {
+  fill: #fff;
+}
+
+.pencil__star {
+  fill: var(--color-accent-soft);
+  filter: drop-shadow(0 0 10px rgb(255 208 187 / 0.8));
+}
+
+.pencil__spark {
+  fill: var(--color-accent-soft);
+  opacity: 0.8;
+}
+
+/* Blog: het hangende lampje naast de kop. Alleen vanaf lg; daaronder zou het
+   onder de tekst belanden. */
+.lamp {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .lamp {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.lamp__art {
+  width: min(100%, 12.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.lamp__line {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lamp__shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.45);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.lamp__ray {
+  stroke: var(--color-accent-soft);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.lamp__filament {
+  fill: none;
+  stroke: var(--color-accent-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgb(255 208 187 / 0.9));
+}
+
+/* Prijzen en dienstpagina's: de prijsindicatie direct op de nachtlucht. Het
+   bedrag groot en wit, de eenheid eronder, daarna de vaste afspraken als
+   lijstje met haarlijnen. Geen kaart, geen iconen. */
+.price-sky {
+  color: var(--color-on-brand);
+}
+
+.price-sky__amount {
+  margin: 0;
+  font-size: clamp(3rem, 2rem + 3vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.price-sky__from {
+  color: var(--color-accent-soft);
+  font-size: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 0.9em;
+}
+
+.price-sky__unit {
+  margin: 0.625rem 0 0;
+  color: var(--color-on-brand-soft);
+  font-size: 0.9375rem;
+}
+
+.price-sky__facts {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price-sky__facts li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-on-brand-line);
+  font-size: 1rem;
+}
+
+.price-sky__facts li:first-child {
+  border-top: 1px solid var(--color-on-brand-line);
+}
+
+/* Case-pagina: de feiten direct op de nachtlucht, zonder kaart. Kleine
+   kapitalen als label, witte waarde, haarlijnen; daaronder de live site als
+   witte knop met het adres eronder. */
+.case-facts {
+  color: var(--color-on-brand);
+}
+
+.case-facts__list {
+  margin: 0 0 2rem;
+}
+
+.case-facts__list > div:first-child {
+  padding-top: 0;
+}
+
+.case-facts__list > div {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-on-brand-line);
+}
+
+.case-facts__list dt {
+  color: var(--color-on-brand-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.case-facts__list dd {
+  margin: 0.375rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.case-facts .case-facts__live {
+  background: var(--color-on-brand);
+  color: var(--color-brand);
+}
+
+.case-facts .case-facts__live:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent);
+}
+
+.case-facts__host {
+  margin: 0.75rem 0 0;
+  color: var(--color-on-brand-soft);
+  font-size: 0.875rem;
 }
 
 .sky-intro__actions .text-link {
@@ -1809,23 +2107,8 @@ h3 {
   margin-top: 2rem;
 }
 
-.home-hero__secondary {
-  border: 1px solid var(--color-on-brand-line);
-  background: var(--color-sky-veil);
-  color: var(--color-on-brand);
-  transition:
-    background-color 220ms var(--ease-out),
-    border-color 220ms var(--ease-out);
-}
-
-.home-hero__secondary:hover {
-  border-color: var(--color-on-brand);
-  background: var(--color-sky-night);
-}
-
+/* De tweede knop is .btn-glass; hier alleen de focusring zonder overgang. */
 .home-hero__secondary:focus-visible {
-  outline: 2px solid var(--color-on-brand);
-  outline-offset: 3px;
   transition: none;
 }
 
@@ -2094,25 +2377,27 @@ h3 {
 
 /* ── Velden ──────────────────────────────────────────────────────────────── */
 
+/* Velden: zachte bone vlakken zonder zware rand; bij focus wit met een
+   indigo rand. Rustige afronding in plaats van pillen. */
 .field {
   display: block;
   width: 100%;
   min-height: 3.25rem;
-  padding: 0 1.125rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 999px;
-  background: var(--color-ground);
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-bone);
   color: var(--color-ink);
   font: inherit;
   transition:
+    background-color 180ms var(--ease-out),
     border-color 180ms var(--ease-out),
     box-shadow 180ms var(--ease-out);
 }
 
 textarea.field {
-  min-height: 9rem;
-  padding: 0.875rem 1.125rem;
-  border-radius: 24px;
+  min-height: 8.5rem;
+  padding: 0.875rem 1rem;
   resize: vertical;
 }
 
@@ -2120,10 +2405,15 @@ textarea.field {
   color: #767676;
 }
 
+.field:hover {
+  border-color: var(--color-line-strong);
+}
+
 .field:focus {
   outline: none;
   border-color: var(--color-brand);
-  box-shadow: 0 0 0 4px rgb(64 56 245 / 0.2);
+  background: var(--color-ground);
+  box-shadow: 0 0 0 4px rgb(64 56 245 / 0.15);
 }
 
 .field[aria-invalid="true"] {
@@ -2164,99 +2454,153 @@ textarea.field {
 }
 
 
-/* ── Over ons: "Voordat we beginnen, weet je" ───────────────────────────── */
+/* ── Over ons: "Dit weet je vooraf" ─────────────────────────────────────── */
 /*
- * Het paneel naast de kop beantwoordt de drie vragen uit de inleiding. Elke
- * rij begint als vraagteken in een bone rondje en wordt één voor één een
- * indigo vinkje: de gok wordt zekerheid. Eén keer, bij het laden.
+ * Een klein sterrenbeeld op de nachtlucht. Vanaf lg liggen de sterren op het
+ * raster uit AboutPage.jsx (--x/--y), met het label rechts van elke ster en
+ * de lijnen ertussen in de SVG. Statisch. Onder lg staan de sterren gewoon
+ * onder elkaar, zonder lijnen.
  */
-.upfront__row {
-  position: relative;
-  padding: 0.875rem 0 0.875rem 3.125rem;
-  border-top: 1px solid var(--color-line-strong);
+.constellation {
+  color: var(--color-on-brand);
 }
 
-.upfront__row:last-child {
-  border-bottom: 1px solid var(--color-line-strong);
+/* Kleine kapitalen boven een paneel direct op de nachtlucht (Over ons, Diensten). */
+.sky-panel__title {
+  margin: 0 0 1.25rem;
+  color: var(--color-on-brand-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.upfront__badge {
-  position: absolute;
-  top: 50%;
-  left: 0;
+.constellation__lines {
+  display: none;
+}
+
+.constellation__stars {
   display: grid;
-  place-items: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  translate: 0 -50%;
-  border-radius: 999px;
-  background: var(--color-brand);
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.constellation__star {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  column-gap: 1rem;
+  align-items: start;
+}
+
+.constellation__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.125rem;
   color: #fff;
+  filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.6));
 }
 
-.upfront__badge svg {
-  grid-area: 1 / 1;
+.constellation__star dd {
+  margin: 0;
 }
 
-.upfront__q {
-  opacity: 0;
+.constellation__label {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .upfront__row {
-    --t: calc(750ms + var(--i, 0) * 320ms);
-  }
-
-  .upfront__badge {
-    animation: badge-settle 340ms var(--ease-out) var(--t) both;
-  }
-
-  .upfront__q {
-    animation: q-out 180ms var(--ease-out) var(--t) both;
-  }
-
-  .upfront__check {
-    animation: check-in 380ms var(--ease-out) calc(var(--t) + 70ms) both;
-  }
+.constellation__note {
+  display: block;
+  max-width: 19rem;
+  margin-top: 0.3125rem;
+  color: var(--color-on-brand-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
-@keyframes badge-settle {
-  0% {
-    scale: 1;
-    background-color: var(--color-bone);
-    color: var(--color-ink-soft);
+@media (min-width: 64rem) {
+  .constellation__sky {
+    position: relative;
+    width: 100%;
+    max-width: 27.5rem;
   }
-  45% {
-    scale: 0.88;
-  }
-  100% {
-    scale: 1;
-    background-color: var(--color-brand);
-    color: #fff;
-  }
-}
 
-@keyframes q-out {
-  from {
-    opacity: 1;
+  .constellation__sky::before {
+    /* Houdt de verhouding van het raster vast (440 × 340). */
+    content: "";
+    display: block;
+    padding-top: calc(340 / 440 * 100%);
   }
-  to {
-    opacity: 0;
-    transform: scale(0.6);
-    filter: blur(2px);
-  }
-}
 
-@keyframes check-in {
-  from {
-    opacity: 0;
-    transform: scale(0.5) rotate(-12deg);
-    filter: blur(2px);
+  .constellation__lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
+
+  .constellation__line {
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .constellation__line--faint {
+    stroke: rgb(255 255 255 / 0.22);
+  }
+
+  .constellation__dust {
+    fill: rgb(255 255 255 / 0.55);
+  }
+
+  .constellation__minor {
+    fill: #fff;
+    filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.7));
+  }
+
+  .constellation__stars {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  /* Het punt (--x, --y) is het midden van de ster; de tekst hangt ernaast. */
+  .constellation__star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: block;
+  }
+
+  .constellation__icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    translate: -50% -50%;
+  }
+
+  .constellation__star dd {
+    position: absolute;
+    left: 1.75rem;
+    top: -0.875rem;
+    width: 19rem;
+  }
+
+  /* De middelste ster is de helderste. */
+  .constellation__star:nth-child(2) .constellation__icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .constellation__star:nth-child(2) dd {
+    left: 2rem;
   }
 }
 
@@ -3087,6 +3431,11 @@ textarea.field {
 
 /* ── Over ons: het manifest, het enige terracotta vlak ──────────────────── */
 
+/* Achter de ronde hoek rechtsboven: dezelfde bone als het verhaal erboven. */
+.manifest-shell {
+  background: var(--color-bone);
+}
+
 .manifest {
   padding-block: clamp(4.5rem, 10vw, 8.5rem);
   border-top-right-radius: var(--radius-big);
@@ -3353,7 +3702,8 @@ html.has-open-menu .message-tab {
   line-height: 0.74;
   letter-spacing: -0.055em;
   text-align: center;
-  color: var(--color-bone);
+  /* Lichter dan bone: het woord blijft een zachte watermerk-achtergrond. */
+  color: color-mix(in srgb, var(--color-bone) 55%, var(--color-ground));
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
@@ -3362,11 +3712,107 @@ html.has-open-menu .message-tab {
 
 /* ── Diensten: index naast de kop ─────────────────────────────────────────── */
 
-.svc-index__row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.9rem 0;
+/*
+ * Vier grachtenpanden op de nachtlucht, als dunne witte lijntekening op één
+ * grondlijn. In elk pand brandt één raam in perzik, de kleur van "onder één
+ * dak" in de kop. Onder elk pand de dienst en de prijs. Statisch.
+ */
+.canal {
+  display: none;
+  color: var(--color-on-brand);
+}
+
+/* Alleen vanaf lg: op mobiel zou de skyline onder de tekst belanden. */
+@media (min-width: 64rem) {
+  .canal {
+    display: block;
+  }
+}
+
+.canal__row {
+  display: grid;
+  /* minmax(0, 1fr): alle kolommen even breed, dus alle grondlijnen op één hoogte. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(0.5rem, 1.2vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canal__house {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.canal__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.canal__gable,
+.canal__ground {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.85);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.canal__window,
+.canal__attic {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.canal__window.is-lit {
+  fill: var(--color-accent-soft);
+  stroke: none;
+  filter: drop-shadow(0 0 6px rgb(255 208 187 / 0.75));
+}
+
+.canal__name {
+  display: block;
+  /* Nooit breder dan het pand; lange namen breken zo nodig op de naad
+     (zachte afbreking via softBreak in DienstenPage.jsx). */
+  margin-top: 1rem;
+  /* Altijd twee regels hoog, zodat de prijzen van alle panden op één lijn staan. */
+  min-height: 2.5em;
+  font-size: clamp(0.75rem, 0.6rem + 0.45vw, 0.9375rem);
+  hyphens: manual;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  transition: color 150ms var(--ease-out);
+}
+
+.canal__price {
+  display: block;
+  margin-top: 0.3125rem;
+  color: var(--color-accent-soft);
+  font-size: clamp(0.75rem, 0.68rem + 0.3vw, 0.875rem);
+}
+
+@media (hover: hover) {
+  .canal__house:hover .canal__name {
+    color: var(--color-accent-soft);
+  }
+
+  .canal__house:hover .canal__window {
+    stroke: rgb(255 255 255 / 0.6);
+  }
+}
+
+.canal__house:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 
@@ -3406,32 +3852,12 @@ html.has-open-menu .message-tab {
   clip-path: polygon(38% 0, 100% 0, 100% 100%, 38% 100%, 0 50%);
 }
 
-.svc-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--color-line-strong);
-  border-bottom: 1px solid var(--color-line-strong);
-}
-
-.svc-facts > div {
-  padding: 1rem 0;
-}
-
-.svc-facts > div + div {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--color-line-strong);
-}
-
-.svc-facts dt {
-  font-size: 0.875rem;
-  color: var(--color-ink-soft);
-}
-
-.svc-facts dd {
-  margin: 0.25rem 0 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
+/* Per dienst één stille regel onder de intro: prijs · doorlooptijd. De
+   punten en details staan op de eigen pagina van de dienst. */
+.svc-meta {
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 /* ── Diensten: illustraties uit code ──────────────────────────────────────── */
@@ -3999,151 +4425,3 @@ html.has-open-menu .message-tab {
 }
 
 .chooser__link:hover { text-decoration-thickness: 2px; }
-
-/* ── Diensten: bij elke dienst, de bon ────────────────────────────────────── */
-/*
- * Een bon die uit een terracotta printer komt (het enige terracotta op de
- * pagina): elke post "inbegrepen", onderaan de meerprijs van nul. De
- * kartelrand onderaan is een masker, de schaduw een drop-shadow op de
- * doorvoer, zodat hij de kartels volgt.
- */
-.receipt {
-  width: 100%;
-  max-width: 36rem;
-  justify-self: center;
-}
-
-@media (min-width: 1024px) {
-  .receipt {
-    justify-self: end;
-  }
-}
-
-.receipt__slot {
-  position: relative;
-  z-index: 1;
-  height: 1.375rem;
-  border-radius: 999px;
-  background: var(--color-accent);
-  box-shadow: inset 0 -3px 0 var(--color-accent-strong);
-}
-
-/* De sleuf waar de bon uit komt. */
-.receipt__slot::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 1.25rem;
-  right: 1.25rem;
-  height: 3px;
-  translate: 0 -50%;
-  border-radius: 999px;
-  background: var(--color-on-accent);
-  opacity: 0.55;
-}
-
-.receipt__feed {
-  margin-top: -0.6875rem;
-  padding: 0 clamp(0.75rem, 2.5vw, 1.25rem) 2.5rem;
-  overflow: hidden;
-  filter: drop-shadow(0 18px 24px rgb(54 54 54 / 0.14));
-}
-
-.receipt__paper {
-  --zig: 1.125rem;
-  padding: 1.75rem clamp(1.25rem, 3vw, 2rem) calc(1.75rem + var(--zig) / 2);
-  background: var(--color-ground);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zig) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--zig) 100%;
-}
-
-.receipt__head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px dashed var(--color-line-strong);
-  font-weight: 700;
-}
-
-.receipt__head span + span {
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--color-ink-soft);
-}
-
-.receipt__row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: start;
-  gap: 0.875rem;
-  padding: 1rem 0;
-}
-
-.receipt__row + .receipt__row {
-  border-top: 1px solid var(--color-line);
-}
-
-.receipt__incl {
-  padding-top: 0.2rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-brand);
-  white-space: nowrap;
-}
-
-/* Smal scherm: "Inbegrepen" onder de tekst in plaats van ernaast. */
-@media (max-width: 30rem) {
-  .receipt__row {
-    grid-template-columns: auto 1fr;
-  }
-
-  .receipt__incl {
-    grid-column: 2;
-    padding-top: 0;
-  }
-}
-
-.receipt__total {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.125rem;
-  border-top: 2px dashed var(--color-line-strong);
-  font-weight: 600;
-}
-
-.receipt__total strong {
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .receipt__paper {
-    translate: 0 -100%;
-    transition: translate 1500ms var(--ease-out);
-  }
-
-  .receipt.is-in .receipt__paper {
-    translate: 0 0;
-  }
-
-  .receipt__row,
-  .receipt__total {
-    opacity: 0;
-    transition: opacity 450ms var(--ease-out);
-    transition-delay: calc(450ms + var(--i, 0) * 110ms);
-  }
-
-  .receipt__total {
-    --i: 6;
-  }
-
-  .receipt.is-in .receipt__row,
-  .receipt.is-in .receipt__total {
-    opacity: 1;
-  }
-}

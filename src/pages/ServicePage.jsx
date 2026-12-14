@@ -30,7 +30,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Heading from "../components/Heading";
 import Laptop from "../components/Laptop";
-import Pricing, { PriceTag } from "../components/Pricing";
+import Pricing from "../components/Pricing";
 import Process from "../components/Process";
 import FAQ from "../components/FAQ";
 import Contact from "../components/Contact";
@@ -49,7 +49,6 @@ const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance:
  */
 
 function PageHeader({ page, ui }) {
-  const Icon = ICONS[page.icon];
   const price = page.panel.price;
   const crumbs = page.serviceType ? [{ label: ui.services, href: "/diensten" }] : [];
   const actions = (
@@ -92,25 +91,19 @@ function PageHeader({ page, ui }) {
       chevron
       actions={actions}
       aside={
-        <aside className="rounded-card bg-ground p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-inner bg-brand text-white">
-              <Icon size={22} aria-hidden="true" />
-            </span>
-            <p className="text-[0.9375rem] font-semibold text-ink-soft">{ui.panelLabel}</p>
-          </div>
-          <div className="mt-6">
-            <PriceTag plan={{ from: price.from, price: price.value, unit: price.unit }} from={ui.from} />
-          </div>
-          <ul className="register mt-7">
+        <div className="price-sky">
+          <h2 className="sky-panel__title">{ui.panelLabel}</h2>
+          <p className="price-sky__amount">
+            {price.from && <span className="price-sky__from">{ui.from} </span>}
+            {price.value}
+          </p>
+          {price.unit && <p className="price-sky__unit">{price.unit}</p>}
+          <ul className="price-sky__facts">
             {page.panel.facts.map((fact) => (
-              <li key={fact} className="flex items-center gap-3 py-3 text-[0.9375rem]">
-                <Check size={16} weight="bold" aria-hidden="true" className="shrink-0 text-brand" />
-                {fact}
-              </li>
+              <li key={fact}>{fact}</li>
             ))}
           </ul>
-        </aside>
+        </div>
       }
     />
   );

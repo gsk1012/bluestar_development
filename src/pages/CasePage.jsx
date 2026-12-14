@@ -42,33 +42,29 @@ export default function CasePage({ slug: slugProp }) {
           lead={item.lead}
           chevron
           aside={
-            <aside className="rounded-card bg-ground p-[clamp(1.5rem,3vw,2.25rem)] shadow-lift">
-              <dl className="register">
+            <div className="case-facts">
+              <dl className="case-facts__list">
                 {[
                   [ui.caseType, item.kind],
                   [ui.caseClient, item.client],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex flex-col gap-0.5 border-t border-line-strong py-3.5">
-                    <dt className="text-sm text-ink-soft">{label}</dt>
-                    <dd className="font-semibold">{value}</dd>
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
                   </div>
                 ))}
-                <div className="flex flex-col gap-0.5 border-y border-line-strong py-3.5">
-                  <dt className="text-sm text-ink-soft">{ui.caseLive}</dt>
-                  <dd>
-                    <a
-                      href={item.project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link inline-flex items-center gap-1.5"
-                    >
-                      {host}
-                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
               </dl>
-            </aside>
+              <a
+                href={item.project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary case-facts__live"
+              >
+                {ui.caseVisit}
+                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              </a>
+              <p className="case-facts__host">{host}</p>
+            </div>
           }
         />
 

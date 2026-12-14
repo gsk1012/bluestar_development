@@ -256,7 +256,7 @@ export default function Hero() {
           </a>
           <a
             href="#portfolio"
-            className="btn home-hero__secondary max-sm:px-5 sm:min-h-[3.625rem] sm:px-[1.875rem]"
+            className="btn btn-glass home-hero__secondary max-sm:px-5 sm:min-h-[3.625rem] sm:px-[1.875rem]"
           >
             {h.secondary}
           </a>

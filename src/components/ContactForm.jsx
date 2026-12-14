@@ -24,8 +24,9 @@ function FieldError({ id, message }) {
  * en de contactpagina, zodat het gedrag op beide plekken identiek is.
  *
  * @param {string} [className] - extra klassen voor de kaart (bijv. schaduw)
+ * @param {boolean} [onSky] - direct op de nachtlucht (hero van /contact): geen witte kaart
  */
-export default function ContactForm({ className = "" }) {
+export default function ContactForm({ className = "", onSky = false }) {
   const { t } = useLanguage();
   const c = t.contact;
 
@@ -84,7 +85,13 @@ export default function ContactForm({ className = "" }) {
   };
 
   return (
-    <div className={`rounded-card bg-ground p-[clamp(1.5rem,3vw,2.75rem)] text-ink lg:rounded-panel ${className}`}>
+    <div
+      className={
+        onSky
+          ? `contact-form--sky rounded-card p-[clamp(1.5rem,3vw,2.75rem)] lg:rounded-panel ${className}`
+          : `rounded-card bg-ground p-[clamp(1.5rem,3vw,2.75rem)] text-ink lg:rounded-panel ${className}`
+      }
+    >
       <AnimatePresence mode="wait" initial={false}>
         {status === "ok" ? (
           <motion.div
@@ -121,7 +128,7 @@ export default function ContactForm({ className = "" }) {
 
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="block text-[0.9375rem] font-semibold">
+                <label htmlFor="name" className="block text-sm font-semibold">
                   {c.nameLabel}
                 </label>
                 <input
@@ -140,7 +147,7 @@ export default function ContactForm({ className = "" }) {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-[0.9375rem] font-semibold">
+                <label htmlFor="email" className="block text-sm font-semibold">
                   {c.emailLabel}
                 </label>
                 <input
@@ -160,7 +167,7 @@ export default function ContactForm({ className = "" }) {
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-[0.9375rem] font-semibold">
+              <label htmlFor="message" className="block text-sm font-semibold">
                 {c.messageLabel}
               </label>
               <textarea
@@ -181,7 +188,7 @@ export default function ContactForm({ className = "" }) {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="btn btn-primary btn-large max-sm:w-full"
+                className="btn btn-primary btn-large mt-1 w-full"
               >
                 {status === "sending" ? c.sending : c.submit}
               </button>
