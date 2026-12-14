@@ -1000,6 +1000,423 @@ h3 {
   }
 }
 
+/* Waarom BlueStar: kop links, intro rechts, drie bone kaarten met elk een
+   klein gebouwd bewijsje onderin (geen iconen). Radius 24px zoals de
+   prijskaarten; de bewijsjes zijn wit op bone, indigo als enige accent. */
+.why-head {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.why-head .lead {
+  max-width: 30rem;
+}
+
+@media (min-width: 1024px) {
+  .why-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .why-head .lead {
+    justify-self: end;
+  }
+}
+
+.why-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Tablet: elke kaart liggend, tekst links en het bewijsje rechts. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .why-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .why-card__visual {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    padding-top: 0;
+    min-height: 8.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.why-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.5rem, 2.4vw, 1.875rem);
+  border-radius: 24px;
+  background: var(--color-bone);
+}
+
+.why-card__title {
+  font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.4375rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.why-card__text {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+}
+
+/* Het bewijsje staat onderin, in alle kaarten op dezelfde hoogte. */
+.why-card__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9.5rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+/* De bewijsjes houden hun eigen maat, ook in een brede kaart. */
+.why-plan,
+.why-days {
+  max-width: 16.5rem;
+}
+
+/* 1. Planning: een liniaal van acht weken, ontwerp en bouw, en de merkpijl
+   die bij de livegang uitkomt. */
+.why-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  width: 100%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Acht weken als tikjes boven de strook. */
+.why-plan__weeks {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  height: 0.625rem;
+  margin-bottom: 0.625rem;
+  border-right: 1px solid var(--color-line-strong);
+}
+
+.why-plan__weeks i {
+  border-left: 1px solid var(--color-line-strong);
+}
+
+.why-plan__design,
+.why-plan__build {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.why-plan__design {
+  border-radius: 999px 0 0 999px;
+  background: var(--color-ground);
+  color: var(--color-brand);
+}
+
+.why-plan__build {
+  --tip: 1rem;
+  padding-right: calc(var(--tip) + 0.5rem);
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+}
+
+.why-plan__launch {
+  grid-column: 2;
+  justify-self: end;
+  margin-top: 0.625rem;
+  color: var(--color-brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 2. Scorering in de stijl van de dienstenpagina (.art-score), groter. */
+.why-score {
+  display: grid;
+  justify-items: center;
+  width: 7rem;
+}
+
+.why-score svg {
+  grid-area: 1 / 1;
+  width: 7rem;
+  height: 7rem;
+  rotate: -90deg;
+}
+
+.why-score circle {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.why-score__track {
+  stroke: var(--color-ground);
+}
+
+.why-score__ring {
+  stroke: var(--color-brand);
+  stroke-linecap: round;
+  stroke-dasharray: 90 100; /* streefscore 90+ */
+}
+
+.why-score__num,
+.why-score__cap {
+  grid-area: 1 / 1;
+}
+
+.why-score__num {
+  align-self: center;
+  margin-top: -0.75rem;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.why-score__cap {
+  align-self: center;
+  margin-top: 2rem;
+  font-size: 0.6875rem;
+  color: var(--color-ink-soft);
+}
+
+/* 3. Dertig dagen vanaf de livegang: de eerste dag in indigo. */
+.why-days {
+  width: 100%;
+}
+
+.why-days__grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.why-days__grid i {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--color-on-dark-soft);
+}
+
+.why-days__grid i.is-launch {
+  background: var(--color-brand);
+}
+
+.why-days__legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.why-days__legend span:first-child {
+  color: var(--color-brand);
+}
+
+/* Tot de container vrij van de rand staat schuift de kop iets in, zodat de
+   vaste WhatsApp-tab links niet over tekst valt. De kaarten hebben genoeg
+   binnenruimte van zichzelf. */
+@media (max-width: 1279px) {
+  .why-head {
+    padding-left: 1rem;
+  }
+}
+
+/* De enige beweging: de ring vult tot 90 als de kaarten in beeld komen. */
+@media (prefers-reduced-motion: no-preference) {
+  .why-cards[data-reveal] .why-score__ring {
+    transition: stroke-dashoffset 1100ms var(--ease-out) 200ms;
+  }
+
+  .why-cards[data-reveal="ready"] .why-score__ring {
+    stroke-dashoffset: 90;
+  }
+}
+
+/* Diensten op de homepage: één witte kaart. Het nachtvlak (bouwen) eindigt
+   in de merkpijl die de livegang markeert; daarachter wat doorloopt. Op smalle schermen wijst de pijl naar beneden. */
+.home-svc__head {
+  position: relative;
+  max-width: 36rem;
+}
+
+.home-svc__head .accent {
+  color: var(--color-accent-soft);
+}
+
+.home-svc__list--build {
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.home-svc {
+  --svc-tip: clamp(2.25rem, 4.5vw, 4.5rem);
+  --svc-pad: clamp(1.75rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Eén witte kaart, met dezelfde hoek en schaduw als de prijskaarten. */
+  border-radius: 24px;
+  overflow: clip;
+  background: var(--color-ground);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-svc__list {
+  display: grid;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.home-svc__night {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--svc-tip));
+  padding: var(--svc-pad) var(--svc-pad) calc(var(--svc-pad) + var(--svc-tip));
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--svc-tip)), 50% 100%, 0 calc(100% - var(--svc-tip)));
+}
+
+.home-svc__night .home-svc__list {
+  position: relative;
+}
+
+.home-svc__day {
+  padding: calc(var(--svc-pad) + var(--svc-tip)) var(--svc-pad) var(--svc-pad);
+  color: var(--color-ink);
+}
+
+.home-svc__item {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-svc__title {
+  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms ease;
+}
+
+.home-svc__desc {
+  max-width: 30rem;
+  color: var(--color-ink-soft);
+}
+
+.home-svc__night .home-svc__desc {
+  color: var(--color-on-brand-soft);
+}
+
+.home-svc__term {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.home-svc__night .home-svc__term {
+  color: var(--color-accent-soft);
+}
+
+.home-svc__item:hover .home-svc__title {
+  text-decoration-color: var(--color-brand);
+}
+
+.home-svc__night .home-svc__item:hover .home-svc__title {
+  text-decoration-color: var(--color-accent);
+}
+
+.home-svc__item:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.home-svc__night .home-svc__item:focus-visible {
+  outline-color: var(--color-accent-soft);
+}
+
+.home-svc__all {
+  display: inline-block;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.home-svc__all:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Breed: nacht links, dag rechts, de pijl wijst naar rechts. */
+@media (min-width: 900px) {
+  .home-svc {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
+  }
+
+  .home-svc__night {
+    margin-bottom: 0;
+    margin-right: calc(-1 * var(--svc-tip));
+    padding: var(--svc-pad) calc(var(--svc-pad) + var(--svc-tip)) var(--svc-pad) var(--svc-pad);
+    clip-path: polygon(0 0, calc(100% - var(--svc-tip)) 0, 100% 50%, calc(100% - var(--svc-tip)) 100%, 0 100%);
+  }
+
+  .home-svc__day {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--svc-pad) var(--svc-pad) var(--svc-pad) calc(var(--svc-pad) + var(--svc-tip));
+  }
+
+}
+
+/* Pas met genoeg breedte staan de twee bouwdiensten naast elkaar, anders
+   breekt "Web-applicatie" op het streepje. */
+@media (min-width: 1200px) {
+  .home-svc__list--build {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  /* Titel, zin en doorlooptijd lopen in beide kolommen op dezelfde lijn. */
+  .home-svc__list--build > li,
+  .home-svc__list--build .home-svc__item {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+
+  .home-svc__list--build .home-svc__term {
+    align-self: start;
+  }
+}
+
 /* Blogartikel: terug-link en meta-regel op de nachtlucht. */
 .blog-back {
   font-weight: 600;
@@ -2783,7 +3200,7 @@ textarea.field {
 
 @media (min-width: 1024px) {
   .story-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 13fr) minmax(0, 11fr);
     align-items: center;
   }
 

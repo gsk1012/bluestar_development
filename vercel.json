@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/portfolio/gsk-portfolio", "destination": "/portfolio", "permanent": true },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.bluestardevelopment.nl" }],

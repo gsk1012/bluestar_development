@@ -5,11 +5,9 @@ import Heading from "./Heading";
 /**
  * Vier stappen naast elkaar. Als de rij in beeld komt tekenen de terracotta
  * bovenlijnen zich één voor één, van links naar rechts: de volgorde van het
- * traject, in beweging gezet.
- *
- * @param {boolean} [numbered] - nummer boven elke stap; uit op /diensten
+ * traject, in beweging gezet. Geen nummers: de <ol> leest de volgorde al voor.
  */
-export default function Process({ numbered = true }) {
+export default function Process() {
   const { t } = useLanguage();
   const pr = t.process;
   const panelRef = useRef(null);
@@ -56,13 +54,7 @@ export default function Process({ numbered = true }) {
                 style={{ "--i": i }}
                 className="step-line absolute inset-x-0 top-0 h-[3px] bg-accent"
               />
-              {/* De <ol> leest de volgorde al voor; het nummer is voor het oog. */}
-              {numbered && (
-                <p aria-hidden="true" className="tabular text-[0.9375rem] font-semibold text-ink-soft">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-              )}
-              <h3 className={`${numbered ? "mt-2" : ""} text-xl text-brand`}>{step.title}</h3>
+              <h3 className="text-xl text-brand">{step.title}</h3>
               <p className="mt-2 text-ink-soft">{step.description}</p>
             </li>
           ))}

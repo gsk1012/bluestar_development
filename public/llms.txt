@@ -43,7 +43,7 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 
 ## Overige pagina's
 
-- [Portfolio](https://bluestardevelopment.nl/portfolio): opgeleverde websites, met per project een case ([Prince Schilder](https://bluestardevelopment.nl/portfolio/prince-schilder), [GSK Portfolio](https://bluestardevelopment.nl/portfolio/gsk-portfolio)).
+- [Portfolio](https://bluestardevelopment.nl/portfolio): opgeleverde websites, met per project een case ([Prince Schilder](https://bluestardevelopment.nl/portfolio/prince-schilder)).
 - [Over ons](https://bluestardevelopment.nl/over-ons): uitgangspunten, werkwijze en techniek.
 - [Contact](https://bluestardevelopment.nl/contact): e-mail, telefoon en contactformulier; reactie binnen 24 uur.
 - [Privacybeleid](https://bluestardevelopment.nl/privacybeleid), [Algemene voorwaarden](https://bluestardevelopment.nl/algemene-voorwaarden), [Disclaimer](https://bluestardevelopment.nl/disclaimer).
@@ -91,7 +91,6 @@ Neem contact op voor een vrijblijvende offerte: info@bluestardevelopment.nl
 ## Voorbeeldprojecten
 
 - [Prince Schilder](https://prince-schilder.vercel.app/) — Bedrijfswebsite voor een schildersbedrijf in Amsterdam met contactformulier en Google Maps.
-- [GSK Portfolio](https://gurpreetsingh-gsk.vercel.app/) — Moderne portfolio-website met donker futuristisch thema en scroll-animaties.
 
 ## Blog
 

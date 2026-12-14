@@ -32,7 +32,7 @@ const en = {
   services: {
     heading: ["Everything for your ", "online presence"],
     subheading:
-      "A good website is more than a nice design. It has to load fast, be found on Google and get visitors to do what you want: call, email or request a quote. That's why we handle everything under one roof, from design and build to hosting and maintenance. You have one point of contact and nothing to worry about.",
+      "A website that loads fast, gets found and makes visitors call or email. From design to hosting and maintenance, with one point of contact.",
     termLabel: "Turnaround",
     readMore: "Read more",
     all: "See all services",
@@ -61,21 +61,30 @@ const en = {
   },
   why: {
     heading: ["Why ", "BlueStar", "?"],
-    body:
-      "Having a website built often feels like a gamble: what will it cost, how long will it take and who is actually working on it? With us you agree up front what you get and when, with one point of contact from first sketch to well after launch.",
-    imageAlt: "Homepage of Prince Schilder, a business website built by BlueStar Development.",
-    imageCaption: "Prince Schilder: its own design, no template.",
-    facts: [
-      { value: "4–8 weeks", label: "until your custom site is live" },
-      { value: "30 days", label: "free support after launch" },
-      { value: "90+", label: "Lighthouse target score on custom sites" },
-      { value: "1", label: "dedicated point of contact" },
-    ],
+    body: "Having a website built often feels like a gamble. With us you agree up front what you get and when.",
+    cards: {
+      time: {
+        title: "Live in 4–8 weeks",
+        text: "That is how long it takes until your custom site is live.",
+        phases: ["Design", "Build", "Launch"],
+      },
+      score: {
+        title: "Target score 90+",
+        text: "On custom sites we aim for 90+ in Lighthouse, Google's speed test.",
+        cap: "Lighthouse",
+      },
+      support: {
+        title: "30 days of free support",
+        text: "After launch we help you out for free for the first 30 days.",
+        start: "Launch",
+        end: "30 days",
+      },
+    },
   },
   pricing: {
     heading: ["Clear prices, ", "known up front"],
     subheading:
-      "The cost depends on what you need. If you want to get online quickly and simply, a basic website starts at €495. A custom website and custom software are priced after a short conversation about your needs, so you never pay for something you won't use. No hidden costs: you know exactly where you stand in advance.",
+      "A basic website starts at €495. Custom work is priced after a short conversation, so you only pay for what you use. No hidden costs.",
     from: "from",
     termLabel: "Turnaround",
     intentMessage: "I'd like a quote for",
@@ -167,17 +176,6 @@ const en = {
           "Quote request form",
           "Services & work overview",
           "Animated stats & testimonial",
-        ],
-      },
-      {
-        title: "GSK Portfolio",
-        kind: "Portfolio",
-        description: "A sleek, modern portfolio site to showcase work and skills.",
-        highlights: [
-          "Dark futuristic theme",
-          "Live GitHub activity",
-          "Smooth scroll animations",
-          "Responsive on all screen sizes",
         ],
       },
     ],

@@ -81,7 +81,7 @@ export default function DienstenPage() {
         <Catalog page={page} services={services} />
         <Chooser chooser={page.chooser} services={services} />
         <Always always={page.always} />
-        <Process numbered={false} />
+        <Process />
         <Contact />
       </main>
       <Footer />

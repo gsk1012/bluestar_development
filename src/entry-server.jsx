@@ -13,7 +13,6 @@ import Pricing from './components/Pricing'
 import Process from './components/Process'
 import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
-import BlogPreview from './components/BlogPreview'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Blog from './pages/Blog'
@@ -42,8 +41,7 @@ function HomePage() {
         <Process />
         <Testimonials />
         <FAQ />
-        <BlogPreview />
-        <Contact above="bone" />
+        <Contact />
       </main>
       <Footer />
     </>

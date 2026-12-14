@@ -17,18 +17,4 @@ export const projects = [
       "Geanimeerde stats & testimonial",
     ],
   },
-  {
-    slug: "gsk-portfolio",
-    title: "GSK Portfolio",
-    description: "Strakke, moderne portfolio-website om werk en vaardigheden te presenteren.",
-    url: "https://gurpreetsingh-gsk.vercel.app/",
-    image: "/work/gsk-portfolio.webp",
-    scrollImage: "/work/gsk-portfolio-full.webp",
-    highlights: [
-      "Donker futuristisch thema",
-      "Live GitHub-activiteit",
-      "Soepele scroll-animaties",
-      "Responsief op alle schermformaten",
-    ],
-  },
 ];

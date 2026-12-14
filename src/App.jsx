@@ -13,7 +13,6 @@ const Pricing      = lazy(() => import("./components/Pricing"));
 const Process      = lazy(() => import("./components/Process"));
 const Testimonials = lazy(() => import("./components/Testimonials"));
 const FAQ          = lazy(() => import("./components/FAQ"));
-const BlogPreview  = lazy(() => import("./components/BlogPreview"));
 const Contact      = lazy(() => import("./components/Contact"));
 const Footer       = lazy(() => import("./components/Footer"));
 const Blog         = lazy(() => import("./pages/Blog"));
@@ -192,8 +191,7 @@ function HomePage() {
           <Process />
           <Testimonials />
           <FAQ />
-          <BlogPreview />
-          <Contact above="bone" />
+          <Contact />
         </Suspense>
       </main>
       <Suspense>

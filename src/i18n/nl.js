@@ -35,7 +35,7 @@ const nl = {
   services: {
     heading: ["Alles voor je ", "online aanwezigheid"],
     subheading:
-      "Een goede website is meer dan een mooi ontwerp. Hij moet snel laden, gevonden worden in Google en bezoekers laten doen wat jij wilt: bellen, mailen of een offerte aanvragen. Daarom regelen we alles onder één dak, van ontwerp en bouw tot hosting en onderhoud. Jij hebt één aanspreekpunt en hoeft je nergens zorgen over te maken.",
+      "Een website die snel laadt, gevonden wordt en bezoekers laat bellen of mailen. Van ontwerp tot hosting en onderhoud, met één aanspreekpunt.",
     termLabel: "Doorlooptijd",
     readMore: "Lees meer",
     all: "Bekijk alle diensten",
@@ -64,21 +64,30 @@ const nl = {
   },
   why: {
     heading: ["Waarom ", "BlueStar", "?"],
-    body:
-      "Een website laten maken voelt vaak als een gok: wat kost het, hoe lang duurt het en wie werkt er eigenlijk aan? Bij ons spreek je vooraf af wat je krijgt en wanneer, en heb je één aanspreekpunt van de eerste schets tot ver na de livegang.",
-    imageAlt: "Homepage van Prince Schilder, een bedrijfswebsite die BlueStar Development bouwde.",
-    imageCaption: "Prince Schilder: eigen ontwerp, geen template.",
-    facts: [
-      { value: "4–8 weken", label: "tot je site op maat live staat" },
-      { value: "30 dagen", label: "gratis support na lancering" },
-      { value: "90+", label: "Lighthouse-streefscore bij maatwerk" },
-      { value: "1", label: "vast aanspreekpunt" },
-    ],
+    body: "Een website laten maken voelt vaak als een gok. Bij ons spreek je vooraf af wat je krijgt en wanneer.",
+    cards: {
+      time: {
+        title: "Live in 4–8 weken",
+        text: "Zo lang duurt het tot je site op maat live staat.",
+        phases: ["Ontwerp", "Bouw", "Livegang"],
+      },
+      score: {
+        title: "Streefscore 90+",
+        text: "Bij maatwerk mikken we op 90+ in Lighthouse, de snelheidstest van Google.",
+        cap: "Lighthouse",
+      },
+      support: {
+        title: "30 dagen gratis support",
+        text: "Na de lancering helpen we je de eerste 30 dagen gratis verder.",
+        start: "Livegang",
+        end: "30 dagen",
+      },
+    },
   },
   pricing: {
     heading: ["Heldere prijzen, ", "vooraf bekend"],
     subheading:
-      "De kosten hangen af van wat je nodig hebt. Wil je snel en eenvoudig online, dan begint een basiswebsite bij €495. Een website op maat en maatwerk software prijzen we na een kort gesprek over je wensen, zodat je nooit betaalt voor iets wat je niet gebruikt. Geen verborgen kosten: je weet vooraf precies waar je aan toe bent.",
+      "Een basiswebsite begint bij €495. Maatwerk prijzen we na een kort gesprek, zodat je alleen betaalt voor wat je gebruikt. Geen verborgen kosten.",
     from: "vanaf",
     termLabel: "Doorlooptijd",
     intentMessage: "Ik wil graag een offerte voor",
@@ -171,18 +180,6 @@ const nl = {
           "Offerte-aanvraagformulier",
           "Diensten- en werkenoverzicht",
           "Geanimeerde stats & testimonial",
-        ],
-      },
-      {
-        title: "GSK Portfolio",
-        kind: "Portfolio",
-        description:
-          "Strakke, moderne portfolio-website om werk en vaardigheden te presenteren.",
-        highlights: [
-          "Donker futuristisch thema",
-          "Live GitHub-activiteit",
-          "Soepele scroll-animaties",
-          "Responsief op alle schermformaten",
         ],
       },
     ],

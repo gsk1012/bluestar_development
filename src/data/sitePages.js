@@ -534,61 +534,6 @@ const caseData = [
       ],
     },
   },
-  {
-    slug: "gsk-portfolio",
-    updatedAt: "2026-11-05",
-    project: projects[1],
-    nl: {
-      breadcrumb: "GSK Portfolio",
-      metaTitle: "Case: portfolio-website GSK Portfolio | BlueStar",
-      metaDescription:
-        "Hoe BlueStar een strakke, moderne portfolio-website bouwde met een donker futuristisch thema, live GitHub-activiteit en soepele scroll-animaties.",
-      kind: "Portfolio",
-      client: "Persoonlijke portfolio-website",
-      heading: ["", "GSK Portfolio", ": een portfolio met een eigen gezicht"],
-      lead:
-        "Een strakke, moderne portfolio-website om werk en vaardigheden te presenteren, met een donker, futuristisch thema en live activiteit van GitHub.",
-      sections: [
-        {
-          heading: "Het doel",
-          body: `Een portfolio moet in een paar seconden laten zien wie je bent en wat je kunt. Deze site doet dat met een uitgesproken donker ontwerp en echte, actuele activiteit, in plaats van alleen een lijst met vaardigheden.`,
-        },
-        {
-          heading: "Wat we bouwden",
-          body: `- **Donker futuristisch thema**: een uitgesproken ontwerp dat meteen opvalt\n- **Live GitHub-activiteit**: actueel werk, direct uit GitHub\n- **Soepele scroll-animaties**: de pagina komt tot leven tijdens het scrollen\n- **Responsief**: werkt op elk schermformaat`,
-        },
-        {
-          heading: "Hoe de site is gebouwd",
-          body: `Ook deze site heeft een eigen ontwerp in plaats van een template en is gebouwd op snelheid en toegankelijkheid. Benieuwd wat dat voor jouw bedrijf kan betekenen? Lees meer over [website laten maken](/website-laten-maken).`,
-        },
-      ],
-    },
-    en: {
-      breadcrumb: "GSK Portfolio",
-      metaTitle: "Case: GSK Portfolio website | BlueStar",
-      metaDescription:
-        "How BlueStar Development built a sleek, modern portfolio website with a dark futuristic theme, live GitHub activity and smooth scroll animations.",
-      kind: "Portfolio",
-      client: "Personal portfolio website",
-      heading: ["", "GSK Portfolio", ": a portfolio with its own face"],
-      lead:
-        "A sleek, modern portfolio website to present work and skills, with a dark, futuristic theme and live activity from GitHub.",
-      sections: [
-        {
-          heading: "The goal",
-          body: `A portfolio has to show who you are and what you can do within a few seconds. This site does that with an outspoken dark design and real, current activity, instead of just a list of skills.`,
-        },
-        {
-          heading: "What we built",
-          body: `- **Dark futuristic theme**: an outspoken design that stands out straight away\n- **Live GitHub activity**: current work, straight from GitHub\n- **Smooth scroll animations**: the page comes to life as you scroll\n- **Responsive**: works on every screen size`,
-        },
-        {
-          heading: "How the site is built",
-          body: `This site also has a design of its own instead of a template and is built for speed and accessibility. Curious what that could mean for your business? Read more about [a custom website](/website-laten-maken).`,
-        },
-      ],
-    },
-  },
 ];
 
 export const CASE_SLUGS = caseData.map((c) => c.slug);

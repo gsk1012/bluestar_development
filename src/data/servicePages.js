@@ -889,10 +889,7 @@ const pageData = [
     slug: "prijzen",
     updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "pricing",
-    blocks: ["pricing", "sections", "faq", "related"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["wat-kost-een-website-per-jaar", "website-laten-maken-of-zelf-bouwen", "website-laten-maken-zzp"],
-    sectionIcons: ["compare", "calculator", "sliders", "cycle", "scales"],
+    blocks: ["pricing", "faq"],
     nl: {
       breadcrumb: "Prijzen",
       metaTitle: "Wat kost een website laten maken? | BlueStar",
@@ -900,7 +897,7 @@ const pageData = [
         "Wat kost een website laten maken? Basiswebsite vanaf €495, op maat in overleg, onderhoud vanaf €49 per maand. Webapplicaties op aanvraag. Excl. btw.",
       heading: ["Wat kost een ", "website laten maken", "?"],
       lead:
-        "Een website laten maken kan een paar honderd euro kosten, maar ook tienduizenden. Het verschil zit in wat er gebouwd wordt en wat er in de prijs zit. Bij ons weet je vooraf waar je aan toe bent: een basiswebsite begint bij €495, onderhoud bij €49 per maand, en voor een website op maat of een webapplicatie krijg je een offerte op maat.",
+        "Bij ons weet je vooraf waar je aan toe bent: een basiswebsite vanaf €495, onderhoud vanaf €49 per maand, en voor een website op maat of webapplicatie een offerte op maat.",
       intent: "Ik wil graag een offerte.",
       secondary: { label: "Bekijk wat je krijgt", href: "/website-laten-maken" },
       panel: {
@@ -913,28 +910,7 @@ const pageData = [
         lead:
           "Een basiswebsite om snel online te zijn, een website op maat voor bedrijven die meer willen, en maatwerk software. Bij elk pakket weet je vooraf wat je krijgt en wat het kost.",
       },
-      sections: [
-        {
-          heading: "Basiswebsite of website op maat?",
-          body: `Het verschil zit in wat je website moet doen. Wil je vooral online te vinden zijn met je gegevens, dan volstaat een basiswebsite. Moet je site klanten binnenhalen, dan kies je een website op maat.\n\n| | Basiswebsite | Website op maat |\n|---|---|---|\n| Prijs | Vanaf €495, eenmalig | In overleg, offerte op maat |\n| Pagina's | Eén pagina (one-pager) | Zoveel als je nodig hebt |\n| Ontwerp | Eenvoudig, in je huisstijl | Uniek ontwerp rond jouw merk |\n| Vindbaar in Google | Niet geoptimaliseerd | Geoptimaliseerd voor zoekmachines |\n| Support na lancering | Niet inbegrepen | 30 dagen inbegrepen |\n| Doorlooptijd | Kort traject | 4 tot 8 weken |`,
-        },
-        {
-          heading: "Wat kost een website gemiddeld?",
-          body: `Wat je betaalt, hangt vooral af van wie de site bouwt. Ruwe indicaties van gangbare prijzen in Nederland, exclusief btw:\n\n| Aanbieder | Eenmalig | Past bij |\n|---|---|---|\n| Websitebouwer, zelf bouwen | Geen bouwkosten, wel een abonnement van ongeveer €10 tot €35 per maand | Een eenvoudige site, als je zelf tijd hebt |\n| Freelancer met een template | Ongeveer €500 tot €2.500 | Een eenvoudige site met een paar pagina's |\n| Webbureau, maatwerk | Ongeveer €3.000 tot €15.000 of meer | Een site met eigen ontwerp, meer pagina's en functies |\n\nBij ons begint een basiswebsite bij €495. Voor een website op maat krijg je na een kort gesprek een offerte. Naast de bouw betaal je doorlopende kosten voor domein, hosting en onderhoud. Die staan op een rij in [wat kost een website per jaar](/blog/wat-kost-een-website-per-jaar).`,
-        },
-        {
-          heading: "Wat bepaalt de prijs van een website?",
-          body: `De prijs van een website hangt vooral af van vier dingen:\n\n- **Omvang**: een site met vijf pagina's vraagt minder werk dan een site met twintig.\n- **Functies**: een tweede taal, een blog of animaties op maat komen erbij.\n- **Inhoud**: zijn de teksten en beelden klaar, of moeten ze nog gemaakt worden?\n- **Ontwerp**: een eenvoudig ontwerp is goedkoper, maar een eigen ontwerp maakt je site herkenbaar. Bij een website op maat ontwerpen we alles rond jouw merk.\n\nIn het eerste gesprek lopen we deze punten samen door. Daarna krijg je een voorstel met een duidelijke prijs.`,
-        },
-        {
-          heading: "Eenmalige en doorlopende kosten",
-          body: `Bij een website betaal je twee soorten kosten. De bouw is eenmalig: ontwerp, ontwikkeling en lancering. Daarna zijn er doorlopende kosten om de site online, veilig en actueel te houden.\n\nBij ons is hosting met SSL en dagelijkse back-ups altijd inbegrepen. Voor [onderhoud en support](/website-onderhoud) kies je zelf: vanaf €49 per maand houden we de software up-to-date, installeren we beveiligingspatches en helpen we je bij technische vragen.`,
-        },
-        {
-          heading: "Waarom de goedkoopste website vaak duurder uitvalt",
-          body: `Een website van een paar honderd euro op basis van een standaardtemplate lijkt aantrekkelijk. Maar zo'n site laadt vaak traag, scoort matig in Google en lijkt op die van concurrenten. Dan betaal je alsnog: in gemiste aanvragen, of met een nieuwe website een paar jaar later.\n\nDaarom is onze basiswebsite eerlijk over wat hij is: een nette one-pager om snel online te zijn. Moet je site klanten opleveren, dan kies je een website op maat, met een eigen ontwerp, groene scores in Lighthouse als doel, toegankelijkheid volgens WCAG AA en 30 dagen support na de lancering. Hoe we dat doen, lees je bij [website laten maken](/website-laten-maken).`,
-        },
-      ],
+      sections: [],
       faq: {
         heading: ["Vragen over ", "prijzen"],
         items: [
@@ -977,7 +953,7 @@ const pageData = [
         "What does a website cost? A basic website from €495, custom by arrangement, maintenance from €49 per month, web apps on request. Excl. VAT.",
       heading: ["What does a ", "website", " cost?"],
       lead:
-        "A website can cost a few hundred euros, but also tens of thousands. The difference lies in what gets built and what the price includes. With us you know where you stand in advance: a basic website starts at €495, maintenance at €49 per month, and for a custom website or a web application you get a custom quote.",
+        "With us you know where you stand in advance: a basic website from €495, maintenance from €49 per month, and a custom quote for a custom website or web application.",
       intent: "I would like a quote.",
       secondary: { label: "See what you get", href: "/website-laten-maken" },
       panel: {
@@ -990,28 +966,7 @@ const pageData = [
         lead:
           "A basic website to get online quickly, a custom website for businesses that want more, and custom software. With every package you know in advance what you get and what it costs.",
       },
-      sections: [
-        {
-          heading: "Basic website or custom website?",
-          body: `The difference lies in what your website needs to do. If you mainly want to be findable online with your details, a basic website is enough. If your site needs to bring in customers, choose a custom website.\n\n| | Basic website | Custom website |\n|---|---|---|\n| Price | From €495, one-off | By arrangement, custom quote |\n| Pages | One page (one-pager) | As many as you need |\n| Design | Simple, in your brand style | Unique design around your brand |\n| Findable in Google | Not optimised | Search engine optimised |\n| Support after launch | Not included | 30 days included |\n| Turnaround | Short project | 4 to 8 weeks |`,
-        },
-        {
-          heading: "What does a website cost on average?",
-          body: `What you pay mainly depends on who builds the site. Rough indications of common prices in the Netherlands, excluding VAT:\n\n| Provider | One-off | Suits |\n|---|---|---|\n| Website builder, build it yourself | No build costs, but a subscription of roughly €10 to €35 per month | A simple site, if you have time yourself |\n| Freelancer with a template | Roughly €500 to €2,500 | A simple site with a few pages |\n| Web agency, custom | Roughly €3,000 to €15,000 or more | A site with its own design, more pages and features |\n\nWith us a basic website starts at €495. For a custom website you get a quote after a short call. On top of the build you pay recurring costs for domain, hosting and maintenance. They're listed in [what a website costs per year](/blog/wat-kost-een-website-per-jaar).`,
-        },
-        {
-          heading: "What determines the price of a website?",
-          body: `The price of a website mainly depends on four things:\n\n- **Scope**: a site with five pages takes less work than one with twenty.\n- **Features**: a second language, a blog or custom animations come on top.\n- **Content**: are the copy and images ready, or do they still need to be made?\n- **Design**: a simple design is cheaper, but a design of your own makes your site recognisable. With a custom website we design everything around your brand.\n\nIn the first conversation we go through these points together. You then get a proposal with a clear price.`,
-        },
-        {
-          heading: "One-off and ongoing costs",
-          body: `A website comes with two kinds of costs. The build is one-off: design, development and launch. After that there are ongoing costs to keep the site online, secure and up to date.\n\nWith us, hosting with SSL and daily backups is always included. For [maintenance and support](/website-onderhoud) the choice is yours: from €49 per month we keep the software up to date, install security patches and help with technical questions.`,
-        },
-        {
-          heading: "Why the cheapest website often costs more",
-          body: `A website of a few hundred euros based on a standard template looks attractive. But such a site often loads slowly, ranks poorly in Google and looks like your competitors'. You end up paying anyway: in missed enquiries, or with a new website a few years later.\n\nThat's why our basic website is honest about what it is: a tidy one-pager to get online quickly. If your site needs to bring in customers, choose a custom website, with a design of your own, green Lighthouse scores as a goal, WCAG AA accessibility and 30 days of support after launch. Read how we do that on [custom website design](/website-laten-maken).`,
-        },
-      ],
+      sections: [],
       faq: {
         heading: ["Questions about ", "pricing"],
         items: [
