@@ -404,7 +404,7 @@ const pageData = [
       secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
       panel: {
         price: { from: false, value: "Op aanvraag", unit: "offerte op maat" },
-        facts: ["Offerte op maat", "Gebouwd rond jouw werkproces", "Werkt op computer, tablet en telefoon", "Hosting en onderhoud mogelijk"],
+        facts: ["Gebouwd rond jouw werkproces", "Werkt op computer, tablet en telefoon", "Hosting en onderhoud mogelijk"],
       },
       card: { title: "Web-applicatie", desc: "Maatwerk software in de browser, van klantportaal tot dashboard." },
       included: {
@@ -513,7 +513,7 @@ const pageData = [
       secondary: { label: "View pricing", href: "/prijzen" },
       panel: {
         price: { from: false, value: "On request", unit: "custom quote" },
-        facts: ["Tailored quote", "Built around your workflow", "Works on computer, tablet and phone", "Hosting and maintenance available"],
+        facts: ["Built around your workflow", "Works on computer, tablet and phone", "Hosting and maintenance available"],
       },
       card: { title: "Web application", desc: "Custom software in the browser, from client portal to dashboard." },
       included: {
