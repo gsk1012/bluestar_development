@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@phosphor-icons/react";
 import { getLocalizedPosts } from "../data/posts";
-import Heading from "../components/Heading";
+import PageIntro from "../components/PageIntro";
 import BlogCover from "../components/BlogCover";
 import { useLanguage } from "../i18n/LanguageContext";
 import Navbar from "../components/Navbar";
@@ -98,14 +98,10 @@ export default function Blog() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ground pt-[var(--header-height)]">
+      <main className="min-h-screen bg-ground">
+        <PageIntro current="Blog" heading={b.pageHeading} lead={b.pageSubheading} />
         <div className="wrap section">
-          <div className="max-w-2xl">
-            <Heading as="h1" parts={b.pageHeading} className="text-[clamp(2.5rem,1.6rem+3vw,4rem)]" />
-            <p className="lead mt-4">{b.pageSubheading}</p>
-          </div>
-
-          <div role="group" aria-label={b.filterLabel} className="mt-10 flex flex-wrap gap-2">
+          <div role="group" aria-label={b.filterLabel} className="flex flex-wrap gap-2">
             <button type="button" aria-pressed={active === null} onClick={() => setCategory(null)} className={pill(active === null)}>
               {b.filterAll}
               <span className="opacity-70">{posts.length}</span>

@@ -901,6 +901,186 @@ h3 {
 }
 
 
+/* ── Nachtlucht-kop van de subpagina's (PageIntro) ──────────────────────── */
+/*
+ * Dezelfde sterrenhemel als de homepage, rustig en zonder beweging. De donkere
+ * achtergrondkleur laat Navbar (isDarkAt) de balk wit maken; de sluier houdt
+ * de tekst op AA-contrast. De merkpijl onderaan is uit de band geknipt.
+ */
+.sky-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--color-sky-night);
+  color: var(--color-on-brand);
+}
+
+.sky-intro--arrow {
+  --arrow-w: clamp(3.5rem, 12vw, 4.5rem);
+  --arrow-h: clamp(1.875rem, 6vw, 2.25rem);
+  z-index: 2;
+  padding-bottom: var(--arrow-h);
+  margin-bottom: calc(-1 * var(--arrow-h));
+  /* De merkpijl is uit de band zelf geknipt, zodat de lucht erin doorloopt. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--arrow-h)),
+    calc(50% + var(--arrow-w) / 2) calc(100% - var(--arrow-h)),
+    50% 100%,
+    calc(50% - var(--arrow-w) / 2) calc(100% - var(--arrow-h)),
+    0 calc(100% - var(--arrow-h))
+  );
+}
+
+/* De witte kaart rechts (aside, of het formulier op /contact) houdt de gewone tekstkleur. */
+.sky-intro aside,
+.sky-intro .contact-form-slot {
+  color: var(--color-ink);
+}
+
+/* Contactgegevens direct op de nachtlucht (/contact): wit, zonder kaart. */
+.contact-details__label,
+.contact-details__note {
+  color: var(--color-on-brand-soft);
+}
+
+.contact-details__link {
+  transition: color 150ms ease;
+}
+
+.contact-details__link:hover {
+  color: var(--color-accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.contact-details__link:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Het formulier op /contact blijft na de sprong vanuit de navigatie onder de balk. */
+.contact-form-slot {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.sky-intro__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.sky-intro__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, var(--color-photo-veil) 0%, transparent 35%),
+    linear-gradient(to right, var(--color-photo-veil) 0%, var(--color-photo-veil-mid) 55%, var(--color-photo-veil-soft) 100%);
+}
+
+.sky-intro__star {
+  position: absolute;
+  top: calc(var(--header-height) + clamp(1rem, 4vw, 2.5rem));
+  right: clamp(1.5rem, 10vw, 12rem);
+  width: clamp(1.125rem, 2vw, 1.75rem);
+  color: var(--color-on-brand);
+}
+
+/* Op een smal scherm botst de ster met een lang kruimelpad. */
+@media (max-width: 640px) {
+  .sky-intro__star {
+    display: none;
+  }
+}
+
+/* Blogartikel: terug-link en meta-regel op de nachtlucht. */
+.blog-back {
+  font-weight: 600;
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.blog-back:hover {
+  text-decoration-thickness: 2px;
+}
+
+.blog-meta {
+  color: var(--color-on-brand-soft);
+}
+
+.blog-meta__category {
+  color: var(--color-accent-soft);
+}
+
+.blog-meta__author {
+  color: var(--color-on-brand);
+}
+
+.blog-back:focus-visible,
+.blog-meta__author:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+}
+
+.sky-intro__crumbs {
+  color: var(--color-on-brand-soft);
+}
+
+.sky-intro__crumbs a:hover {
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.sky-intro__current {
+  color: var(--color-on-brand);
+}
+
+.sky-intro__title .accent {
+  color: var(--color-accent-soft);
+}
+
+.sky-intro .sky-intro__lead {
+  color: var(--color-on-brand-soft);
+}
+
+.sky-intro__updated {
+  color: var(--color-on-brand-soft);
+}
+
+/* Op de nachtlucht keert de primaire knop om, zoals op de homepage; de
+   tekstlink wordt wit. Alleen in de actierij: de witte kaart rechts (aside)
+   houdt zijn eigen kleuren. */
+.sky-intro__actions .btn-primary {
+  background: var(--color-on-brand);
+  color: var(--color-brand);
+}
+
+.sky-intro__actions .btn-primary:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent);
+}
+
+.sky-intro__actions .text-link {
+  color: var(--color-on-brand);
+}
+
+.sky-intro__crumbs a:focus-visible,
+.sky-intro__actions a:focus-visible {
+  outline: 2px solid var(--color-on-brand);
+  outline-offset: 3px;
+}
+
+
 /* ── Fotohero (lokale landingspagina's) ──────────────────────────────────── */
 
 /*
@@ -2717,10 +2897,35 @@ html.has-open-menu .message-tab {
   background: var(--color-ground);
   border-top: 1px solid var(--color-line);
   padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
 }
+
+/* De inhoud ligt boven het woordmerk. */
+.site-footer__card > .wrap {
+  position: relative;
+  z-index: 1;
+}
+/* Blogtitels in de footer: maximaal twee regels, zodat de kolom rustig blijft. */
+.footer-post {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 0;
+  padding-block: 0;
+  margin-block: 0.35rem;
+  line-height: 1.35;
+}
+
 .site-footer__wordmark {
-  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
-  /* Het woord vult de kaartbreedte; de onderkant valt weg achter de rand. */
+  /* Achtergrond: het woord ligt achter de onderste rij en valt deels weg
+     achter de onderrand, zodat de footer niet langer wordt. */
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  margin: 0;
+  /* Het woord vult de kaartbreedte. */
   font-size: 24.5cqi; /* "BlueStar" is ~3,83× zo breed als de korpsgrootte: zo vult het ~94% */
   font-weight: 700;
   line-height: 0.74;
@@ -2730,7 +2935,7 @@ html.has-open-menu .message-tab {
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  margin-bottom: -0.1em;
+  transform: translateY(0.12em);
 }
 
 /* ── Diensten: index naast de kop ─────────────────────────────────────────── */

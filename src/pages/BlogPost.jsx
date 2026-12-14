@@ -10,6 +10,8 @@ import Heading from "../components/Heading";
 import BlogCover from "../components/BlogCover";
 import Prose from "../components/Prose";
 
+const SKY_SRCSET = [960, 1600, 2560].map((w) => `/hero/sky-${w}.webp ${w}w`).join(", ");
+
 function Section({ heading, body }) {
   return (
     <div className="mt-10">
@@ -122,17 +124,32 @@ export default function BlogPost({ slug: slugProp }) {
     <>
       <Navbar />
       <main className="min-h-screen bg-ground">
-        <header className="bg-bone pt-[var(--header-height)]">
+        {/* Kop op de nachtlucht, net als de andere subpagina's (zie .sky-intro);
+            de artikeltekst eronder blijft licht om prettig te lezen. */}
+        <header className="sky-intro sky-intro--arrow pt-[var(--header-height)]">
+          <img
+            className="sky-intro__img"
+            src="/hero/sky-1600.webp"
+            srcSet={SKY_SRCSET}
+            sizes="100vw"
+            width="3200"
+            height="2133"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <span className="sky-intro__veil" aria-hidden="true" />
           <div className="mx-auto max-w-3xl px-[var(--gutter)] pb-14 pt-12 lg:pt-16">
-            <Link to="/blog" className="text-link inline-flex items-center gap-1.5 text-[0.9375rem]">
+            <Link to="/blog" className="blog-back inline-flex items-center gap-1.5 text-[0.9375rem]">
               <ArrowLeft size={15} weight="bold" />
               {b.back}
             </Link>
 
             <h1 className="mt-6 text-[clamp(2.25rem,1.5rem+2.4vw,3.5rem)] font-normal">{post.title}</h1>
 
-            <p className="mt-5 text-[0.9375rem] text-ink-soft">
-              <span className="font-semibold text-brand">{post.category}</span> ·{" "}
+            <p className="blog-meta mt-5 text-[0.9375rem]">
+              <span className="blog-meta__category font-semibold">{post.category}</span> ·{" "}
               <time dateTime={post.publishedAt}>
                 {new Date(post.publishedAt).toLocaleDateString(lang === "en" ? "en-GB" : "nl-NL", {
                   day: "numeric",
@@ -153,17 +170,16 @@ export default function BlogPost({ slug: slugProp }) {
                 </>
               )}{" "}
               · {post.readingTime} {b.readingTime} · {b.by}{" "}
-              <Link to="/over-ons" className="font-semibold text-ink underline-offset-4 hover:text-brand hover:underline">
+              <Link to="/over-ons" className="blog-meta__author font-semibold underline-offset-4 hover:underline">
                 Gurpreet Singh
               </Link>
             </p>
 
-            <p className="lead mt-6">{post.excerpt}</p>
+            <p className="lead sky-intro__lead mt-6">{post.excerpt}</p>
           </div>
         </header>
 
-        <div className="mx-auto max-w-3xl px-[var(--gutter)]">
-          <BlogCover post={post} className="-mt-6 aspect-[16/9] w-full rounded-card" />
+        <div className="mx-auto max-w-3xl px-[var(--gutter)] pt-10">
 
           {post.sections.map((section) => (
             <Section key={section.heading} heading={section.heading} body={section.body} />

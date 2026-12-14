@@ -340,6 +340,8 @@ const en = {
     services: "Services",
     navigation: "Navigation",
     contact: "Contact",
+    blog: "Blog",
+    allPosts: "All articles",
     copyright: "All rights reserved.",
     terms: "Terms and conditions",
     privacy: "Privacy policy",

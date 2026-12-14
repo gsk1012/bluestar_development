@@ -346,6 +346,8 @@ const nl = {
     navigation: "Navigatie",
     services: "Diensten",
     contact: "Contact",
+    blog: "Blog",
+    allPosts: "Alle artikelen",
     copyright: "Alle rechten voorbehouden.",
     terms: "Algemene voorwaarden",
     privacy: "Privacybeleid",
