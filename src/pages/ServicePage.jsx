@@ -88,8 +88,6 @@ function PageHeader({ page, ui }) {
       current={page.breadcrumb}
       heading={page.heading}
       lead={page.lead}
-      // Op de prijzenpagina geen zichtbare datum; updatedAt blijft voor sitemap en JSON-LD.
-      updated={page.slug === "prijzen" ? undefined : page.updatedAt}
       chevron
       actions={actions}
       aside={
