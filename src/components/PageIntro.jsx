@@ -7,7 +7,7 @@ const SKY_SRCSET = [960, 1600, 2560].map((w) => `/hero/sky-${w}.webp ${w}w`).joi
 
 /**
  * De kop van elke subpagina: de nachtlucht van de homepage (dezelfde foto, dus
- * al in de cache) met de BlueStar-ster, kruimelpad, h1 en inleiding, en onderaan
+ * al in de cache) met kruimelpad, h1 en inleiding, en onderaan
  * de merkpijl naar de eerste sectie (één keer per pagina). Geen beweging.
  *
  * @param {{label: string, href?: string}[]} crumbs - tussen Home en de huidige pagina
@@ -54,12 +54,6 @@ export default function PageIntro({
         decoding="async"
       />
       <span className="sky-intro__veil" aria-hidden="true" />
-      <svg className="sky-intro__star" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"
-        />
-      </svg>
 
       <div className="wrap relative pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(1.75rem,4vw,3rem)]">
         <nav aria-label={ui.breadcrumbLabel}>

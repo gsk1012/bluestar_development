@@ -17,11 +17,10 @@ const en = {
     langLabel: "Language",
   },
   hero: {
-    line1: "Websites that",
-    line2: "make your",
-    // See nl.js — fixed prefix plus one rotating word, full stop included.
-    line3prefix: "business ",
-    line3words: ["grow.", "stand out.", "sell."],
+    // See nl.js: two lines, the accent closes the second one.
+    titleLine1: "Websites that make your",
+    titleLine2: "business ",
+    titleAccent: "stand out.",
     sub1: "Looking for a website? Fast, findable websites and web applications built to order.",
     sub2: "Built around your brand and your customers, from first sketch to live site.",
     lead: "Fast, findable websites built to order, from first sketch to live site.",

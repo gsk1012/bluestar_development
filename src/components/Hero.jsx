@@ -2,9 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useReducedMotion } from "motion/react";
 import { useLanguage } from "../i18n/LanguageContext";
-import HeroWordRotator from "./HeroWordRotator";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -19,19 +17,21 @@ const CLOUD_SIZES = "(max-width: 640px) 96vw, min(42vw, 42rem)";
  * Het eerste scherm: boven de wolken, bij de sterren. Een diepblauwe
  * sterrenhemel met losse wolkenlagen ervoor, als een foto in lagen.
  *
- * De opening (GSAP-tijdlijn, één keer): de wolken liggen eerst dicht voor de
- * lucht en drijven naar links en rechts uit elkaar terwijl de lucht uitzoomt;
- * daarna komt de tekst op en verschijnt de ster. Daarna staat alles stil:
- * de wolken bewegen alleen als de bezoeker scrolt (ze schuiven verder open en
- * de wolkenbank zakt). Bij verminderde beweging staat alles meteen in de
- * eindstand.
+ * Eén ster valt op: rechtsboven staat een ster die helderder is dan de rest,
+ * blauwwit (de blue star uit de naam). De ster is decoratief (aria-hidden).
+ *
+ * De opening (GSAP-tijdlijn, één keer): het logo vliegt van het midden naar de
+ * navbar, de wolken liggen eerst dicht voor de lucht en drijven uit elkaar
+ * terwijl de lucht uitzoomt; daarna komt de tekst op en gloeit de ster aan.
+ * Daarna staat alles stil: de wolken bewegen alleen als de bezoeker scrolt (ze
+ * schuiven verder open en de wolkenbank zakt), en dan vervagt de tekst; de ster zelf blijft, net als de lucht. Bij verminderde beweging
+ * staat alles meteen in de eindstand.
  *
  * Zonder script staat alles gewoon in de eindstand. Het inline script in
  * index.html zet `hero-intro` op <html> zodat de voorgerenderde eindstand niet
- * eerst even zichtbaar is; na 4 s haalt het die klasse hoe dan ook weg.
+ * eerst even zichtbaar is; na 6 s haalt het die klasse hoe dan ook weg.
  */
 export default function Hero() {
-  const reduce = useReducedMotion();
   const { t } = useLanguage();
   const h = t.hero;
 
@@ -117,17 +117,18 @@ export default function Hero() {
               { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 },
               o + 1.1,
             )
+            // De ster gloeit rustig aan, zoals een ster die helderder wordt.
             .fromTo(
               ".home-hero__star",
-              { scale: 0.3, rotation: -90, autoAlpha: 0 },
+              { scale: 0.5, autoAlpha: 0 },
               {
                 scale: 1,
-                rotation: 0,
                 autoAlpha: 1,
-                duration: 0.9,
-                ease: "back.out(2)",
+                duration: 1.4,
+                ease: "power2.out",
+                clearProps: "transform,opacity,visibility",
               },
-              o + 1.9,
+              o + 1.6,
             );
 
           // Scrolt de bezoeker tijdens de opening (of zet de browser de
@@ -143,7 +144,9 @@ export default function Hero() {
           cleanup = () => window.removeEventListener("scroll", skip);
         }
 
-        // Bij scrollen: de wolken schuiven verder open, de bank zakt, de lucht blijft staan.
+        // Bij scrollen: de wolken schuiven verder open, de bank zakt, de lucht
+        // blijft staan. De tekst vervaagt; de ster hoort
+        // bij de lucht en blijft.
         gsap
           .timeline({
             scrollTrigger: {
@@ -233,15 +236,18 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* De ster in de lucht. Het anker is het midden van de ster. */}
+      <div className="home-hero__mark" aria-hidden="true">
+        <span className="home-hero__star" />
+      </div>
+
       <div className="home-hero__content wrap">
+        {/* Twee vaste regels; de spatie ertussen houdt de voorgelezen zin heel. */}
         <h1 id="hero-title" className="home-hero__title">
-          <span className="block">
-            {h.line1} {h.line2}
-          </span>
-          {/* De clip houdt het wisselende woord binnen zijn eigen regel. */}
-          <span className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
-            {h.line3prefix}
-            <HeroWordRotator words={h.line3words} reduce={reduce} />
+          <span className="home-hero__line">{h.titleLine1}</span>{" "}
+          <span className="home-hero__line">
+            {h.titleLine2}
+            <span className="accent">{h.titleAccent}</span>
           </span>
         </h1>
 
@@ -262,13 +268,6 @@ export default function Hero() {
           </a>
         </div>
       </div>
-
-      <svg className="home-hero__star" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="currentColor"
-          d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"
-        />
-      </svg>
     </section>
   );
 }

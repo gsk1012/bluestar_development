@@ -9,30 +9,31 @@ import PageIntro from "../components/PageIntro";
 import Laptop from "../components/Laptop";
 import Contact from "../components/Contact";
 
-const STAR_PATH =
-  "M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z";
-
 /**
- * Een potlood dat een lijn met één lus trekt, die eindigt in een ster: altijd
- * een eigen ontwerp. Dunne witte lijnen zoals de lamp op /blog en de
- * grachtenpanden op /diensten; de ster in perzik. Het potlood is getekend
+ * Een potlood dat een lijn met één lus trekt, die begint bij een browservenster:
+ * altijd een eigen ontwerp. Dunne witte lijnen zoals de lamp op /blog en de
+ * grachtenpanden op /diensten; de knop in het venster in perzik. Het potlood is getekend
  * langs de x-as met de punt in (0, 0) en daarna op zijn plek gedraaid.
  * Puur decoratief; alleen vanaf lg.
  */
-function PencilStar() {
+function PencilWindow() {
   return (
     <div className="pencil" aria-hidden="true">
       <svg viewBox="0 0 380 260" className="pencil__svg">
-        {/* De getekende lijn, van de ster naar de punt van het potlood */}
+        {/* De getekende lijn, van het venster naar de punt van het potlood */}
         <path
           className="pencil__stroke"
-          d="M82 74c40 40-14 92 52 104 66 12 62-70 22-62-40 8 10 100 100 86"
+          d="M82 90c40 30-14 76 52 88 66 12 62-70 22-62-40 8 10 100 100 86"
         />
 
-        {/* De ster met twee sprankels */}
-        <path d={STAR_PATH} transform="translate(54 36) scale(1.4)" className="pencil__star" />
-        <circle cx="108" cy="34" r="2" className="pencil__spark" />
-        <circle cx="40" cy="92" r="1.6" className="pencil__spark" />
+        {/* Het browservenster: balk, twee tekstregels en een knop */}
+        <g className="pencil__line">
+          <rect x="30" y="24" width="104" height="66" rx="6" />
+          <path d="M30 39h104" />
+          <path d="M38 31.5h.01M45 31.5h.01M52 31.5h.01" />
+          <path d="M42 52h60M42 62h42" className="pencil__faint" />
+          <rect x="42" y="71" width="30" height="10" rx="5" className="pencil__button" />
+        </g>
 
         {/* Het potlood */}
         <g transform="translate(256 202) rotate(-40)" className="pencil__line">
@@ -65,7 +66,7 @@ export default function PortfolioPage() {
           heading={page.heading}
           lead={page.lead}
           chevron
-          aside={<PencilStar />}
+          aside={<PencilWindow />}
           actions={
             <>
               <a href="#contact" className="btn btn-primary btn-large">

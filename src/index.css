@@ -1097,21 +1097,6 @@ h3 {
     linear-gradient(to right, var(--color-photo-veil) 0%, var(--color-photo-veil-mid) 55%, var(--color-photo-veil-soft) 100%);
 }
 
-.sky-intro__star {
-  position: absolute;
-  top: calc(var(--header-height) + clamp(1rem, 4vw, 2.5rem));
-  right: clamp(1.5rem, 10vw, 12rem);
-  width: clamp(1.125rem, 2vw, 1.75rem);
-  color: var(--color-on-brand);
-}
-
-/* Op een smal scherm botst de ster met een lang kruimelpad. */
-@media (max-width: 640px) {
-  .sky-intro__star {
-    display: none;
-  }
-}
-
 /* Waarom BlueStar: kop links, intro rechts, drie bone kaarten met elk een
    klein gebouwd bewijsje onderin (geen iconen). Radius 24px zoals de
    prijskaarten; de bewijsjes zijn wit op bone, indigo als enige accent. */
@@ -1611,7 +1596,7 @@ h3 {
   }
 }
 
-/* Werk: een potlood dat een lijn met een ster trekt, naast de kop. Alleen
+/* Werk: een potlood dat een lijn vanaf een browservenster trekt, naast de kop. Alleen
    vanaf lg. */
 .pencil {
   display: none;
@@ -1655,14 +1640,9 @@ h3 {
   fill: #fff;
 }
 
-.pencil__star {
+.pencil__button {
   fill: var(--color-accent-soft);
-  filter: drop-shadow(0 0 10px rgb(255 208 187 / 0.8));
-}
-
-.pencil__spark {
-  fill: var(--color-accent-soft);
-  opacity: 0.8;
+  stroke: none;
 }
 
 /* Blog: het hangende lampje naast de kop. Alleen vanaf lg; daaronder zou het
@@ -1993,6 +1973,10 @@ h3 {
  * mistrand onderin (AI-gegenereerd, ElevenLabs/Seedream). De opening en het
  * scrollen draait GSAP (Hero.jsx); deze CSS is de eindstand, die zonder
  * script en bij verminderde beweging gewoon zo blijft.
+ *
+ * Eén ster valt op: rechtsboven, in een strook lege lucht tussen de navbar en
+ * de kop, staat een heldere blauwwitte ster. De kop staat daaronder op de
+ * middenas, regular met één vette perzik nadruk, net als op de subpagina's.
  */
 .home-hero {
   position: relative;
@@ -2003,6 +1987,21 @@ h3 {
   overflow: clip;
   background-color: var(--color-sky-night);
   color: var(--color-on-brand);
+  /* De strook lucht boven de kop, met de ster erin: van de navbar tot het
+     midden van de ster (drop), en van de ster tot de kop (clear). De ster
+     staat op de rechterrand van de container, in balans met het logo links. */
+  --star-drop: clamp(5.5rem, 12.5svh, 7.5rem);
+  --star-clear: clamp(2.75rem, 16svh - 5.5rem, 6rem);
+  --sky-band: calc(var(--star-drop) + var(--star-clear));
+  --star-top: calc(var(--header-height) + var(--star-drop));
+  --star-right: max(var(--gutter), (100% - var(--container)) / 2);
+  /* De gloed rond de ster (doorsnede). */
+  --star-glow: 18rem;
+  /* De sluier achter de tekst: breedte, hoogte en het midden, gemeten vanaf
+     de bovenkant van de tekst. */
+  --veil-w: min(64vw, 50rem);
+  --veil-h: 17rem;
+  --veil-mid: 10.5rem;
 }
 
 .home-hero__layers {
@@ -2021,16 +2020,28 @@ h3 {
   object-position: 50% 70%;
 }
 
-/* Een sluier zodat de tekst in het midden rustig staat. */
+/* De sluier: bovenin wordt de nacht dieper (rustige grond voor navbar, ster en
+   label), en achter de tekst ligt een ovaal dat met de tekst meeschuift: het
+   midden rekent met dezelfde maten als de bovenkant van de tekst. Zo halen kop,
+   lead, label en de glazen knop overal minstens AA, ook op de lichtere lucht. */
 .home-hero__layers::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 60% 45% at 50% 42%,
-    var(--color-sky-veil),
-    transparent 70%
-  );
+  background:
+    linear-gradient(
+      to bottom,
+      var(--color-sky-veil) 0%,
+      var(--color-photo-veil-soft) 20%,
+      transparent 42%
+    ),
+    radial-gradient(
+      var(--veil-w) var(--veil-h) at 50%
+        calc(var(--header-height) + var(--sky-band) + var(--veil-mid)),
+      var(--color-photo-veil-mid) 0%,
+      var(--color-sky-veil) 60%,
+      transparent 100%
+    );
 }
 
 .home-hero__clouds-scroll {
@@ -2092,6 +2103,7 @@ h3 {
   background: linear-gradient(to bottom, transparent, var(--color-bone));
 }
 
+/* De tekst begint onder de strook lucht met de ster en staat op de middenas. */
 .home-hero__content {
   position: relative;
   z-index: 5;
@@ -2099,21 +2111,31 @@ h3 {
   flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding-top: var(--header-height);
-  padding-bottom: 22svh;
+  justify-content: flex-start;
+  padding-top: calc(var(--header-height) + var(--sky-band));
+  padding-bottom: clamp(7rem, 19svh, 12rem);
   text-align: center;
 }
 
+/* Regular, zoals de koppen op de subpagina's; alleen de nadruk is vet en perzik. */
 .home-hero__title {
-  font-size: clamp(2.75rem, 1.2rem + 4.4vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.75rem, 1.3rem + 3.9vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   overflow-wrap: break-word;
   min-width: 0;
   max-width: 100%;
+}
+
+/* Twee vaste regels; een smal scherm breekt de eerste netjes in tweeën. */
+.home-hero__line {
+  display: block;
   text-wrap: balance;
+}
+
+.home-hero__title .accent {
+  color: var(--color-accent-soft);
 }
 
 .home-hero__lead {
@@ -2139,28 +2161,86 @@ h3 {
   transition: none;
 }
 
-/* De ster: het merk, hoog in de nachtlucht. Verschijnt bij de opening en staat daarna stil. */
+/*
+ * De ster die opvalt. .home-hero__mark is een punt zonder afmeting: het midden
+ * van de ster, op de rechterrand van de container. De gloed hangt eromheen.
+ * Statisch; alleen de opening laat de gloed opkomen.
+ */
+.home-hero__mark {
+  position: absolute;
+  z-index: 4;
+  top: var(--star-top);
+  right: var(--star-right);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Een felle witte kern met een zachte blauwwitte gloed die snel afneemt, zoals
+   een heldere ster op een foto: geen rand, geen stralen. Eén verloop, zodat
+   hij als geheel kan opgloeien (GSAP schaalt hem bij de opening). */
 .home-hero__star {
   position: absolute;
-  top: calc(var(--header-height) + 2.5rem);
-  right: clamp(1.5rem, 13vw, 16rem);
-  z-index: 5;
-  width: clamp(1.5rem, 2.6vw, 2.5rem);
-  color: var(--color-on-brand);
+  top: calc(var(--star-glow) / -2);
+  left: calc(var(--star-glow) / -2);
+  width: var(--star-glow);
+  height: var(--star-glow);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(255 255 255) 0%,
+    rgb(255 255 255) 2.4%,
+    rgb(250 252 255 / 0.98) 3.2%,
+    rgb(236 244 255 / 0.92) 4.2%,
+    rgb(218 233 255 / 0.8) 5.6%,
+    rgb(198 219 255 / 0.62) 7.8%,
+    rgb(181 208 255 / 0.46) 10.8%,
+    rgb(166 198 255 / 0.32) 15%,
+    rgb(155 190 255 / 0.21) 21%,
+    rgb(146 184 255 / 0.13) 30%,
+    rgb(140 179 255 / 0.075) 42%,
+    rgb(136 176 255 / 0.035) 58%,
+    rgb(134 174 255 / 0.012) 78%,
+    rgb(134 174 255 / 0) 100%
+  );
 }
 
 /* Tot de GSAP-opening start: alleen de lucht (zie index.html). */
 .hero-intro .home-hero__content,
-.hero-intro .home-hero__star,
+.hero-intro .home-hero__mark,
 .hero-intro .home-hero__clouds-scroll,
 .hero-intro .home-hero__bank-scroll,
 .hero-intro .site-nav__bar > * {
   visibility: hidden;
 }
 
+/* Met het mobiele menu staat de ster iets van de rand, los van de menuknop. */
+@media (max-width: 1023px) {
+  .home-hero {
+    --star-right: calc(var(--gutter) + 0.5rem);
+  }
+}
+
+/* Een staande tablet is hoog: ster en tekst zakken samen wat verder, zodat er
+   onder de knoppen geen lege strook lucht overblijft. */
+@media (min-width: 641px) and (orientation: portrait) {
+  .home-hero {
+    --star-drop: clamp(5.5rem, 14svh, 9rem);
+    --star-clear: clamp(2.75rem, 10svh, 7rem);
+  }
+}
+
 @media (max-width: 640px) {
+  /* Kleiner: een kleinere gloed, een smallere strook lucht,
+     en een sluier die de gestapelde tekst en knoppen helemaal dekt. */
   .home-hero {
     min-height: 100svh;
+    --star-drop: clamp(3rem, 8svh, 4.5rem);
+    --star-clear: clamp(2.75rem, 6svh, 4rem);
+    --star-glow: 14rem;
+    --veil-w: 95vw;
+    --veil-h: 20rem;
+    --veil-mid: 11.5rem;
   }
 
   /* De ruimte schaalt mee met de zichtbare hoogte (svh): op een hoog scherm
@@ -2168,7 +2248,6 @@ h3 {
      genoeg lucht voor de wolken onderin. */
   .home-hero__content {
     justify-content: center;
-    padding-top: calc(var(--header-height) + clamp(2.5rem, 7svh, 4.5rem));
     padding-bottom: clamp(9rem, 32svh, 20rem);
   }
 
@@ -2190,12 +2269,6 @@ h3 {
 
   .home-hero__clouds-scroll--right {
     right: -36vw;
-  }
-
-  .home-hero__star {
-    top: calc(var(--header-height) + clamp(0.5rem, 2.5svh, 1.5rem));
-    right: 10%;
-    width: 1.25rem;
   }
 }
 
@@ -2621,25 +2694,6 @@ textarea.field {
   }
 }
 
-/* ── Typemachine-cursor in de herokop ────────────────────────────────────── */
-
-.typewriter-caret {
-  display: inline-block;
-  width: 0.06em;
-  height: 0.9em;
-  margin-left: 0.06em;
-  vertical-align: -0.08em;
-  background: currentColor;
-  animation: typewriter-blink 1s steps(1) 5;
-}
-
-@keyframes typewriter-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-
 /* ── Over ons: "Dit weet je vooraf" ─────────────────────────────────────── */
 /*
  * Een klein sterrenbeeld op de nachtlucht. Vanaf lg liggen de sterren op het
@@ -2683,7 +2737,7 @@ textarea.field {
   height: 1.5rem;
   margin-top: 0.125rem;
   color: #fff;
-  filter: drop-shadow(0 0 8px rgb(255 255 255 / 0.6));
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px rgb(140 179 255 / 0.9));
 }
 
 .constellation__star dd {

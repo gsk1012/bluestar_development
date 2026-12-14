@@ -17,13 +17,12 @@ const nl = {
     langLabel: "Taal",
   },
   hero: {
-    line1: "Websites die",
-    line2: "je bedrijf",
-    // Laatste regel = vast voorvoegsel plus één wisselend woord. De punt hoort
-    // bij elk woord: het is het laatste op de regel, dus een wissel mag de
-    // breedte veranderen zonder dat er iets anders verschuift.
-    line3prefix: "laten ",
-    line3words: ["groeien.", "opvallen.", "verkopen."],
+    // De kop staat op twee regels; titleAccent is de vette perzik nadruk aan
+    // het eind van de tweede. Voorgelezen als één zin.
+    titleLine1: "Websites die je bedrijf",
+    titleLine2: "laten ",
+    titleAccent: "opvallen.",
+    // Het label bij de heldere ster in de lucht (decoratief, niet voorgelezen).
     sub1: "Website laten maken? Snelle, vindbare websites en web-applicaties op maat.",
     sub2: "Gebouwd rond jouw merk en je klanten, van eerste schets tot live site.",
     // De ene zin onder de kop in de hero (sub1 + sub2 blijven voor de agent-markdown).

@@ -74,8 +74,6 @@ export default function AboutPage() {
  * lijnen lopen links van de tekst en stoppen net voor elke ster. Statisch; op
  * mobiel een rij onder elkaar, zonder lijnen.
  */
-const STAR_PATH =
-  "M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z";
 // Moet gelijk blijven aan de verhouding in .constellation__sky::before (index.css).
 const SKY_W = 440;
 const SKY_H = 340;
@@ -170,7 +168,7 @@ function Upfront({ upfront }) {
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
-                <path fill="currentColor" d={STAR_PATH} />
+                <circle cx="12" cy="12" r="5" fill="currentColor" />
               </svg>
               <dt className="sr-only">{row.q}</dt>
               <dd>
