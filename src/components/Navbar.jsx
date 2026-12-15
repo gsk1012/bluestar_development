@@ -100,7 +100,10 @@ function LangMenu({ lang, setLang, label, compact = false }) {
       ref={rootRef}
       className={`lang-menu${open ? " is-open" : ""}${compact ? " lang-menu--compact" : ""}`}
       onBlur={(e) => {
-        if (open && !rootRef.current?.contains(e.relatedTarget)) setOpen(false);
+        // Safari/iOS geeft knoppen bij een tik geen focus: relatedTarget is dan
+        // null en het menu sloot vóór de tik op een taal aankwam. Klik buiten
+        // het menu en Tab sluiten het al via pointerdown en onMenuKey.
+        if (open && e.relatedTarget && !rootRef.current?.contains(e.relatedTarget)) setOpen(false);
       }}
     >
       <button
