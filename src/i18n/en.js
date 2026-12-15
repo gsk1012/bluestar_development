@@ -300,12 +300,142 @@ const en = {
     cta: "Schedule a call",
     panelLabel: "Price indication",
     from: "from",
-    caseLabel: "From practice",
     caseVisit: "Visit the website",
     caseMore: "More work",
     relatedHeading: ["More ", "services"],
     readMore: "Read more",
     readAlso: "Read also",
+  },
+  // Voorbeeldsites in de telefoon op de branchepagina's (components/local/PhoneScene).
+  localPage: {
+    scrollHint: "Scroll to see more",
+    "painter": {"caption": "An example. Van Dam Schilders doesn't exist; the prices are made up.", "name": "Van Dam Schilders", "tagline": "Inside and outside, neatly painted.", "open": "Working in Noord and nearby", "book": "Request a quote", "prices": "What we do", "rows": [["Painting a room", "from €350"], ["Window frame and door", "from €85"], ["Stairwell", "from €600"], ["Exterior painting", "on request"], ["Wallpaper removal", "on request"]], "work": "Our work", "instagram": "More on Instagram", "visit": "Contact", "address": "Voorbeeldstraat 8", "hours": "Mon to Fri, 8:00 to 17:00", "leaving": "Tell us about the job", "leavingNote": "Type of work, town and a short description. That's all.", "open2": "Send"},
+    "salon": {
+      "caption": "An example. Salon Noord doesn't exist; the prices are made up.",
+      "name": "Salon Noord",
+      "tagline": "Cuts, colour and beards, around the corner.",
+      "open": "Open today until 18:00",
+      "book": "Book an appointment",
+      "prices": "Prices",
+      "rows": [
+        [
+          "Women's cut",
+          "from €38"
+        ],
+        [
+          "Men's cut",
+          "€27"
+        ],
+        [
+          "Colour",
+          "from €55"
+        ],
+        [
+          "Blow-dry",
+          "€22"
+        ],
+        [
+          "Beard trim",
+          "€15"
+        ]
+      ],
+      "work": "Our work",
+      "instagram": "More on Instagram",
+      "visit": "Visit us",
+      "address": "Voorbeeldstraat 8",
+      "hours": "Tue to Sat, 9:00 to 18:00",
+      "leaving": "To the booking system",
+      "leavingNote": "You pick a time in the system the salon already uses.",
+      "open2": "Open"
+    },
+    "restaurant": {
+      "caption": "An example. De Kade doesn't exist; the menu is made up.",
+      "name": "De Kade",
+      "tagline": "Seasonal cooking by the water.",
+      "open": "Kitchen open until 21:30",
+      "reserveShort": "Book",
+      "menu": "Menu",
+      "courses": [
+        {
+          "title": "Starters",
+          "dishes": [
+            {
+              "name": "Grilled mackerel, fennel",
+              "price": "€14",
+              "allergens": [
+                "fish"
+              ]
+            },
+            {
+              "name": "Beetroot, goat's cheese, walnut",
+              "price": "€12",
+              "allergens": [
+                "lactose",
+                "nuts"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Mains",
+          "dishes": [
+            {
+              "name": "Mushroom risotto",
+              "price": "€21",
+              "allergens": [
+                "lactose"
+              ]
+            },
+            {
+              "name": "Cod, leek, beurre blanc",
+              "price": "€26",
+              "allergens": [
+                "fish",
+                "lactose"
+              ]
+            },
+            {
+              "name": "Chicken, celeriac, jus",
+              "price": "€24",
+              "allergens": [
+                "celery"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dessert",
+          "dishes": [
+            {
+              "name": "Chocolate tart, hazelnut",
+              "price": "€9",
+              "allergens": [
+                "gluten",
+                "nuts",
+                "egg"
+              ]
+            }
+          ]
+        }
+      ],
+      "reserve": "Book a table",
+      "day": "Day",
+      "days": [
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "guests": "Guests",
+      "time": "Time",
+      "times": [
+        "18:00",
+        "19:30",
+        "20:30"
+      ],
+      "reserveButton": "Book a table",
+      "confirmed": "Table for 4 at 19:30",
+      "confirmedNote": "Friday. The confirmation is in your inbox."
+    }
   },
   pages: {
     portfolio: "Portfolio",
@@ -339,6 +469,8 @@ const en = {
     tagline: "Fast, findable websites and web applications built to order for entrepreneurs.",
     services: "Services",
     navigation: "Navigation",
+    areas: "Service area",
+    niches: "Industries",
     contact: "Contact",
     blog: "Blog",
     allPosts: "All articles",

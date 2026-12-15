@@ -38,6 +38,9 @@ import PageIntro from "../components/PageIntro";
 import PhotoHero from "../components/PhotoHero";
 import Prose from "../components/Prose";
 import usePageMeta from "../lib/usePageMeta";
+import RouteScene from "../components/local/RouteScene";
+import PhoneScene from "../components/local/PhoneScene";
+import PriceNote from "../components/local/PriceNote";
 
 const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance: Wrench, pricing: Tag };
 
@@ -46,7 +49,52 @@ const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance:
  * data/servicePages.js; `blocks` bepaalt welke secties een pagina krijgt en in
  * welke volgorde. De achtergronden wisselen vanzelf af (wit, bone, wit, …),
  * zodat elke pagina hetzelfde ritme heeft als de homepage.
+ *
+ * Lokale en branchepagina's (local: true) houden dezelfde kop, maar krijgen
+ * daaronder een gepinde scène op de nachtlucht (components/local): de route
+ * van Amsterdam naar de stad, of een voorbeeldsite op een telefoon. Daarna
+ * één prijszin, de FAQ en het contactblok.
  */
+
+/*
+ * Branchepagina's (kapper, restaurant) hebben geen foto maar een dunne
+ * witte lijntekening naast de kop, zoals de grachtenpanden en het lampje:
+ * een barbierspaal, een stolp en een verfroller. Alleen vanaf lg, geen beweging.
+ */
+function NicheArt({ kind }) {
+  return (
+    <div className="niche-art" aria-hidden="true">
+      {kind === "barberpole" ? (
+        <svg viewBox="0 0 200 320" className="niche-art__svg niche-art__svg--pole">
+          <circle className="niche-art__line" cx="100" cy="24" r="8" />
+          <path className="niche-art__line" d="M72 52C72 32 128 32 128 52M66 52H134" />
+          <path className="niche-art__line" d="M78 52V250M122 52V250" />
+          <path className="niche-art__faint" d="M78 90L122 66M78 166L122 142M78 242L122 218" />
+          <path className="niche-art__accent" d="M78 128L122 104M78 204L122 180" />
+          <path className="niche-art__line" d="M66 250H134M72 250C72 274 128 274 128 250" />
+          <path className="niche-art__line" d="M90 270V292M110 270V292M76 292H124" />
+        </svg>
+      ) : kind === "roller" ? (
+        <svg viewBox="0 0 220 300" className="niche-art__svg niche-art__svg--pole">
+          <rect className="niche-art__line" x="30" y="30" width="140" height="60" rx="14" />
+          <path className="niche-art__line" d="M170 60H194V130H104V166" />
+          <rect className="niche-art__line" x="90" y="166" width="28" height="96" rx="12" />
+          <path className="niche-art__faint" d="M48 48H152M48 72H122" />
+          <path className="niche-art__accent" d="M30 112H86M30 130H70" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 260 200" className="niche-art__svg niche-art__svg--cloche">
+          <circle className="niche-art__line" cx="130" cy="58" r="7" />
+          <path className="niche-art__line" d="M130 65V76" />
+          <path className="niche-art__line" d="M48 152C48 100 82 76 130 76S212 100 212 152" />
+          <path className="niche-art__faint" d="M72 134C75 116 87 104 104 98" />
+          <path className="niche-art__accent" d="M24 152H236" />
+          <path className="niche-art__faint" d="M52 164H208" />
+        </svg>
+      )}
+    </div>
+  );
+}
 
 function PageHeader({ page, ui }) {
   const price = page.panel.price;
@@ -90,7 +138,11 @@ function PageHeader({ page, ui }) {
       lead={page.lead}
       chevron
       actions={actions}
+      // Op branchepagina's loopt de kop door in de nachtlucht van de scène.
       aside={
+        page.heroArt ? (
+          <NicheArt kind={page.heroArt} />
+        ) : (
         <div className="price-sky">
           <h2 className="sky-panel__title">{ui.panelLabel}</h2>
           <p className="price-sky__amount">
@@ -104,6 +156,7 @@ function PageHeader({ page, ui }) {
             ))}
           </ul>
         </div>
+        )
       }
     />
   );
@@ -210,8 +263,7 @@ function CaseStudy({ ui, t }) {
       <div className="wrap grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
         <Laptop src={project.image} fullSrc={project.scrollImage} alt={`${t.portfolio.screenshotAlt} ${copy.title}`} />
         <div>
-          <p className="text-[0.9375rem] font-semibold text-accent-text">{ui.caseLabel}</p>
-          <h2 className="mt-3">
+          <h2>
             <span className="accent">{copy.title}</span>
           </h2>
           <p className="lead mt-4">{copy.description}</p>
@@ -324,7 +376,19 @@ export default function ServicePage({ slug: slugProp }) {
     process: () => <Process />,
     faq: () => <FAQ heading={page.faq.heading} items={page.faq.items} />,
     related: () => <Related page={page} lang={lang} ui={ui} />,
+    // Alleen lokale en branchepagina's (local: true).
+    scene: () =>
+      page.scene.startsWith("route-") ? (
+        <RouteScene key={page.slug} city={page.scene.slice(6)} story={page.story} photo={page.heroImage} />
+      ) : (
+        <PhoneScene key={page.slug} kind={page.scene} story={page.story} />
+      ),
+    price: () => <PriceNote price={page.price} />,
   };
+
+  // Wit en bone wisselen af. Uitzondering: zonder praktijkvoorbeeld volgt de FAQ
+  // direct op de stadssectie (bone) en staat hij op wit.
+  const isBone = (i) => i % 2 === 1 && !(page.blocks[i] === "faq" && page.scene?.startsWith("route-") && page.blocks[i - 1] === "scene");
 
   return (
     <>
@@ -334,11 +398,11 @@ export default function ServicePage({ slug: slugProp }) {
         {page.blocks.map((block, i) => (
           // De header is bone; daarna wisselen wit en bone af. De merkpijl
           // staat één keer per pagina, onder de header.
-          <div key={block} className={i % 2 === 1 ? "band" : ""}>
+          <div key={block} className={isBone(i) ? "band" : ""}>
             {render[block]()}
           </div>
         ))}
-        <Contact above={page.blocks.length % 2 === 0 ? "bone" : "white"} />
+        <Contact above={isBone(page.blocks.length - 1) ? "bone" : "white"} />
       </main>
       <Footer />
     </>

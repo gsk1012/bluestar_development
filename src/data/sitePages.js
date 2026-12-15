@@ -235,7 +235,7 @@ export const aboutPage = {
 // `services` volgt de volgorde van de pagina; `slug` verwijst naar de dienstpagina.
 export const servicesPage = {
   path: "/diensten",
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-15",
   nl: {
     breadcrumb: "Diensten",
     metaTitle: "Diensten: websites, webapplicaties en onderhoud | BlueStar",
@@ -263,6 +263,18 @@ export const servicesPage = {
         points: ["Eigen ontwerp, geen template", "Groene Lighthouse-scores (90+)", "Vindbaar in Google en toegankelijk (WCAG AA)", "30 dagen gratis support na de lancering"],
         term: "4 tot 8 weken",
         note: { text: "Alleen een eenvoudige one-pager nodig? Een basiswebsite kan vanaf €495.", link: "Bekijk de prijzen", href: "/prijzen" },
+        local: {
+          label: "Ook per stad en branche:",
+          links: [
+            { label: "Amsterdam", href: "/website-laten-maken-amsterdam" },
+            { label: "Utrecht", href: "/website-laten-maken-utrecht" },
+            { label: "Rotterdam", href: "/website-laten-maken-rotterdam" },
+            { label: "Den Haag", href: "/website-laten-maken-den-haag" },
+            { label: "kappers", href: "/website-laten-maken-kapper" },
+            { label: "restaurants", href: "/website-laten-maken-restaurant" },
+            { label: "schilders", href: "/website-laten-maken-schilder" },
+          ],
+        },
       },
       {
         id: "webapplicatie",
@@ -353,6 +365,18 @@ export const servicesPage = {
         points: ["Own design, no template", "Green Lighthouse scores (90+)", "Findable in Google and accessible (WCAG AA)", "30 days of free support after launch"],
         term: "4 to 8 weeks",
         note: { text: "Only need a simple one-pager? A basic website starts at €495.", link: "See pricing", href: "/prijzen" },
+        local: {
+          label: "Also by city and trade:",
+          links: [
+            { label: "Amsterdam", href: "/website-laten-maken-amsterdam" },
+            { label: "Utrecht", href: "/website-laten-maken-utrecht" },
+            { label: "Rotterdam", href: "/website-laten-maken-rotterdam" },
+            { label: "Den Haag", href: "/website-laten-maken-den-haag" },
+            { label: "hairdressers", href: "/website-laten-maken-kapper" },
+            { label: "restaurants", href: "/website-laten-maken-restaurant" },
+            { label: "painters", href: "/website-laten-maken-schilder" },
+          ],
+        },
       },
       {
         id: "webapplicatie",

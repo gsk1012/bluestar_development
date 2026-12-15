@@ -15,6 +15,12 @@
   "rewrites": [
     { "source": "/website-laten-maken", "destination": "/website-laten-maken/index.html" },
     { "source": "/website-laten-maken-amsterdam", "destination": "/website-laten-maken-amsterdam/index.html" },
+    { "source": "/website-laten-maken-utrecht", "destination": "/website-laten-maken-utrecht/index.html" },
+    { "source": "/website-laten-maken-rotterdam", "destination": "/website-laten-maken-rotterdam/index.html" },
+    { "source": "/website-laten-maken-den-haag", "destination": "/website-laten-maken-den-haag/index.html" },
+    { "source": "/website-laten-maken-schilder", "destination": "/website-laten-maken-schilder/index.html" },
+    { "source": "/website-laten-maken-kapper", "destination": "/website-laten-maken-kapper/index.html" },
+    { "source": "/website-laten-maken-restaurant", "destination": "/website-laten-maken-restaurant/index.html" },
     { "source": "/webapplicatie-laten-maken", "destination": "/webapplicatie-laten-maken/index.html" },
     { "source": "/klantportaal-laten-maken", "destination": "/klantportaal-laten-maken/index.html" },
     { "source": "/website-onderhoud", "destination": "/website-onderhoud/index.html" },

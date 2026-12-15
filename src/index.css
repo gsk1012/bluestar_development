@@ -56,6 +56,17 @@
   --radius-big: clamp(5rem, 12vw, 13.5rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Voor beweging die al in beeld is (een lijn die zich tekent). */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Lokale scènes: de lijnen op de nachtlucht en een zachte gloed onderin. */
+  --color-night-ink: rgb(255 255 255 / 0.88);
+  --color-night-faint: rgb(255 255 255 / 0.38);
+  --color-night-glow: rgb(64 56 245 / 0.32);
+  /* De verzonnen voorbeeldzaken in de telefoon: elk een eigen huiskleur. */
+  --color-ex-salon: #2a2533;
+  --color-ex-salon-soft: #6d5f7d;
+  --color-ex-kade: #1f3d38;
+  --color-ex-shadow: rgb(20 16 40 / 0.22);
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-gap: clamp(4.5rem, 9vw, 7.5rem);
@@ -979,7 +990,9 @@ h3 {
   color: var(--color-on-brand);
 }
 
-.sky-intro--arrow {
+/* De fotohero draagt dezelfde pijl als de nachtluchtkoppen. */
+.sky-intro--arrow,
+.photo-hero {
   --arrow-w: clamp(3.5rem, 12vw, 4.5rem);
   --arrow-h: clamp(1.875rem, 6vw, 2.25rem);
   z-index: 2;
@@ -1747,6 +1760,50 @@ h3 {
 
 .price-sky__facts li:first-child {
   border-top: 1px solid var(--color-on-brand-line);
+}
+
+/* Branchepagina's (kapper, restaurant): een dunne witte lijntekening naast de
+   kop, net als de grachtenpanden en het lampje. Alleen vanaf lg. */
+.niche-art {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .niche-art {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.niche-art__svg {
+  width: min(100%, 17rem);
+  height: auto;
+  overflow: visible;
+}
+
+.niche-art__svg--cloche {
+  width: min(100%, 22rem);
+}
+
+.niche-art__line,
+.niche-art__faint,
+.niche-art__accent {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.niche-art__line {
+  stroke: rgb(255 255 255 / 0.85);
+}
+
+.niche-art__faint {
+  stroke: rgb(255 255 255 / 0.4);
+}
+
+.niche-art__accent {
+  stroke: var(--color-accent-soft);
 }
 
 /* Case-pagina: de feiten direct op de nachtlucht, zonder kaart. Kleine
@@ -4673,3 +4730,899 @@ html.has-open-menu .message-tab {
 }
 
 .chooser__link:hover { text-decoration-thickness: 2px; }
+
+/* ── Lokale en branchepagina's: de scènes onder de kop (components/local) ── */
+/*
+ * Twee gepinde scènes op dezelfde nachtlucht als de kop. De route (steden):
+ * een witte lijn van Amsterdam naar de stad, haltes in perzik zodra ze actief
+ * zijn. De site in actie (branches): een in lijnen getekende telefoon met een
+ * voorbeeldsite. Zonder script of met verminderde beweging staat alles in de
+ * eindstand; pas `.is-live` (gezet door GSAP) dimt wat nog moet komen.
+ */
+.demo {
+  position: relative;
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+.demo__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  overflow: clip;
+  padding-top: calc(var(--header-height) + 0.5rem);
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+.demo__inner {
+  position: relative;
+}
+
+.demo__title .accent {
+  color: var(--color-brand);
+}
+
+/* De route: een foto van de stad links, de zinnen rechts. */
+.route {
+  position: relative;
+  overflow: clip;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  padding-block: var(--section-gap);
+}
+
+.route__inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.route__intro {
+  margin-top: 1.5rem;
+  color: var(--color-ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.route__tip {
+  margin-top: 2rem;
+}
+
+.route__tip h3 {
+  color: var(--color-brand);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.route__tip p {
+  margin-top: 0.625rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.route__photo {
+  width: calc(100% + var(--gutter));
+  max-width: none;
+  height: 19rem;
+  margin-left: calc(-1 * var(--gutter));
+  object-fit: cover;
+  /* Alleen rechts afgerond: links loopt de foto het scherm uit. */
+  border-radius: 0 1.25rem 1.25rem 0;
+}
+
+/* Desktop: de foto loopt vanaf het midden door tot de linkerrand van het scherm. */
+@media (min-width: 48rem) {
+  .route__inner > div {
+    width: calc(50% - 4rem);
+    margin-left: auto;
+    align-self: center;
+  }
+
+  .route__photo {
+    position: absolute;
+    top: var(--route-top);
+    left: 0;
+    width: 50%;
+    /* De foto loopt mee met de tekst: nooit korter dan de kolom ernaast. */
+    height: calc(100% - var(--route-top) - var(--route-bottom));
+    margin: 0;
+  }
+}
+
+/* De volgende sectie heeft zelf al ruimte boven; niet dubbel. */
+.route {
+  /* De hero steekt met zijn pijl in deze sectie: die hoogte telt erbij. */
+  --route-top: calc(var(--section-gap) + 2.25rem);
+  --route-bottom: 0px;
+  padding-top: var(--route-top);
+  padding-bottom: var(--route-bottom);
+}
+
+@media (min-width: 48rem) {
+  .route {
+    display: flex;
+    align-items: center;
+    min-height: calc(36rem + var(--route-top) + var(--route-bottom));
+    padding-top: var(--route-top);
+  }
+
+  .route__inner {
+    width: 100%;
+  }
+}
+
+/* Volgt er een wit vlak, dan houdt de bone sectie zelf ruimte onderaan. */
+div:has(+ div:not(.band)) > .route {
+  --route-bottom: var(--section-gap);
+}
+
+/* ── De site in actie ── */
+.demo__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.demo__text {
+  display: contents;
+}
+
+.demo__title {
+  order: -1;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  text-align: center;
+  color: var(--color-ink);
+}
+
+.demo__phone {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.demo__caption {
+  margin-top: 0.75rem;
+  max-width: 30ch;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.demo__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.demo.is-live .demo__lines {
+  display: grid;
+  min-height: 2.7em;
+}
+
+.demo.is-live .demo__line {
+  grid-area: 1 / 1;
+  justify-self: center;
+  max-width: 24ch;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(0.4em);
+  /* Weg gaat snel, zodat twee regels nooit over elkaar heen te lezen zijn. */
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.demo.is-live .demo__line.is-now {
+  opacity: 1;
+  transform: none;
+  transition: opacity 260ms ease 140ms, transform 420ms var(--ease-out) 140ms;
+}
+
+@media (min-width: 48rem) {
+  .demo__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .demo__text {
+    display: block;
+  }
+
+  .demo__title {
+    text-align: left;
+  }
+
+  .demo__lines {
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+    font-size: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-align: left;
+  }
+
+  .demo.is-live .demo__lines {
+    min-height: 3.5em;
+  }
+
+  .demo.is-live .demo__line {
+    justify-self: start;
+    max-width: 15ch;
+  }
+}
+
+/* Zolang de scène vaststaat: onderin de hint dat scrollen haar afspeelt.
+   Zonder animatie valt er niets af te spelen, dan blijft hij weg. */
+.demo__hint {
+  display: none;
+}
+
+.demo.is-live .demo__hint {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.demo__hint svg {
+  animation: demo-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes demo-hint {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Bij de laatste zin is er niets meer te zien. */
+.demo.is-live .demo__stage:has(.demo__line:last-child.is-now) .demo__hint {
+  opacity: 0;
+}
+
+.demo.is-live .demo__stage {
+  padding-bottom: 2.75rem;
+}
+
+/* De kop: elk deel op een eigen regel; useFitTitle past de maat aan de breedte aan. */
+.demo .demo__title [data-line] {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.demo .demo__title.is-fitted [data-line] {
+  max-width: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .demo .demo__title [data-line] {
+    margin-inline: 0;
+  }
+}
+
+/* Op mobiel heeft de kop de volle breedte nodig om te meten. */
+@media (max-width: 63.99rem) {
+  .demo__title {
+    align-self: stretch;
+    justify-self: stretch;
+  }
+}
+
+/* De telefoon: alleen lijnen, het scherm erin is de voorbeeldsite. */
+/* Vaste maten, zodat de voorbeeldsite precies past: het scherm is 224 of
+   280 px breed en de site erin een gewone mobiele viewport van 360 px,
+   met --ex-scale verkleind (224/360 en 252/360). */
+.phone {
+  --ex-scale: 0.6222;
+  position: relative;
+  width: 240px;
+  aspect-ratio: 300 / 620;
+}
+
+@media (min-width: 48rem) {
+  .phone {
+    --ex-scale: 0.7;
+    width: 270px;
+  }
+}
+
+/* Desktop: kop links, de telefoon in het midden, de vier zinnen rechts. */
+@media (min-width: 64rem) {
+  .demo__inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    justify-items: stretch;
+    column-gap: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .demo__text {
+    display: contents;
+  }
+
+  .demo__title {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left;
+    /* Zo groot dat elk deel van de kop op één regel past: twee gelijke regels. */
+    font-size: clamp(2rem, 2.9vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .demo__title .accent {
+    display: block;
+  }
+
+  .demo__phone {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .demo__lines,
+  .demo.is-live .demo__lines {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 3.5vh, 2.25rem);
+    min-height: 0;
+    margin: 0;
+    font-size: clamp(1.0625rem, 0.6rem + 0.7vw, 1.3125rem);
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-align: left;
+  }
+
+  .demo__line,
+  .demo.is-live .demo__line {
+    justify-self: start;
+    max-width: 30ch;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--color-line-strong);
+    text-wrap: pretty;
+    opacity: 1;
+    transform: none;
+  }
+
+  .demo.is-live .demo__line {
+    color: var(--color-ink-soft);
+    transition: color 260ms ease, border-color 260ms ease;
+  }
+
+  .demo.is-live .demo__line.is-now {
+    border-color: var(--color-brand);
+    color: var(--color-ink);
+    transition: color 260ms ease, border-color 260ms ease;
+  }
+}
+
+/* De telefoon volgt de schermhoogte: iets groter als er ruimte is, kleiner op lage schermen. */
+@media (min-width: 64rem) and (min-height: 50rem) {
+  .phone {
+    --ex-scale: 0.747;
+    width: 288px;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 60rem) {
+  .phone {
+    --ex-scale: 0.83;
+    width: 320px;
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 49.99rem) {
+  .phone {
+    --ex-scale: 0.6222;
+    width: 240px;
+  }
+}
+
+/* Smalle desktops: de kop blijft vrij van het WhatsApp-lipje links. */
+@media (min-width: 64rem) and (max-width: 84rem) {
+  /* Alleen de kop schuift op, anders staat de telefoon uit het midden. */
+  .demo__title {
+    padding-left: 1.75rem;
+  }
+}
+
+/* Lage telefoonschermen: kleiner, zodat kop, telefoon en zin samen passen. */
+@media (max-width: 47.99rem) and (max-height: 50rem) {
+  .phone {
+    --ex-scale: 0.5185;
+    width: 200px;
+  }
+}
+
+@media (max-width: 47.99rem) and (max-height: 46rem) {
+  .phone {
+    --ex-scale: 0.4407;
+    width: 170px;
+  }
+}
+
+.phone__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.phone__ink {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.phone__ink--faint {
+  stroke: var(--color-line-strong);
+}
+
+.phone__screen {
+  position: absolute;
+  inset: 1.613% 3.333%;
+  overflow: hidden;
+  border-radius: 12% / 5.8%;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-line), var(--shadow-lift);
+}
+
+.ex-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 771px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.4;
+  transform: scale(var(--ex-scale));
+  transform-origin: 0 0;
+}
+
+/* De voorbeeldsite. Maten in cqw, zodat hij met de telefoon meeschaalt. */
+.phone__page {
+  position: relative;
+  padding-bottom: 86px;
+  will-change: transform;
+}
+
+.ex-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 43px 22px 14px;
+}
+
+.ex-bar__name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ex-burger {
+  width: 22px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 6px 0 currentColor;
+  transform: translateY(-3px);
+}
+
+.ex-bar__cta {
+  padding: 0.25em 0.85em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.ex-hero {
+  margin: 0 14px;
+  padding: 72px 18px 18px;
+  border-radius: 14px;
+  color: var(--color-on-brand);
+  background: var(--color-ex-salon);
+}
+
+/* De schilder gebruikt de opbouw van de salon in een eigen kleur. */
+.ex--painter {
+  --color-ex-salon: #1f3a4d;
+  --color-ex-salon-soft: #4f7d96;
+}
+
+.ex-hero--salon {
+  background:
+    radial-gradient(circle at 80% 18%, var(--color-ex-salon-soft), transparent 55%),
+    var(--color-ex-salon);
+}
+
+.ex-hero--kade {
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--color-ex-kade)),
+    repeating-linear-gradient(to bottom, transparent 0 25px, rgb(255 255 255 / 0.06) 25px 27px),
+    var(--color-ex-kade);
+}
+
+.ex-hero__title {
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.ex-hero__meta {
+  margin-top: 0.6em;
+  font-size: 0.85em;
+  color: var(--color-on-brand-soft);
+}
+
+.ex-sec {
+  padding: 29px 22px 0;
+}
+
+.ex-h {
+  margin-bottom: 0.4em;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.ex-rows li,
+.ex-dishes li {
+  padding: 0.55em 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ex-rows li,
+.ex-dishes__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.ex-rows__price {
+  flex-shrink: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ex-tile {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  background: var(--color-ex-salon);
+}
+
+.ex-tile path {
+  fill: none;
+  stroke: var(--color-night-ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ex-tile--1 { background: var(--color-accent-soft); }
+.ex-tile--2 { background: var(--color-bone); }
+.ex-tile--3 { background: var(--color-ex-salon-soft); }
+.ex-tile--4 { background: var(--color-accent); }
+.ex-tile--5 { background: var(--color-ink-soft); }
+
+.ex-tile--1 path,
+.ex-tile--2 path {
+  stroke: var(--color-ex-salon);
+}
+
+.ex-more,
+.ex-small {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.ex-more {
+  margin-top: 0.8em;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.ex-small {
+  margin-top: 0.3em;
+  font-size: 0.85em;
+  color: var(--color-ink-soft);
+}
+
+.ex-dock {
+  position: absolute;
+  inset: auto 18px 18px;
+}
+
+.ex-btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.85em 1em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-on-brand);
+  background: var(--color-ex-salon);
+  box-shadow: 0 8px 20px -10px var(--color-ex-shadow);
+}
+
+.ex-btn--accent {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.ex-ripple {
+  position: absolute;
+  left: 15%;
+  top: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  margin-top: -35%;
+  border-radius: 50%;
+  background: var(--color-on-brand);
+  opacity: 0;
+}
+
+.ex-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  visibility: hidden;
+  padding: 11px 22px 29px;
+  border-radius: 22px 22px 0 0;
+  background: var(--color-ground);
+  box-shadow: 0 -12px 30px var(--color-ex-shadow);
+}
+
+.ex-sheet__grip {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 18px;
+  border-radius: 4px;
+  background: var(--color-line-strong);
+}
+
+.ex-sheet__title {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.ex-sheet__go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  margin-top: 1.1em;
+  padding: 0.75em 1em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-on-brand);
+  background: var(--color-ex-salon);
+}
+
+/* Restaurant: kaart, reserveren en de bevestiging. */
+.ex--restaurant .ex-btn,
+.ex--restaurant .ex-chip__on {
+  background: var(--color-ex-kade);
+  color: var(--color-on-brand);
+}
+
+.ex-course__title {
+  margin-top: 0.9em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.ex-tags {
+  display: flex;
+  gap: 0.3em;
+  margin-top: 0.3em;
+}
+
+.ex-tag {
+  padding: 0.05em 0.55em;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 0.72em;
+  color: var(--color-ink-soft);
+}
+
+.ex-label {
+  margin: 0.9em 0 0.35em;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.ex-chips {
+  display: flex;
+  gap: 7px;
+}
+
+.ex-chip {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 0.5em 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-chip__on {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ex-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+}
+
+.ex-stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.ex-stepper__window {
+  height: 1.4em;
+  overflow: hidden;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ex-stepper__roll {
+  display: flex;
+  flex-direction: column;
+}
+
+.ex-stepper__roll span {
+  height: 1.4em;
+  line-height: 1.4em;
+  text-align: center;
+}
+
+.ex-book__go {
+  margin-top: 1.2em;
+}
+
+.ex-done {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  text-align: center;
+  color: var(--color-on-brand);
+  background: var(--color-ex-kade);
+}
+
+.ex-done__check {
+  width: 79px;
+  height: auto;
+}
+
+.ex-done__check * {
+  fill: none;
+  stroke: var(--color-accent-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ex-done__title {
+  margin-top: 0.8em;
+  font-size: 1.4em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ex-done .ex-small {
+  justify-content: center;
+  color: var(--color-on-brand-soft);
+}
+
+/* ── Wat het kost: één zin ── */
+.price-note {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.price-note__text {
+  max-width: none;
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+div:has(> .route) + .band .price-note__links {
+  max-width: none;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.price-note__text {
+  max-width: 34ch;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+  color: var(--color-ink);
+}
+
+.price-note__text strong {
+  font-weight: 600;
+}
+
+/* Rustig: bedragen en links in de tekstkleur, alleen de onderstreping wijst de links aan. */
+.price-note .text-link {
+  color: var(--color-ink);
+}
+
+.price-note .text-link:hover {
+  color: var(--color-brand);
+}
+
+.price-note__text .text-link {
+  font-weight: 400;
+}
+
+.price-note__links {
+  margin-top: 1.5rem;
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route__dot,
+  .route__ring,
+  .route__step,
+  .demo__line {
+    transition: none;
+  }
+}

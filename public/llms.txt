@@ -36,6 +36,12 @@ Full agent instructions: [/agents.md](https://bluestardevelopment.nl/agents.md)
 - [Diensten](https://bluestardevelopment.nl/diensten): overzicht van alle diensten met prijzen en doorlooptijden, plus een keuzehulp.
 - [Website laten maken](https://bluestardevelopment.nl/website-laten-maken): website op maat, prijs in overleg, meestal binnen 4 tot 8 weken live. Een eenvoudige basiswebsite (one-pager) kan vanaf €495 (excl. btw).
 - [Website laten maken in Amsterdam](https://bluestardevelopment.nl/website-laten-maken-amsterdam): website op maat bij een webbureau dat gevestigd is in Amsterdam, met persoonlijk contact; voor ondernemers in de stad en de rest van Nederland.
+- [Website laten maken in Utrecht](https://bluestardevelopment.nl/website-laten-maken-utrecht): website op maat voor Utrechtse ondernemers; BlueStar zit in Amsterdam en werkt op afstand, gesprek online of in Amsterdam.
+- [Website laten maken in Rotterdam](https://bluestardevelopment.nl/website-laten-maken-rotterdam): website op maat voor Rotterdamse vakbedrijven en dienstverleners; werkt op afstand vanuit Amsterdam.
+- [Website laten maken in Den Haag](https://bluestardevelopment.nl/website-laten-maken-den-haag): website op maat voor Haagse ondernemers en praktijken, gebouwd op afstand vanuit Amsterdam
+- [Website laten maken voor kappers](https://bluestardevelopment.nl/website-laten-maken-kapper): kapperswebsite met prijslijst, openingstijden, werk en afspraak; basiswebsite vanaf €495 (excl. btw).
+- [Website laten maken voor restaurants](https://bluestardevelopment.nl/website-laten-maken-restaurant): restaurantwebsite met menukaart als tekst en een reserveringssysteem dat op maat wordt gebouwd; prijs in overleg.
+- [Website laten maken voor schilders](https://bluestardevelopment.nl/website-laten-maken-schilder): schilderswebsite met diensten, werk en een offerteknop; basiswebsite vanaf €495 (excl. btw).
 - [Webapplicatie laten maken](https://bluestardevelopment.nl/webapplicatie-laten-maken): klantportalen, planningstools en interne dashboards, offerte na een scopinggesprek.
 - [Klantportaal laten maken](https://bluestardevelopment.nl/klantportaal-laten-maken): een beveiligd klantenportaal op maat waar klanten zelf documenten, facturen en status bekijken, offerte na een scopinggesprek.
 - [Website onderhoud en hosting](https://bluestardevelopment.nl/website-onderhoud): onderhoud vanaf €49 per maand (excl. btw), hosting met SSL en dagelijkse back-ups.

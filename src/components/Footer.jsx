@@ -16,8 +16,14 @@ const shortTitle = (title) => {
 };
 
 const linkCls =
-  "inline-flex min-h-[44px] items-center font-medium text-ink transition-colors duration-150 hover:text-brand md:min-h-0 md:py-[0.3rem]";
+  "inline-flex min-h-[36px] items-center font-medium text-ink transition-colors duration-150 hover:text-brand md:min-h-0 md:py-[0.3rem]";
 const headCls = "text-[0.9375rem] font-normal tracking-normal text-ink-soft";
+
+// Onder "Werkgebied" en "Branches" zegt de kolomkop al genoeg: alleen de stad of branche.
+const shortName = (title) => {
+  const name = title.replace(/^.*?\b(?:in|voor|for) /i, "");
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
 
 // Een witte footer over de volle breedte, met onderin het woordmerk op ware grootte,
 // afgesneden door de onderrand van de kaart.
@@ -27,15 +33,22 @@ export default function Footer() {
   const f = t.footer;
   // Ankers als #faq bestaan alleen op de homepage.
   const anchor = (href) => (pathname === "/" ? href : `/${href}`);
+  // Diensten, werkgebieden (stadpagina's) en branches elk in een eigen kolom.
+  const pages = getServicePages(lang);
+  const columns = [
+    [f.services, pages.filter((p) => !p.local), (title) => title],
+    [f.areas, pages.filter((p) => p.local && p.scene?.startsWith("route-")), shortName],
+    [f.niches, pages.filter((p) => p.local && !p.scene?.startsWith("route-")), shortName],
+  ];
 
   return (
     <footer className="site-footer">
       <div>
         <div className="site-footer__card">
           <div className="wrap">
-            {/* Merk en contact, dan de linkkolommen; de blogkolom is breder voor de titels. */}
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_1.1fr] lg:gap-12">
-              <div className="sm:col-span-2 lg:col-span-1">
+            {/* Merk en contact, dan de linkkolommen; stad en branche zijn smal, blog is breder voor de titels. */}
+            <div className="grid grid-cols-2 gap-x-5 gap-y-8 text-[0.9375rem] sm:gap-10 lg:grid-cols-[1.7fr_1.2fr_0.8fr_0.8fr_0.7fr_1.4fr] lg:gap-6">
+              <div className="col-span-2 lg:col-span-1">
                 <BrandMark ariaLabel={t.nav.logoAria} />
                 <p className="mt-5 max-w-xs text-[1.0625rem] leading-relaxed text-ink">{f.tagline}</p>
                 <ul className="mt-5 flex flex-col">
@@ -56,18 +69,20 @@ export default function Footer() {
                 </ul>
               </div>
 
-              <nav aria-label={f.services}>
-                <h2 className={headCls}>{f.services}</h2>
-                <ul className="mt-3 flex flex-col">
-                  {getServicePages(lang).map((page) => (
-                    <li key={page.slug}>
-                      <Link to={`/${page.slug}`} className={linkCls}>
-                        {page.card.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              {columns.map(([title, list, label]) => (
+                <nav key={title} aria-label={title}>
+                  <h2 className={headCls}>{title}</h2>
+                  <ul className="mt-3 flex flex-col">
+                    {list.map((page) => (
+                      <li key={page.slug}>
+                        <Link to={`/${page.slug}`} className={linkCls}>
+                          {label(page.card.title)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
 
               <nav aria-label={f.navigation}>
                 <h2 className={headCls}>{f.navigation}</h2>
@@ -88,11 +103,11 @@ export default function Footer() {
                 </ul>
               </nav>
 
-              <nav aria-label={f.blog} className="sm:col-span-2 lg:col-span-1">
+              <nav aria-label={f.blog} className="col-span-2 lg:col-span-1">
                 <h2 className={headCls}>{f.blog}</h2>
                 <ul className="mt-3 flex flex-col">
                   {getLatestLocalizedPosts(5, lang).map((post) => (
-                    <li key={post.slug}>
+                    <li key={post.slug} className="max-sm:[&:nth-child(n+4)]:hidden">
                       <Link to={`/blog/${post.slug}`} className={`${linkCls} footer-post`}>
                         {shortTitle(post.title)}
                       </Link>

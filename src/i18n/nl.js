@@ -305,12 +305,142 @@ const nl = {
     cta: "Plan een gesprek",
     panelLabel: "Prijsindicatie",
     from: "vanaf",
-    caseLabel: "Uit de praktijk",
     caseVisit: "Bekijk de website",
     caseMore: "Meer werk",
     relatedHeading: ["Meer ", "diensten"],
     readMore: "Lees meer",
     readAlso: "Lees ook",
+  },
+  // Voorbeeldsites in de telefoon op de branchepagina's (components/local/PhoneScene).
+  localPage: {
+    scrollHint: "Scroll om verder te kijken",
+    "painter": {"caption": "Voorbeeld. Van Dam Schilders bestaat niet; de prijzen zijn verzonnen.", "name": "Van Dam Schilders", "tagline": "Binnen en buiten strak in de verf.", "open": "Werkt in Noord en omgeving", "book": "Offerte aanvragen", "prices": "Wat we doen", "rows": [["Kamer schilderen", "vanaf €350"], ["Kozijn en deur", "vanaf €85"], ["Trappenhuis", "vanaf €600"], ["Buitenschilderwerk", "op aanvraag"], ["Behang verwijderen", "op aanvraag"]], "work": "Ons werk", "instagram": "Meer op Instagram", "visit": "Contact", "address": "Voorbeeldstraat 8", "hours": "Ma tot vr, 8:00 tot 17:00", "leaving": "Vertel over je klus", "leavingNote": "Soort werk, plaats en een korte omschrijving. Meer hoeft niet.", "open2": "Versturen"},
+    "salon": {
+      "caption": "Voorbeeld. Salon Noord bestaat niet; de prijzen zijn verzonnen.",
+      "name": "Salon Noord",
+      "tagline": "Knippen, kleuren en baard, om de hoek.",
+      "open": "Vandaag open tot 18:00",
+      "book": "Afspraak maken",
+      "prices": "Prijslijst",
+      "rows": [
+        [
+          "Knippen dames",
+          "vanaf €38"
+        ],
+        [
+          "Knippen heren",
+          "€27"
+        ],
+        [
+          "Kleuren",
+          "vanaf €55"
+        ],
+        [
+          "Föhnen",
+          "€22"
+        ],
+        [
+          "Baard trimmen",
+          "€15"
+        ]
+      ],
+      "work": "Ons werk",
+      "instagram": "Meer op Instagram",
+      "visit": "Langskomen",
+      "address": "Voorbeeldstraat 8",
+      "hours": "Di tot za, 9:00 tot 18:00",
+      "leaving": "Naar het afspraaksysteem",
+      "leavingNote": "Je kiest je tijd in het systeem dat de salon al gebruikt.",
+      "open2": "Openen"
+    },
+    "restaurant": {
+      "caption": "Voorbeeld. De Kade bestaat niet; de kaart is verzonnen.",
+      "name": "De Kade",
+      "tagline": "Seizoenskeuken aan het water.",
+      "open": "Keuken open tot 21:30",
+      "reserveShort": "Reserveer",
+      "menu": "Kaart",
+      "courses": [
+        {
+          "title": "Voor",
+          "dishes": [
+            {
+              "name": "Gegrilde makreel, venkel",
+              "price": "€14",
+              "allergens": [
+                "vis"
+              ]
+            },
+            {
+              "name": "Bietjes, geitenkaas, walnoot",
+              "price": "€12",
+              "allergens": [
+                "lactose",
+                "noten"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hoofd",
+          "dishes": [
+            {
+              "name": "Risotto met paddenstoelen",
+              "price": "€21",
+              "allergens": [
+                "lactose"
+              ]
+            },
+            {
+              "name": "Kabeljauw, prei, beurre blanc",
+              "price": "€26",
+              "allergens": [
+                "vis",
+                "lactose"
+              ]
+            },
+            {
+              "name": "Hoen, knolselderij, jus",
+              "price": "€24",
+              "allergens": [
+                "selderij"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Na",
+          "dishes": [
+            {
+              "name": "Chocoladetaart, hazelnoot",
+              "price": "€9",
+              "allergens": [
+                "gluten",
+                "noten",
+                "ei"
+              ]
+            }
+          ]
+        }
+      ],
+      "reserve": "Reserveren",
+      "day": "Dag",
+      "days": [
+        "Do",
+        "Vr",
+        "Za"
+      ],
+      "guests": "Personen",
+      "time": "Tijd",
+      "times": [
+        "18:00",
+        "19:30",
+        "20:30"
+      ],
+      "reserveButton": "Reserveer een tafel",
+      "confirmed": "Tafel voor 4 om 19:30",
+      "confirmedNote": "Vrijdag. De bevestiging staat in je mail."
+    }
   },
   pages: {
     portfolio: "Portfolio",
@@ -344,6 +474,8 @@ const nl = {
     tagline: "Snelle, vindbare websites en web-applicaties op maat voor ondernemers.",
     navigation: "Navigatie",
     services: "Diensten",
+    areas: "Werkgebied",
+    niches: "Branches",
     contact: "Contact",
     blog: "Blog",
     allPosts: "Alle artikelen",

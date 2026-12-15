@@ -219,6 +219,20 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
             {c.discuss}
           </a>
         </div>
+
+        {s.local && (
+          <p className="mt-6 text-[0.9375rem] text-ink-soft">
+            {s.local.label}{" "}
+            {s.local.links.map((link, i) => (
+              <span key={link.href}>
+                {i > 0 && ", "}
+                <Link to={link.href} className="text-link">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     </article>
   );

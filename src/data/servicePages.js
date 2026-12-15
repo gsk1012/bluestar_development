@@ -5,11 +5,20 @@
 //
 // `sectionIcons` geeft elk onderwerp in `sections` een icoon, in dezelfde volgorde.
 //
+// Lokale en branchepagina's (local: true) hebben geen `included`/`sections` maar een
+// gepinde scène onder de kop (components/local) en weinig tekst:
+//   scene      route-amsterdam | route-utrecht | route-rotterdam | route-den-haag (de route, RouteScene)
+//              of salon | painter | restaurant (de site in actie op een telefoon, PhoneScene)
+//   story      werkgebied: { heading, intro, tip, more: { title, text } }
+//              branche:    { heading, steps: [4 korte zinnen] }
+//   price      { label, text, links }  de prijszin; **vet** en [link](/pad) werken
+//
 // Tekst in `sections[].body`: alinea's gescheiden door een lege regel, regels
 // die met "- " beginnen worden een lijst, **vet** en [link](/pad) werken inline.
 // Houd prijzen en termijnen gelijk aan i18n/pricing en public/pricing.md.
 //
-// Optionele velden voor een lokale landingspagina (zie website-laten-maken-amsterdam):
+// Optionele velden voor een lokale landingspagina (zie website-laten-maken-amsterdam; zonder
+// heroImage, zoals website-laten-maken-utrecht, krijgt hij de gewone nachtlucht-kop):
 //   heroImage  fotohero i.p.v. de bone kop: { src, srcSet: [{src, width}], width, height,
 //              position, og, alt: { nl, en } }; ServicePage rendert dan PhotoHero
 //   areaServed schema.org-gebied voor het Service-blok (standaard heel Nederland)
@@ -22,7 +31,7 @@ const BASE = "https://bluestardevelopment.nl";
 const pageData = [
   {
     slug: "website-laten-maken",
-    updatedAt: "2026-11-05", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "website",
     serviceType: "Website laten maken",
     blocks: ["included", "case", "sections", "process", "faq", "related"],
@@ -78,7 +87,7 @@ const pageData = [
       sections: [
         {
           heading: "Voor wie bouwen we websites?",
-          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met een lokale ingang in Amsterdam: lees [website laten maken in Amsterdam](/website-laten-maken-amsterdam). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
+          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met lokale pagina's voor [Amsterdam](/website-laten-maken-amsterdam), [Utrecht](/website-laten-maken-utrecht), [Rotterdam](/website-laten-maken-rotterdam) en [Den Haag](/website-laten-maken-den-haag), en voor [kappers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) en [schilders](/website-laten-maken-schilder). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
         },
         {
           heading: "Waarom snelheid en vindbaarheid zo belangrijk zijn",
@@ -160,7 +169,7 @@ const pageData = [
       sections: [
         {
           heading: "Who do we build websites for?",
-          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with a local focus on Amsterdam: read about [website design in Amsterdam](/website-laten-maken-amsterdam). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
+          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with local pages for [Amsterdam](/website-laten-maken-amsterdam), [Utrecht](/website-laten-maken-utrecht), [Rotterdam](/website-laten-maken-rotterdam) and [The Hague](/website-laten-maken-den-haag), and for [hairdressers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) and [painters](/website-laten-maken-schilder). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
         },
         {
           heading: "Why speed and findability matter",
@@ -190,7 +199,7 @@ const pageData = [
   },
   {
     slug: "website-laten-maken-amsterdam",
-    updatedAt: "2026-12-14", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "website",
     serviceType: "Website laten maken in Amsterdam",
     // Lokale landingspagina: eigen stad in de Service-schema en een fotohero
@@ -220,10 +229,11 @@ const pageData = [
         en: "Canal houses on the Herengracht in Amsterdam at dusk, with a small boat on the water",
       },
     },
-    blocks: ["included", "sections", "case", "process", "faq", "related"],
+    // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
+    scene: "route-amsterdam",
+    blocks: ["scene", "case", "faq"],
     // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
     articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
-    sectionIcons: ["users", "signpost", "gauge", "tag"],
     nl: {
       breadcrumb: "Website laten maken Amsterdam",
       metaTitle: "Website laten maken Amsterdam | BlueStar",
@@ -239,55 +249,8 @@ const pageData = [
         facts: ["Gevestigd in Amsterdam", "Binnen 4 tot 8 weken live", "Eén vast aanspreekpunt", "Hosting altijd inbegrepen"],
       },
       card: { title: "Website in Amsterdam", desc: "Webdesign en website bouwen door een lokaal webbureau." },
-      included: {
-        heading: ["Webdesign in Amsterdam: ", "wat je krijgt"],
-        lead:
-          "Bij een website op maat zit dit standaard in de prijs. Je bouwpartner zit gewoon in de stad, dus afstemmen is makkelijk.",
-        items: [
-          {
-            title: "Persoonlijk kennismaken",
-            text: "We spreken af in Amsterdam of bellen online, net wat jou uitkomt. Je praat met de maker van je website, niet met een tussenpersoon.",
-          },
-          {
-            title: "Zelfde taal, zelfde tijdzone",
-            text: "Geen tijdsverschil en geen taalbarrière. Je mail of telefoontje wordt binnen 24 uur beantwoord.",
-          },
-          {
-            title: "Een eigen ontwerp",
-            text: "Geen template, maar een ontwerp rond jouw merk en jouw klanten in de stad.",
-          },
-          {
-            title: "Snel op elk scherm",
-            text: "Veel Amsterdammers zoeken onderweg. We bouwen mobiel eerst en streven naar een Lighthouse-score van 90+.",
-          },
-          {
-            title: "Vindbaar in Google en AI",
-            text: "Een technisch nette basis, met in je teksten, metadata en gestructureerde gegevens duidelijk waar je zit en wie je helpt. Zo kunnen Google én AI-assistenten als ChatGPT je vinden en noemen.",
-          },
-          {
-            title: "Alles is van jou",
-            text: "Hosting, SSL en dagelijkse back-ups zijn inbegrepen. Na de oplevering dragen we alle bestanden aan je over.",
-          },
-        ],
-      },
-      sections: [
-        {
-          heading: "Waarom een webbouwer uit Amsterdam?",
-          body: `Een website laten maken werkt het best als je de maker kunt spreken. BlueStar Development is gevestigd in Amsterdam, dus je eerste kennismaking is een afspraak in de stad of een belletje, wat jou het beste uitkomt.\n\nWat dat je oplevert:\n\n- **Persoonlijk contact**: je praat met dezelfde persoon, van het eerste gesprek tot na de lancering\n- **Dezelfde taal en tijdzone**: geen gedoe met tijdsverschil, en we reageren binnen 24 uur\n- **Gebouwd voor de stad**: in Amsterdam is veel concurrentie, zoeken veel mensen onderweg op hun telefoon en komen veel internationale bezoekers. Daar houden we rekening mee: snel op mobiel en met je adres en openingstijden direct in beeld\n- **Duidelijke afspraken**: je weet vooraf wat je krijgt en wat het kost\n\nZit je buiten de stad? Dat kan ook. We werken voor ondernemers in heel Nederland, zoals je leest bij [website laten maken](/website-laten-maken).`,
-        },
-        {
-          heading: "Voor welke Amsterdamse ondernemers bouwen we websites?",
-          body: `We bouwen voor ondernemers die in Amsterdam gevonden willen worden. Bijvoorbeeld voor:\n\n- **Horeca**: restaurants, cafés en koffiebars met menukaart, openingstijden, route en een link naar reserveren of bestellen\n- **Winkels en retail**: een digitale etalage met assortiment, adres en openingstijden. Een webshop bouwen we niet\n- **Zzp'ers en freelancers**: een professionele site die laat zien wie je bent en hoe klanten contact opnemen\n- **Creatieve bureaus en studio's**: een snel portfolio dat laat zien wat je kunt\n- **Ambachtelijke en lokale dienstverleners**: schilders, installateurs en klusbedrijven die offerteaanvragen willen binnenhalen\n- **Zakelijke dienstverleners**: advies, juridisch en financieel, waar vertrouwen telt\n\nZie je jezelf er niet tussen? [Neem contact op](/contact), dan kijken we samen wat past.`,
-        },
-        {
-          heading: "Online gevonden worden in Amsterdam",
-          body: `Wie "schilder Amsterdam" of "restaurant Amsterdam" intikt, zoekt iemand dichtbij. Je website moet Google en bezoekers dan snel duidelijk maken waar je zit en wie je helpt. Dat regelen we zo:\n\n- Je stad of stadsdeel staat in koppen, teksten en metadata, zonder te stapelen\n- Adres, telefoonnummer en openingstijden staan op een vaste, leesbare plek\n- Een snelle site, want [Core Web Vitals](/blog/core-web-vitals-uitgelegd) tellen mee voor je positie in Google\n- Mobiel eerst, omdat veel lokale zoekopdrachten onderweg gebeuren\n- Schone HTML die Google direct kan lezen\n\nEen tip: een compleet Google Bedrijfsprofiel werkt goed samen met je website. Meer lees je in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).`,
-        },
-        {
-          heading: "Wat kost een website laten maken in Amsterdam?",
-          body: `De prijzen zijn in Amsterdam dezelfde als in de rest van Nederland. Een **basiswebsite begint bij €495 excl. btw**: één pagina met een contactformulier, hosting en SSL. Een **website op maat** prijzen we in overleg, afhankelijk van het aantal pagina's, de functies en of je teksten en beelden klaar zijn. Die staat meestal binnen 4 tot 8 weken live. Onderhoud en support begint bij €49 per maand excl. btw.\n\nAlle pakketten en wat de prijs bepaalt staan op de [prijzenpagina](/prijzen). Hoe een website op maat in elkaar zit, lees je bij [website laten maken](/website-laten-maken). Een opgeleverd voorbeeld, voor een schildersbedrijf in Amsterdam, vind je in ons [portfolio](/portfolio).`,
-        },
-      ],
+      story: {"heading": ["Vanuit de grachten, ", "door heel Nederland"], "intro": "BlueStar zit in Amsterdam, dus je zit aan tafel met degene die je site bouwt, of je spreekt ons online. Nederlands en Engels naast elkaar kan als optionele aanvulling.", "tip": {"title": "Beter gevonden worden in Amsterdam", "text": "Google kijkt bij lokale zoekopdrachten naar relevantie, afstand en bekendheid. Afstand kun je niet veranderen, de andere twee wel. Maak een gratis Google Bedrijfsprofiel aan, vraag tevreden klanten om een review en noem je eigen buurt, zoals De Pijp, Noord of Nieuw-West."}, "more": {"title": "Zo werken we samen", "text": "We beginnen met een gesprek over je bedrijf, je klanten en wat de site moet doen. Daarna zie je de site tijdens het bouwen en kun je reageren voordat hij live gaat. De site is gemaakt om ook op een telefoon snel en prettig te werken."}},
+      price: {"label": "Wat het kost", "text": "Een basiswebsite begint bij **€495** excl. btw, onderhoud vanaf **€49** per maand.", "links": "[Alle prijzen](/prijzen) · [Website laten maken](/website-laten-maken) · [Contact](/contact)"},
       faq: {
         heading: ["Vragen over een website in ", "Amsterdam"],
         items: [
@@ -344,37 +307,8 @@ const pageData = [
         facts: ["Based in Amsterdam", "Live within 4 to 8 weeks", "One fixed point of contact", "Hosting always included"],
       },
       card: { title: "Website in Amsterdam", desc: "Web design and website development by a local web agency." },
-      included: {
-        heading: ["Web design in Amsterdam: ", "what you get"],
-        lead:
-          "With a custom website this is included in the price as standard. Your builder is based in the city, so coordinating is easy.",
-        items: [
-          { title: "Meet in person", text: "We meet in Amsterdam or call online, whatever suits you. You talk to the person who builds your website, not an intermediary." },
-          { title: "Same language, same time zone", text: "No time difference and no language barrier. Your email or call is answered within 24 hours." },
-          { title: "A design of your own", text: "No template, but a design built around your brand and your customers in the city." },
-          { title: "Fast on every screen", text: "Many people in Amsterdam search on the go. We build mobile first and aim for a Lighthouse score of 90+." },
-          { title: "Findable in Google and AI", text: "A clean technical foundation, with your copy, metadata and structured data making clear where you are and who you help, so Google and AI assistants like ChatGPT can find and mention you." },
-          { title: "It's all yours", text: "Hosting, SSL and daily backups are included. After delivery we hand over all files." },
-        ],
-      },
-      sections: [
-        {
-          heading: "Why a web builder from Amsterdam?",
-          body: `Having a website built works best when you can talk to the maker. BlueStar Development is based in Amsterdam, so your first meeting is an appointment in the city or a call, whichever suits you best.\n\nWhat that gets you:\n\n- **Personal contact**: you talk to the same person, from the first conversation until after launch\n- **Same language and time zone**: no hassle with time differences, and we reply within 24 hours\n- **Built for the city**: Amsterdam has a lot of competition, many people searching on their phone on the go and many international visitors. We take that into account: fast on mobile, with your address and opening hours right in view\n- **Clear agreements**: you know in advance what you get and what it costs\n\nBased outside the city? That works too. We work for businesses across the Netherlands, as you can read at [website design](/website-laten-maken).`,
-        },
-        {
-          heading: "Which Amsterdam businesses do we build websites for?",
-          body: `We build for businesses that want to be found in Amsterdam. For example:\n\n- **Hospitality**: restaurants, cafés and coffee bars with a menu, opening hours, directions and a link to book or order\n- **Shops and retail**: a digital shop window with your range, address and opening hours. We don't build web shops\n- **Freelancers**: a professional site that shows who you are and how customers get in touch\n- **Creative agencies and studios**: a fast portfolio that shows what you can do\n- **Craft and local service businesses**: painters, installers and handymen who want to bring in quote requests\n- **Professional services**: consulting, legal and financial, where trust counts\n\nDon't see yourself here? [Get in touch](/contact) and we'll look at what fits.`,
-        },
-        {
-          heading: "Being found online in Amsterdam",
-          body: `Someone searching "painter Amsterdam" or "restaurant Amsterdam" wants someone nearby. Your website has to make clear to Google and visitors quickly where you are and who you help. This is how we handle it:\n\n- Your city or district appears in headings, copy and metadata, without stuffing\n- Address, phone number and opening hours sit in a fixed, readable place\n- A fast site, because [Core Web Vitals](/blog/core-web-vitals-uitgelegd) count towards your position in Google\n- Mobile first, since many local searches happen on the go\n- Clean HTML that Google can read right away\n\nA tip: a complete Google Business Profile works well alongside your website. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google).`,
-        },
-        {
-          heading: "What does a website in Amsterdam cost?",
-          body: `Prices in Amsterdam are the same as in the rest of the Netherlands. A **basic website starts at €495 excl. VAT**: one page with a contact form, hosting and SSL. A **custom website** is priced by arrangement, depending on the number of pages, the features and whether your copy and images are ready. It is usually live within 4 to 8 weeks. Maintenance and support starts at €49 per month excl. VAT.\n\nAll packages and what determines the price are on the [pricing page](/prijzen). How a custom website works is explained at [website design](/website-laten-maken). A delivered example, for a painting company in Amsterdam, is in our [portfolio](/portfolio).`,
-        },
-      ],
+      story: {"heading": ["From the canals, ", "across the Netherlands"], "intro": "BlueStar is based in Amsterdam, so you sit down with the person who builds your site, or meet us online. Dutch and English side by side is possible as an optional extra.", "tip": {"title": "Getting found in Amsterdam", "text": "For local searches Google looks at relevance, distance and prominence. You can't change the distance, but you can change the other two. Set up a free Google Business Profile, ask happy customers for a review and name your own area, such as De Pijp, Noord or Nieuw-West."}, "more": {"title": "How we work together", "text": "We start with a conversation about your business, your customers and what the site needs to do. You then see the site while it's being built and can respond before it goes live. It's made to work quickly and comfortably on a phone too."}},
+      price: {"label": "What it costs", "text": "A basic website starts at **€495** excl. VAT, maintenance from **€49** per month.", "links": "[All prices](/prijzen) · [Website design](/website-laten-maken) · [Contact](/contact)"},
       faq: {
         heading: ["Questions about a website in ", "Amsterdam"],
         items: [
@@ -387,6 +321,671 @@ const pageData = [
           { question: "How do I get found by customers in Amsterdam?", answer: "It starts with a fast, mobile-friendly site that makes clear where you are and who you help. We build that in, including good headings, metadata and clean HTML. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)." },
         ],
       },
+    },
+  },
+  {
+    slug: "website-laten-maken-utrecht",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken in Utrecht",
+    // Lokale landingspagina met fotohero (zie PhotoHero). BlueStar zit in
+    // Amsterdam, dus de pagina zegt eerlijk dat we voor Utrecht op afstand werken.
+    local: true,
+    areaServed: [
+      { "@type": "City", name: "Utrecht" },
+      { "@type": "Country", name: "Nederland" },
+    ],
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Foto (CC0, geen naamsvermelding nodig): Oudegracht met de Bakkersbrug.
+    heroImage: {
+      src: "/utrecht/oudegracht-1600.webp",
+      srcSet: [
+        { src: "/utrecht/oudegracht-960.webp", width: 960 },
+        { src: "/utrecht/oudegracht-1600.webp", width: 1600 },
+        { src: "/utrecht/oudegracht-2560.webp", width: 2560 },
+      ],
+      width: 2560,
+      height: 1711,
+      position: "50% 45%",
+      og: "/og/website-laten-maken-utrecht.jpg",
+      alt: {
+        nl: "De Oudegracht in Utrecht op een zonnige dag, met werfkelders, rode parasols en gevels langs het water",
+        en: "The Oudegracht canal in Utrecht on a sunny day, with wharf cellars, red parasols and facades along the water",
+      },
+    },
+    // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
+    scene: "route-utrecht",
+    blocks: ["scene", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
+    nl: {
+      breadcrumb: "Website laten maken Utrecht",
+      metaTitle: "Website laten maken Utrecht | BlueStar",
+      metaDescription:
+        "Website laten maken in Utrecht? BlueStar werkt vanuit Amsterdam op afstand voor Utrechtse ondernemers. Op maat en lokaal vindbaar.",
+      heading: ["", "Website laten maken in Utrecht", " voor lokale ondernemers"],
+      lead:
+        "Je klanten zoeken in Utrecht, vaak in je eigen buurt. Wij bouwen websites op maat die dat laten zien en werken vanuit Amsterdam op afstand. Een gesprek kan online of in Amsterdam.",
+      intent: "Ik wil graag een website laten maken in Utrecht.",
+      secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "In overleg", unit: "offerte op maat" },
+        facts: ["Werkt op afstand vanuit Amsterdam", "Gesprek online of in Amsterdam", "Vooraf duidelijke afspraken", "Hosting altijd inbegrepen"],
+      },
+      card: { title: "Website in Utrecht", desc: "Een website voor ondernemers in Utrecht, gebouwd op afstand." },
+      story: {"heading": ["Van Amsterdam ", "naar de Dom"], "intro": "We werken op afstand vanuit Amsterdam en hebben geen kantoor in Utrecht. Kennismaken doen we online of in Amsterdam, je hebt één vast aanspreekpunt en je site staat meestal binnen 4 tot 8 weken live.", "tip": {"title": "Beter gevonden worden in Utrecht", "text": "Google kijkt bij lokale zoekopdrachten naar relevantie, afstand en bekendheid. Afstand kun je niet veranderen, de andere twee wel. Maak een gratis Google Bedrijfsprofiel aan, vraag tevreden klanten om een review en noem de wijken waar je echt werkt, zoals Lombok, Wittevrouwen of Leidsche Rijn."}, "more": {"title": "Zo werken we samen", "text": "We beginnen met een gesprek over je bedrijf, je klanten en wat de site moet doen. Daarna zie je de site tijdens het bouwen en kun je reageren voordat hij live gaat. De site is gemaakt om ook op een telefoon snel en prettig te werken."}},
+      price: {"label": "Wat het kost", "text": "Een basiswebsite begint bij **€495** excl. btw, onderhoud vanaf **€49** per maand.", "links": "[Alle prijzen](/prijzen) · [Website laten maken](/website-laten-maken) · [Contact](/contact)"},
+      faq: {
+        heading: ["Vragen over een website in ", "Utrecht"],
+        items: [
+          {
+            question: "Hebben jullie een kantoor in Utrecht?",
+            answer:
+              "Nee. BlueStar Development is gevestigd in Amsterdam en werkt voor Utrechtse ondernemers op afstand. Een gesprek kan online of in Amsterdam.",
+          },
+          {
+            question: "Heb ik teksten en foto's nodig om te beginnen?",
+            answer:
+              "Niet vooraf. Heb je ze al, dan gebruiken we ze. Ontbreekt er iets, dan bespreken we hoe we dat invullen. Eigen foto's van je zaak, team of werk maken een site persoonlijker dan stockfoto's.",
+          },
+          {
+            question: "Hoe word ik beter gevonden in Utrecht?",
+            answer:
+              "Begin met een compleet Google Bedrijfsprofiel en een snelle, mobielvriendelijke site waarop duidelijk staat waar je zit en wie je helpt. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).",
+          },
+          {
+            question: "Heb ik een Google Bedrijfsprofiel nodig?",
+            answer:
+              "Voor een bedrijf met lokale klanten is het naast je website de belangrijkste plek om gevonden te worden. Het is gratis. Gebruik dezelfde naam, hetzelfde adres en telefoonnummer en de link naar je site.",
+          },
+          {
+            question: "Kan ik klein beginnen en later uitbreiden?",
+            answer:
+              "Ja. Wat past bij een eerste site en wat bij een uitgebreidere, zie je op de [prijzenpagina](/prijzen).",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Website design Utrecht",
+      metaTitle: "Website design in Utrecht | BlueStar",
+      metaDescription:
+        "Website design in Utrecht? BlueStar works remotely from Amsterdam for Utrecht businesses. Custom built and easy to find locally.",
+      heading: ["", "Website design in Utrecht", " for local businesses"],
+      lead:
+        "Your customers search in Utrecht, often in your own neighbourhood. We build custom websites that show that and work remotely from Amsterdam. A meeting can be online or in Amsterdam.",
+      intent: "I would like to have a website built in Utrecht.",
+      secondary: { label: "View pricing", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "By arrangement", unit: "custom quote" },
+        facts: ["Works remotely from Amsterdam", "Meeting online or in Amsterdam", "Clear agreements up front", "Hosting always included"],
+      },
+      card: { title: "Website in Utrecht", desc: "A website for businesses in Utrecht, built remotely." },
+      story: {"heading": ["From Amsterdam ", "to the Dom"], "intro": "We work remotely from Amsterdam and don't have an office in Utrecht. We meet online or in Amsterdam, you have one fixed point of contact and your site is usually live within 4 to 8 weeks.", "tip": {"title": "Getting found in Utrecht", "text": "For local searches Google looks at relevance, distance and prominence. You can't change the distance, but you can change the other two. Set up a free Google Business Profile, ask happy customers for a review and name the areas you really work in, such as Lombok, Wittevrouwen or Leidsche Rijn."}, "more": {"title": "How we work together", "text": "We start with a conversation about your business, your customers and what the site needs to do. You then see the site while it's being built and can respond before it goes live. It's made to work quickly and comfortably on a phone too."}},
+      price: {"label": "What it costs", "text": "A basic website starts at **€495** excl. VAT, maintenance from **€49** per month.", "links": "[All prices](/prijzen) · [Website design](/website-laten-maken) · [Contact](/contact)"},
+      faq: {
+        heading: ["Questions about a website in ", "Utrecht"],
+        items: [
+          { question: "Do you have an office in Utrecht?", answer: "No. BlueStar Development is based in Amsterdam and works remotely for Utrecht businesses. A meeting can be online or in Amsterdam." },
+          { question: "Do I need copy and photos to get started?", answer: "Not up front. If you have them, we'll use them. If something is missing, we'll discuss how to fill it in. Your own photos of your business, team or work make a site more personal than stock photos." },
+          { question: "How do I get found better in Utrecht?", answer: "Start with a complete Google Business Profile and a fast, mobile-friendly site that makes clear where you are and who you help. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)." },
+          { question: "Do I need a Google Business Profile?", answer: "For a business with local customers it is, next to your website, the most important place to be found. It's free. Use the same name, address and phone number and a link to your site." },
+          { question: "Can I start small and expand later?", answer: "Yes. What fits a first site and what fits a larger one is on the [pricing page](/prijzen)." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "website-laten-maken-rotterdam",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken in Rotterdam",
+    // Lokale landingspagina met fotohero (zie PhotoHero) (zie website-laten-maken-utrecht).
+    local: true,
+    areaServed: [
+      { "@type": "City", name: "Rotterdam" },
+      { "@type": "Country", name: "Nederland" },
+    ],
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Foto (CC0, geen naamsvermelding nodig): de Erasmusbrug in de schemering.
+    heroImage: {
+      src: "/rotterdam/erasmusbrug-1600.webp",
+      srcSet: [
+        { src: "/rotterdam/erasmusbrug-960.webp", width: 960 },
+        { src: "/rotterdam/erasmusbrug-1600.webp", width: 1600 },
+        { src: "/rotterdam/erasmusbrug-2560.webp", width: 2560 },
+      ],
+      width: 2560,
+      height: 1707,
+      position: "50% 50%",
+      og: "/og/website-laten-maken-rotterdam.jpg",
+      alt: {
+        nl: "De Erasmusbrug en de torens van Rotterdam aan de Nieuwe Maas in de schemering",
+        en: "The Erasmus Bridge and the Rotterdam towers on the Nieuwe Maas at dusk",
+      },
+    },
+    // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
+    scene: "route-rotterdam",
+    blocks: ["scene", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "website-laten-maken-zzp", "waarom-levert-mijn-website-geen-aanvragen-op"],
+    nl: {
+      breadcrumb: "Website laten maken Rotterdam",
+      metaTitle: "Website laten maken Rotterdam | BlueStar",
+      metaDescription:
+        "Website laten maken in Rotterdam? BlueStar werkt vanuit Amsterdam op afstand voor Rotterdamse ondernemers en vakbedrijven. Op maat en lokaal vindbaar.",
+      heading: ["", "Website laten maken in Rotterdam", " voor vakmensen en bedrijven"],
+      lead:
+        "Veel Rotterdamse bedrijven werken bij hun klanten, verspreid over de stad en de regio. Wij bouwen websites op maat die dat duidelijk maken en werken vanuit Amsterdam op afstand. Een gesprek kan online of in Amsterdam.",
+      intent: "Ik wil graag een website laten maken in Rotterdam.",
+      secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "In overleg", unit: "offerte op maat" },
+        facts: ["Werkt op afstand vanuit Amsterdam", "Gesprek online of in Amsterdam", "Eén vast aanspreekpunt", "Hosting altijd inbegrepen"],
+      },
+      card: { title: "Website in Rotterdam", desc: "Een website voor ondernemers in Rotterdam, gebouwd op afstand." },
+      story: {"heading": ["Van Amsterdam ", "naar de Maas"], "intro": "BlueStar zit in Amsterdam en werkt op afstand; het gesprek is online of in Amsterdam. Je hebt één aanspreekpunt en je site staat meestal binnen 4 tot 8 weken live.", "tip": {"title": "Meer aanvragen uit Rotterdam", "text": "Geef elke soort klus een eigen pagina en houd het offerteformulier kort, zodat het ook op een telefoon snel klaar is. Noem de wijken en plaatsen waar je echt komt, zoals Kralingen, Delfshaven of Schiedam, en zet je Google Bedrijfsprofiel aan."}, "more": {"title": "Zo werken we samen", "text": "We beginnen met een gesprek over je werk, je regio en welke klussen je vaker wilt doen. Daarna zie je de site tijdens het bouwen en kun je reageren voordat hij live gaat. Na de kennismaking loopt alles via mail en telefoon."}},
+      price: {"label": "Wat het kost", "text": "Een basiswebsite begint bij **€495** excl. btw, onderhoud vanaf **€49** per maand.", "links": "[Alle prijzen](/prijzen) · [Website laten maken](/website-laten-maken) · [Contact](/contact)"},
+      faq: {
+        heading: ["Vragen over een website in ", "Rotterdam"],
+        items: [
+          {
+            question: "Zitten jullie in Rotterdam?",
+            answer:
+              "Nee, BlueStar Development is gevestigd in Amsterdam. We werken voor Rotterdamse ondernemers op afstand. Een gesprek kan online of in Amsterdam.",
+          },
+          {
+            question: "Ik werk bij klanten in heel de regio. Wat zet ik op mijn site?",
+            answer:
+              "Noem de wijken en plaatsen waar je echt komt en voor welke klussen. In je Google Bedrijfsprofiel stel je dan een werkgebied in in plaats van een adres, zodat site en profiel hetzelfde zeggen.",
+          },
+          {
+            question: "Is een tweetalige website mogelijk?",
+            answer:
+              "Ja, Nederlands en Engels naast elkaar is een optionele aanvulling die we vooraf met je afspreken.",
+          },
+          {
+            question: "Hoe verloopt de samenwerking op afstand?",
+            answer:
+              "Na een kennismaking online of in Amsterdam loopt alles via mail en telefoon, met één vast aanspreekpunt en een reactie binnen 24 uur. Je ziet de site tijdens het bouwen en reageert voordat hij live gaat.",
+          },
+          {
+            question: "Hoe krijg ik meer offerteaanvragen via mijn site?",
+            answer:
+              "Met een duidelijke pagina per soort klus, een korte aanvraagroute en een site die snel laadt op mobiel. Lees meer in [waarom je website geen aanvragen oplevert](/blog/waarom-levert-mijn-website-geen-aanvragen-op).",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Website design Rotterdam",
+      metaTitle: "Website design in Rotterdam | BlueStar",
+      metaDescription:
+        "Website design in Rotterdam? BlueStar works remotely from Amsterdam for Rotterdam businesses and trades. Custom built and easy to find locally.",
+      heading: ["", "Website design in Rotterdam", " for tradespeople and businesses"],
+      lead:
+        "Many Rotterdam businesses work at their customers' sites, spread across the city and the region. We build custom websites that make that clear and work remotely from Amsterdam. A meeting can be online or in Amsterdam.",
+      intent: "I would like to have a website built in Rotterdam.",
+      secondary: { label: "View pricing", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "By arrangement", unit: "custom quote" },
+        facts: ["Works remotely from Amsterdam", "Meeting online or in Amsterdam", "One fixed point of contact", "Hosting always included"],
+      },
+      card: { title: "Website in Rotterdam", desc: "A website for businesses in Rotterdam, built remotely." },
+      story: {"heading": ["From Amsterdam ", "to the Maas"], "intro": "BlueStar is based in Amsterdam and works remotely; we meet online or in Amsterdam. You have one point of contact and your site is usually live within 4 to 8 weeks.", "tip": {"title": "More enquiries from Rotterdam", "text": "Give each type of job its own page and keep the quote form short, so it's quick to send on a phone. Name the districts and towns where you really work, such as Kralingen, Delfshaven or Schiedam, and set up your Google Business Profile."}, "more": {"title": "How we work together", "text": "We start with a conversation about your work, your region and which jobs you'd like more of. You then see the site while it's being built and can respond before it goes live. After the introduction everything runs by email and phone."}},
+      price: {"label": "What it costs", "text": "A basic website starts at **€495** excl. VAT, maintenance from **€49** per month.", "links": "[All prices](/prijzen) · [Website design](/website-laten-maken) · [Contact](/contact)"},
+      faq: {
+        heading: ["Questions about a website in ", "Rotterdam"],
+        items: [
+          { question: "Are you based in Rotterdam?", answer: "No, BlueStar Development is based in Amsterdam. We work remotely for Rotterdam businesses. A meeting can be online or in Amsterdam." },
+          { question: "I work at customers' sites across the region. What do I put on my site?", answer: "Name the districts and towns where you really go and for which jobs. In your Google Business Profile you then set a service area instead of an address, so site and profile say the same thing." },
+          { question: "Is a bilingual website possible?", answer: "Yes, Dutch and English side by side is an optional extra that we agree on up front." },
+          { question: "How does working remotely go?", answer: "After an introduction online or in Amsterdam, everything runs by email and phone, with one fixed point of contact and a reply within 24 hours. You see the site while it's being built and respond before it goes live." },
+          { question: "How do I get more quote requests through my site?", answer: "With a clear page per type of job, a short request route and a site that loads fast on mobile. Read more in [why your website doesn't bring in enquiries](/blog/waarom-levert-mijn-website-geen-aanvragen-op)." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "website-laten-maken-den-haag",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken in Den Haag",
+    local: true,
+    areaServed: [
+      { "@type": "City", name: "Den Haag" },
+      { "@type": "Country", name: "Nederland" },
+    ],
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Foto (CC0, geen naamsvermelding nodig): het Binnenhof aan de Hofvijver.
+    heroImage: {
+      src: "/den-haag/hofvijver-1600.webp",
+      srcSet: [
+        { src: "/den-haag/hofvijver-960.webp", width: 960 },
+        { src: "/den-haag/hofvijver-1600.webp", width: 1600 },
+        { src: "/den-haag/hofvijver-2560.webp", width: 2560 },
+      ],
+      width: 2560,
+      height: 1826,
+      position: "50% 45%",
+      og: "/og/website-laten-maken-den-haag.jpg",
+      alt: {
+        nl: "Het Binnenhof aan de Hofvijver in Den Haag, met een gans op de kade",
+        en: "The Binnenhof on the Hofvijver pond in The Hague, with a goose on the quay",
+      },
+    },
+    scene: "route-den-haag",
+    blocks: ["scene", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
+    nl: {
+      breadcrumb: "Website laten maken Den Haag",
+      metaTitle: "Website laten maken Den Haag | BlueStar",
+      metaDescription: "Website laten maken in Den Haag? BlueStar werkt vanuit Amsterdam op afstand voor Haagse ondernemers en praktijken. Op maat en lokaal vindbaar.",
+      heading: ["", "Website laten maken in Den Haag", " voor ondernemers en praktijken"],
+      lead: "Je klanten willen snel zien wat je doet, waar je werkt en hoe ze een afspraak maken. Wij bouwen websites op maat die dat duidelijk maken en werken vanuit Amsterdam op afstand. Een gesprek kan online of in Amsterdam.",
+      intent: "Ik wil graag een website laten maken in Den Haag.",
+      secondary: {"label": "Bekijk de prijzen", "href": "/prijzen"},
+      panel: {"price": {"from": false, "value": "In overleg", "unit": "offerte op maat"}, "facts": ["Werkt op afstand vanuit Amsterdam", "Gesprek online of in Amsterdam", "Eén vast aanspreekpunt", "Hosting altijd inbegrepen"]},
+      card: {"title": "Website in Den Haag", "desc": "Een website voor ondernemers in Den Haag, gebouwd op afstand."},
+      story: {"heading": ["Van Amsterdam ", "naar de Hofvijver"], "intro": "We werken op afstand vanuit Amsterdam en hebben geen kantoor in Den Haag. Kennismaken doen we online of in Amsterdam, je hebt één vast aanspreekpunt en je site staat meestal binnen 4 tot 8 weken live.", "tip": {"title": "Duidelijk voor je Haagse klanten", "text": "Zet bovenaan wat je doet, in welke wijken je werkt, zoals het Zeeheldenkwartier, Loosduinen of Ypenburg, en hoe iemand je bereikt. Komen er ook klanten die geen Nederlands spreken, dan kan een Engelse versie naast de Nederlandse als optionele aanvulling."}, "more": {"title": "Zo werken we samen", "text": "We beginnen met een gesprek over je bedrijf, je klanten en wat de site moet doen. Daarna zie je de site tijdens het bouwen en kun je reageren voordat hij live gaat. De site is gemaakt om ook op een telefoon snel en prettig te werken."}},
+      faq: {
+        heading: ["Vragen over een website in ", "Den Haag"],
+        items: [
+          {"question": "Is BlueStar in Den Haag gevestigd?", "answer": "Nee, BlueStar Development is gevestigd in Amsterdam. We werken voor Haagse ondernemers op afstand. Een gesprek kan online of in Amsterdam."},
+          {"question": "Kan mijn site ook in het Engels?", "answer": "Ja. Nederlands en Engels naast elkaar is een optionele aanvulling die we vooraf met je afspreken."},
+          {"question": "Wat zet ik op de site van een praktijk of dienstverlener?", "answer": "Wat je doet en voor wie, waar je zit, wanneer je bereikbaar bent en hoe iemand een afspraak maakt. Houd medische of andere gevoelige gegevens uit een gewoon contactformulier."},
+          {"question": "Werkt mijn site ook goed op een telefoon?", "answer": "Ja. We bouwen eerst voor het kleine scherm, zodat adres, openingstijden en de contactknop snel te vinden zijn."},
+          {"question": "Hoe word ik gevonden in mijn eigen wijk?", "answer": "Noem de wijken waar je echt werkt en vul je Google Bedrijfsprofiel compleet in. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google)."},
+        ],
+      },
+      price: {"label": "Wat het kost", "text": "Een basiswebsite begint bij **€495** excl. btw, onderhoud vanaf **€49** per maand.", "links": "[Alle prijzen](/prijzen) · [Website laten maken](/website-laten-maken) · [Contact](/contact)"},
+    },
+    en: {
+      breadcrumb: "Website design The Hague",
+      metaTitle: "Website design in The Hague | BlueStar",
+      metaDescription: "Website design in The Hague? BlueStar works remotely from Amsterdam for businesses and practices in The Hague. Custom built and easy to find.",
+      heading: ["", "Website design in The Hague", " for businesses and practices"],
+      lead: "Your customers want to see quickly what you do, where you work and how to book. We build custom websites that make that clear and work remotely from Amsterdam. A meeting can be online or in Amsterdam.",
+      intent: "I would like to have a website built in The Hague.",
+      secondary: {"label": "View pricing", "href": "/prijzen"},
+      panel: {"price": {"from": false, "value": "By arrangement", "unit": "custom quote"}, "facts": ["Works remotely from Amsterdam", "Meeting online or in Amsterdam", "One fixed point of contact", "Hosting always included"]},
+      card: {"title": "Website in The Hague", "desc": "A website for businesses in The Hague, built remotely."},
+      story: {"heading": ["From Amsterdam ", "to the Hofvijver"], "intro": "We work remotely from Amsterdam and don't have an office in The Hague. We meet online or in Amsterdam, you have one fixed point of contact and your site is usually live within 4 to 8 weeks.", "tip": {"title": "Clear for your customers in The Hague", "text": "Put what you do at the top, the areas you work in, such as Zeeheldenkwartier, Loosduinen or Ypenburg, and how to reach you. If you also serve people who don't speak Dutch, an English version next to the Dutch one is an optional extra."}, "more": {"title": "How we work together", "text": "We start with a conversation about your business, your customers and what the site needs to do. You then see the site while it's being built and can respond before it goes live. It's made to work quickly and comfortably on a phone too."}},
+      faq: {
+        heading: ["Questions about a website in ", "The Hague"],
+        items: [
+          {"question": "Is BlueStar based in The Hague?", "answer": "No, BlueStar Development is based in Amsterdam. We work remotely for businesses in The Hague. A meeting can be online or in Amsterdam."},
+          {"question": "Can my site be in English too?", "answer": "Yes. Dutch and English side by side is an optional extra that we agree on up front."},
+          {"question": "What goes on the site of a practice or service provider?", "answer": "What you do and for whom, where you are, when you can be reached and how to book. Keep medical or other sensitive details out of an ordinary contact form."},
+          {"question": "Will my site work well on a phone?", "answer": "Yes. We build for the small screen first, so address, opening hours and the contact button are quick to find."},
+          {"question": "How do I get found in my own area?", "answer": "Name the areas where you really work and complete your Google Business Profile. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)."},
+        ],
+      },
+      price: {"label": "What it costs", "text": "A basic website starts at **€495** excl. VAT, maintenance from **€49** per month.", "links": "[All prices](/prijzen) · [Website design](/website-laten-maken) · [Contact](/contact)"},
+    },
+  },
+  {
+    slug: "website-laten-maken-kapper",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken voor kappers",
+    // Branchepagina zonder foto (nachtlucht-kop). Geen areaServed: de pagina geldt voor heel Nederland.
+    local: true,
+    // Lijntekening naast de kop (zie NicheArt in ServicePage): geen foto, wel een eigen gezicht.
+    heroArt: "barberpole",
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
+    scene: "salon",
+    blocks: ["scene", "price", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "wat-kost-een-website-per-jaar", "website-laten-maken-zzp"],
+    nl: {
+      breadcrumb: "Website laten maken kappers",
+      metaTitle: "Website laten maken voor kappers | BlueStar",
+      metaDescription:
+        "Website laten maken voor je kapperszaak? Met prijslijst, openingstijden, je werk en een link om af te spreken. Snel op mobiel, vanaf €495.",
+      heading: ["Website laten maken voor ", "kappers"],
+      lead:
+        "Een kapperswebsite hoeft niet groot te zijn, maar moet drie dingen doen: laten zien wat je kunt, duidelijk maken wat het kost en een klant in een paar tikken laten afspreken.",
+      intent: "Ik wil graag een website laten maken voor mijn kapperszaak.",
+      secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
+      panel: {
+        price: { from: true, value: "€495", unit: "basiswebsite, excl. btw" },
+        facts: ["Prijslijst en openingstijden direct zichtbaar", "Knop of link naar je afspraaksysteem", "Je beste werk als snelle foto's", "Hosting altijd inbegrepen"],
+      },
+      card: { title: "Website voor kappers", desc: "Een snelle site met prijslijst, werk en afspraak voor je kapperszaak." },
+      story: {"heading": ["Wat een klant ", "op de telefoon ziet"], "steps": ["Bovenaan: tot hoe laat je open bent en één knop om af te spreken.", "De prijslijst als tekst, leesbaar zonder in te zoomen.", "De knop opent het afspraaksysteem dat je al gebruikt.", "Je werk in beeld, snel geladen, met een link naar Instagram."]},
+      price: {"label": "Wat het kost", "text": "Voor een zelfstandige kapper is een basiswebsite vaak genoeg: vanaf **€495** excl. btw. Een salon met team krijgt een website op maat, in overleg geprijsd. Onderhoud kost vanaf **€49** per maand, hosting inbegrepen.", "links": "Alles staat op de [prijzenpagina](/prijzen)."},
+      faq: {
+        heading: ["Vragen van ", "kappers"],
+        items: [
+          {
+            question: "Kunnen klanten via mijn website een afspraak boeken?",
+            answer:
+              "Ja, via een duidelijke knop of link naar je bestaande afspraaksysteem. Heb je er nog geen, dan kunnen klanten bellen of mailen. Een eigen boekingssysteem is maatwerk.",
+          },
+          {
+            question: "Kan ik mijn Instagram op de website tonen?",
+            answer:
+              "Ja, maar liever niet als live feed: dat vertraagt de site. We zetten een selectie van je beste foto's als gewone afbeeldingen op de pagina en linken naar je Instagram-account.",
+          },
+          {
+            question: "Is een basiswebsite genoeg voor een kapper?",
+            answer:
+              "Voor een zelfstandige kapper vaak wel: één pagina met prijslijst, werk, openingstijden, adres en contactformulier. Extra pagina's, zoekmachine-optimalisatie en support na de lancering zitten er niet in. Daarvoor is de website op maat.",
+          },
+          {
+            question: "Wat moet er in de prijslijst op mijn website?",
+            answer:
+              "De behandelingen die klanten het vaakst boeken, met een prijs of een eerlijke 'vanaf'-prijs en een globale duur. Zet het als tekst op de pagina, niet als plaatje, zodat het snel laadt en op mobiel leesbaar blijft.",
+          },
+          {
+            question: "Hoe word ik gevonden als kapper in mijn buurt?",
+            answer:
+              "Met een compleet Google Bedrijfsprofiel en een snelle, mobielvriendelijke site waarop je wijk en je adres duidelijk staan. Garanderen dat je bovenaan komt kan niemand. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).",
+          },
+          {
+            question: "Bouwen jullie ook een webshop voor haarproducten?",
+            answer:
+              "Nee. We bouwen bedrijfswebsites en webapplicaties, geen webshops. Je kunt wel de producten die je verkoopt op je site laten zien, met de uitnodiging om in de zaak langs te komen.",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Website design hairdressers",
+      metaTitle: "Website design for hairdressers | BlueStar",
+      metaDescription:
+        "A website for your hair salon with price list, opening hours, your work and a link to book. Fast on mobile, from €495.",
+      heading: ["Website design for ", "hairdressers"],
+      lead:
+        "A hairdresser's website doesn't have to be big, but it has to do three things: show what you can do, make clear what it costs and let a customer book in a few taps.",
+      intent: "I would like to have a website built for my hair salon.",
+      secondary: { label: "View pricing", href: "/prijzen" },
+      panel: {
+        price: { from: true, value: "€495", unit: "basic website, excl. VAT" },
+        facts: ["Price list and opening hours up front", "Button or link to your booking system", "Your best work as fast photos", "Hosting always included"],
+      },
+      card: { title: "Website for hairdressers", desc: "A fast site with price list, work and booking for your salon." },
+      story: {"heading": ["What a customer sees ", "on their phone"], "steps": ["At the top: how late you're open and one button to book.", "The price list as text, readable without zooming in.", "The button opens the booking system you already use.", "Your work in view, quick to load, with a link to Instagram."]},
+      price: {"label": "What it costs", "text": "For an independent hairdresser a basic website is often enough: from **€495** excl. VAT. A salon with a team gets a custom website, priced by arrangement. Maintenance costs from **€49** per month, hosting included.", "links": "Everything is on the [pricing page](/prijzen)."},
+      faq: {
+        heading: ["Questions from ", "hairdressers"],
+        items: [
+          { question: "Can customers book through my website?", answer: "Yes, through a clear button or link to your existing booking system. If you don't have one yet, customers can call or email. A booking system of your own is custom work." },
+          { question: "Can I show my Instagram on the website?", answer: "Yes, but preferably not as a live feed: it slows the site down. We put a selection of your best photos on the page as plain images and link to your Instagram account." },
+          { question: "Is a basic website enough for a hairdresser?", answer: "For an independent hairdresser often yes: one page with price list, work, opening hours, address and contact form. Extra pages, search engine optimisation and support after launch are not included. That's what the custom website is for." },
+          { question: "What should be in the price list on my website?", answer: "The treatments customers book most often, with a price or an honest 'from' price and a rough duration. Put it on the page as text, not as a picture, so it loads fast and stays readable on mobile." },
+          { question: "How do I get found as a hairdresser in my area?", answer: "With a complete Google Business Profile and a fast, mobile-friendly site that clearly shows your district and address. Nobody can guarantee you'll rank first. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)." },
+          { question: "Do you also build a web shop for hair products?", answer: "No. We build business websites and web applications, not web shops. You can show the products you sell on your site, with an invitation to visit the salon." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "website-laten-maken-restaurant",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken voor restaurants",
+    // Branchepagina zonder foto (nachtlucht-kop). Geen areaServed: de pagina geldt voor heel Nederland.
+    local: true,
+    // Lijntekening naast de kop (zie NicheArt in ServicePage): geen foto, wel een eigen gezicht.
+    heroArt: "cloche",
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
+    scene: "restaurant",
+    blocks: ["scene", "price", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "wat-is-een-lighthouse-score", "wcag-toegankelijkheid-website"],
+    nl: {
+      breadcrumb: "Website laten maken restaurants",
+      metaTitle: "Website laten maken voor restaurants | BlueStar",
+      metaDescription:
+        "Website en reserveringssysteem op maat voor je restaurant: menukaart als tekst, tafels reserveren, openingstijden en route. Snel op mobiel.",
+      heading: ["Website laten maken voor ", "restaurants"],
+      lead:
+        "Gasten kijken eerst op hun telefoon: wat staat er op de kaart, tot hoe laat zijn jullie open en kan ik een tafel reserveren? Wij bouwen een snelle website waarop ze dat in een paar seconden vinden, en een reserveringssysteem dat we vanaf nul voor jouw restaurant maken.",
+      intent: "Ik wil graag een website laten maken voor mijn restaurant.",
+      secondary: { label: "Bekijk de prijzen", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "In overleg", unit: "offerte op maat" },
+        facts: ["Reserveringssysteem op maat, vanaf nul gebouwd", "Menukaart als tekst, geen zware pdf", "Route en allergenen duidelijk vermeld", "Hosting altijd inbegrepen"],
+      },
+      card: { title: "Website voor restaurants", desc: "Menukaart, reserveren en openingstijden op een snelle site." },
+      story: {"heading": ["Van menukaart ", "tot gereserveerde tafel"], "steps": ["Gasten zien meteen tot hoe laat de keuken open is.", "De kaart als tekst, met allergenen bij elk gerecht.", "Reserveren in een systeem dat we vanaf nul voor jouw zaak bouwen.", "De gast krijgt een bevestiging, jij ziet de avond in één overzicht."]},
+      price: {"label": "Wat het kost", "text": "Een website op maat prijzen we in overleg. Het reserveringssysteem krijgt een eigen offerte, want we bouwen het als [webapplicatie op maat](/webapplicatie-laten-maken). Alleen de basis nodig? Een basiswebsite begint bij **€495** excl. btw, onderhoud bij **€49** per maand.", "links": "Alles staat op de [prijzenpagina](/prijzen)."},
+      faq: {
+        heading: ["Vragen van ", "restaurants"],
+        items: [
+          {
+            question: "Kunnen gasten via de website reserveren?",
+            answer:
+              "Ja. We bouwen een reserveringssysteem op maat voor je restaurant, met jouw tafels en tijden. Wil je het simpel houden, dan kan ook een telefoonnummer dat op mobiel direct belt.",
+          },
+          {
+            question: "Waarom een eigen reserveringssysteem in plaats van een bestaand pakket?",
+            answer:
+              "Omdat het precies werkt zoals jouw restaurant en de gegevens van je gasten bij jou blijven. Een eigen systeem is wel maatwerk: het wordt apart geprijsd en heeft onderhoud nodig. Lees meer bij [webapplicatie laten maken](/webapplicatie-laten-maken).",
+          },
+          {
+            question: "Waarom geen pdf als menukaart?",
+            answer:
+              "Een pdf is vaak zwaar, opent traag op een telefoon en is lastig te lezen. Gewone tekst op de pagina laadt direct en past zich aan het scherm aan.",
+          },
+          {
+            question: "Hoe zet ik allergenen op de website?",
+            answer:
+              "Per gerecht, of met een duidelijke verwijzing naar waar gasten die informatie vinden en wie ze erover kunnen spreken. Gasten moeten het kunnen vinden zonder te hoeven vragen.",
+          },
+          {
+            question: "Kan de menukaart ook in het Engels?",
+            answer:
+              "Ja, een tweede taal (Nederlands en Engels) is een optionele aanvulling die we vooraf met je afspreken. Handig voor toeristen en internationale gasten.",
+          },
+          {
+            question: "Bouwen jullie ook een bestelmodule of webshop voor afhalen?",
+            answer:
+              "Nee. We bouwen bedrijfswebsites en webapplicaties, geen webshops. Wel linken we duidelijk naar het platform dat je zelf gebruikt voor bestellen, afhalen of bezorgen.",
+          },
+          {
+            question: "Wat kost een website voor mijn restaurant?",
+            answer:
+              "Een website op maat prijzen we in overleg, omdat de prijs afhangt van het aantal pagina's, de functies en of je teksten en foto's klaar zijn. Een reserveringssysteem op maat krijgt een eigen offerte. Een basiswebsite begint bij €495 excl. btw. Zie de [prijzenpagina](/prijzen).",
+          },
+        ],
+      },
+    },
+    en: {
+      breadcrumb: "Website design restaurants",
+      metaTitle: "Website design for restaurants | BlueStar",
+      metaDescription:
+        "A custom website and booking system for your restaurant: menu as text, table reservations, opening hours and directions. Fast on mobile.",
+      heading: ["Website design for ", "restaurants"],
+      lead:
+        "Guests look on their phone first: what's on the menu, how late are you open and can I book a table? We build a fast website where they find that in a few seconds, and a booking system we make from scratch for your restaurant.",
+      intent: "I would like to have a website built for my restaurant.",
+      secondary: { label: "View pricing", href: "/prijzen" },
+      panel: {
+        price: { from: false, value: "By arrangement", unit: "custom quote" },
+        facts: ["Custom booking system, built from scratch", "Menu as text, no heavy PDF", "Directions and allergens clearly stated", "Hosting always included"],
+      },
+      card: { title: "Website for restaurants", desc: "Menu, booking and opening hours on a fast site." },
+      story: {"heading": ["From menu ", "to booked table"], "steps": ["Guests see straight away how late the kitchen is open.", "The menu as text, with allergens next to every dish.", "Booking in a system we build from scratch for your place.", "The guest gets a confirmation, you see the evening in one overview."]},
+      price: {"label": "What it costs", "text": "A custom website is priced by arrangement. The booking system gets its own quote, because we build it as a [custom web application](/webapplicatie-laten-maken). Only need the basics? A basic website starts at **€495** excl. VAT, maintenance at **€49** per month.", "links": "Everything is on the [pricing page](/prijzen)."},
+      faq: {
+        heading: ["Questions from ", "restaurants"],
+        items: [
+          { question: "Can guests book through the website?", answer: "Yes. We build a booking system to measure for your restaurant, with your tables and times. If you want to keep it simple, a phone number that calls directly on mobile also works." },
+          { question: "Why your own booking system instead of an existing package?", answer: "Because it works exactly like your restaurant and your guests' details stay with you. A system of your own is custom work though: it is priced separately and needs maintenance. Read more at [web application development](/webapplicatie-laten-maken)." },
+          { question: "Why not a PDF as the menu?", answer: "A PDF is often heavy, opens slowly on a phone and is hard to read. Plain text on the page loads instantly and adapts to the screen." },
+          { question: "How do I put allergens on the website?", answer: "Per dish, or with a clear pointer to where guests find that information and who they can ask. Guests should be able to find it without having to ask." },
+          { question: "Can the menu be in English too?", answer: "Yes, a second language (Dutch and English) is an optional extra that we agree on up front. Handy for tourists and international guests." },
+          { question: "Do you also build an ordering module or web shop for takeaway?", answer: "No. We build business websites and web applications, not web shops. We do link clearly to the platform you use for ordering, takeaway or delivery." },
+          { question: "What does a website for my restaurant cost?", answer: "A custom website is priced by arrangement, because the price depends on the number of pages, the features and whether your copy and photos are ready. A booking system made to measure gets its own quote. A basic website starts at €495 excl. VAT. See the [pricing page](/prijzen)." },
+        ],
+      },
+    },
+  },
+  {
+    slug: "website-laten-maken-schilder",
+    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    icon: "website",
+    serviceType: "Website laten maken voor schilders",
+    local: true,
+    heroArt: "roller",
+    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
+    scene: "painter",
+    blocks: ["scene", "price", "faq"],
+    articles: ["website-vindbaar-maken-in-google", "wat-kost-een-website-per-jaar", "website-laten-maken-zzp"],
+    nl: {
+      "breadcrumb": "Website laten maken schilders",
+      "metaTitle": "Website laten maken voor schilders | BlueStar",
+      "metaDescription": "Website laten maken voor je schildersbedrijf? Met je diensten, foto's van je werk en een knop voor een offerte. Snel op mobiel, vanaf €495.",
+      "heading": [
+        "Website laten maken voor ",
+        "schilders"
+      ],
+      "lead": "Wie een schilder zoekt, wil drie dingen weten: wat je doet, hoe je werk eruitziet en hoe je een offerte krijgt. Een goede website laat dat in een paar seconden zien.",
+      "intent": "Ik wil graag een website laten maken voor mijn schildersbedrijf.",
+      "secondary": {
+        "label": "Bekijk de prijzen",
+        "href": "/prijzen"
+      },
+      "panel": {
+        "price": {
+          "from": true,
+          "value": "€495",
+          "unit": "basiswebsite, excl. btw"
+        },
+        "facts": [
+          "Diensten en werkgebied direct zichtbaar",
+          "Knop om een offerte aan te vragen",
+          "Je werk als snelle foto's",
+          "Hosting altijd inbegrepen"
+        ]
+      },
+      "card": {
+        "title": "Website voor schilders",
+        "desc": "Een snelle site met je diensten, je werk en een offerteknop."
+      },
+      "story": {
+        "heading": [
+          "Wat een klant ",
+          "van je werk ziet"
+        ],
+        "steps": [
+          "Bovenaan: waar je werkt en één knop voor een offerte.",
+          "Je diensten op een rij, met een richtprijs waar dat kan.",
+          "De knop opent een kort formulier voor de klus.",
+          "Foto's van opgeleverd werk, snel geladen op elke telefoon."
+        ]
+      },
+      "price": {
+        "label": "Wat het kost",
+        "text": "Voor een zelfstandige schilder is een basiswebsite vaak genoeg: vanaf **€495** excl. btw. Een bedrijf met meerdere diensten krijgt een website op maat, in overleg geprijsd. Onderhoud kost vanaf **€49** per maand, hosting inbegrepen.",
+        "links": "Alles staat op de [prijzenpagina](/prijzen)."
+      },
+      "faq": {
+        "heading": [
+          "Vragen van ",
+          "schilders"
+        ],
+        "items": [
+          {
+            "question": "Kunnen klanten via mijn website een offerte aanvragen?",
+            "answer": "Ja, via een kort formulier waarin de klant het soort klus, de plaats en een omschrijving invult. Je krijgt de aanvraag in je mail."
+          },
+          {
+            "question": "Welke foto's van mijn schilderwerk zet ik op de site?",
+            "answer": "Een paar goede foto's van echt, opgeleverd werk zeggen meer dan veel matige. Voor en na naast elkaar werkt goed. Vraag de bewoner wel eerst om toestemming."
+          },
+          {
+            "question": "Moet ik prijzen voor schilderwerk op mijn website zetten?",
+            "answer": "Dat hoeft niet. Een richtprijs voor veelvoorkomende klussen helpt wel om passende aanvragen te krijgen. Zet er dan bij waar de prijs van afhangt, zoals de ondergrond en het aantal vierkante meters."
+          },
+          {
+            "question": "Heb ik als schilder een website nodig als ik al via platforms werk?",
+            "answer": "Het hoeft niet, maar een eigen site is van jou. Klanten die je naam horen kunnen daar je werk bekijken en je rechtstreeks benaderen."
+          },
+          {
+            "question": "Hoe vinden mensen in mijn regio mijn schildersbedrijf?",
+            "answer": "Met een compleet Google Bedrijfsprofiel en een snelle site waarop je diensten en werkgebied duidelijk staan. Een hoge positie kan niemand garanderen. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google)."
+          }
+        ]
+      }
+    },
+    en: {
+      "breadcrumb": "Website design painters",
+      "metaTitle": "Website design for painters | BlueStar",
+      "metaDescription": "A website for your painting business with your services, photos of your work and a quote button. Fast on mobile, from €495.",
+      "heading": [
+        "Website design for ",
+        "painters"
+      ],
+      "lead": "Someone looking for a painter wants to know three things: what you do, what your work looks like and how to get a quote. A good website shows that in a few seconds.",
+      "intent": "I would like to have a website built for my painting business.",
+      "secondary": {
+        "label": "View pricing",
+        "href": "/prijzen"
+      },
+      "panel": {
+        "price": {
+          "from": true,
+          "value": "€495",
+          "unit": "basic website, excl. VAT"
+        },
+        "facts": [
+          "Services and work area up front",
+          "Button to request a quote",
+          "Your work as fast photos",
+          "Hosting always included"
+        ]
+      },
+      "card": {
+        "title": "Website for painters",
+        "desc": "A fast site with your services, your work and a quote button."
+      },
+      "story": {
+        "heading": [
+          "What a customer sees ",
+          "of your work"
+        ],
+        "steps": [
+          "At the top: where you work and one button for a quote.",
+          "Your services in a list, with a guide price where possible.",
+          "The button opens a short form about the job.",
+          "Photos of finished work, quick to load on any phone."
+        ]
+      },
+      "price": {
+        "label": "What it costs",
+        "text": "For an independent painter a basic website is often enough: from **€495** excl. VAT. A business with several services gets a custom website, priced by arrangement. Maintenance costs from **€49** per month, hosting included.",
+        "links": "Everything is on the [pricing page](/prijzen)."
+      },
+      "faq": {
+        "heading": [
+          "Questions from ",
+          "painters"
+        ],
+        "items": [
+          {
+            "question": "Can customers request a quote through my website?",
+            "answer": "Yes, through a short form where the customer fills in the type of job, the town and a description. The request arrives in your email."
+          },
+          {
+            "question": "Which photos of my paintwork should I show?",
+            "answer": "A few good photos of real, finished work say more than many average ones. Before and after side by side works well. Ask the resident for permission first."
+          },
+          {
+            "question": "Should I put painting prices on my website?",
+            "answer": "You don't have to. A guide price for common jobs does help you get suitable requests. Add what the price depends on, such as the surface and the number of square metres."
+          },
+          {
+            "question": "Do I need a website if I already get work through platforms?",
+            "answer": "Not necessarily, but your own site belongs to you. People who hear your name can see your work there and contact you directly."
+          },
+          {
+            "question": "How do people in my area find my painting business?",
+            "answer": "With a complete Google Business Profile and a fast site that clearly shows your services and work area. Nobody can guarantee a high position. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)."
+          }
+        ]
+      }
     },
   },
   {

@@ -83,7 +83,14 @@ function servicePage(slug) {
       `- **${nl.pricing.maintenanceTitle}**: ${nl.pricing.maintenancePrice}`
     );
   }
-  blocks.push(...p.sections.map((s) => `## ${s.heading}\n\n${s.body}`));
+  if (p.story) {
+    // Lokale en branchepagina's: de stappen van de scène en de prijszin.
+    blocks.push(`## ${heading(p.story.heading)}`);
+    if (p.story.steps) blocks.push(p.story.steps.map((x) => `- ${x}`).join("\n"));
+    else blocks.push(p.story.intro, `### ${p.story.tip.title}`, p.story.tip.text, `### ${p.story.more.title}`, p.story.more.text);
+    blocks.push(`## ${p.price.label}`, `${p.price.text}\n\n${p.price.links}`);
+  }
+  blocks.push(...(p.sections ?? []).map((s) => `## ${s.heading}\n\n${s.body}`));
   blocks.push(faqBlock(p.faq.items, heading(p.faq.heading)), `Bijgewerkt: ${p.updatedAt}`, footer());
   return doc(...blocks);
 }
@@ -100,6 +107,7 @@ function services() {
       s.points.map((x) => `- ${x}`).join("\n"),
       `**${p.catalog.priceLabel}:** ${priceLine} · **${p.catalog.termLabel}:** ${s.term}`,
       s.note ? `${s.note.text} [${s.note.link}](${s.note.href})` : "",
+      s.local ? `${s.local.label} ${s.local.links.map((l) => `[${l.label}](${l.href})`).join(", ")}` : "",
     ]
       .filter(Boolean)
       .join("\n\n");
