@@ -33,41 +33,6 @@ function isActive(link, pathname) {
   return pathname === link.href || pathname.startsWith(`${link.href}/`);
 }
 
-function LangToggle({ lang, setLang, label, onDark = false }) {
-  return (
-    <div
-      role="group"
-      aria-label={label}
-      className={`flex items-center rounded-full border p-0.5 text-sm font-semibold ${
-        onDark ? "border-white/40" : "border-line-strong"
-      }`}
-    >
-      {["nl", "en"].map((l) => {
-        const active = lang === l;
-        return (
-          <button
-            key={l}
-            type="button"
-            onClick={() => setLang(l)}
-            aria-pressed={active}
-            className={`h-[2.375rem] w-11 rounded-full uppercase transition-colors duration-150 ${
-              active
-                ? onDark
-                  ? "bg-white text-brand"
-                  : "bg-brand text-white"
-                : onDark
-                ? "text-white hover:bg-white/15"
-                : "text-ink hover:text-brand"
-            }`}
-          >
-            {l}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 const LANGUAGES = [
   { code: "nl", name: "Nederlands" },
   { code: "en", name: "English" },
@@ -77,7 +42,7 @@ const LANGUAGES = [
 // menu opent. Menu-patroon (menuitemradio): pijltjes bewegen, Enter kiest,
 // Escape sluit en geeft de focus terug aan de knop. Het volschermmenu op
 // mobiel houdt de grote schakelaar.
-function LangMenu({ lang, setLang, label }) {
+function LangMenu({ lang, setLang, label, compact = false }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
@@ -133,7 +98,7 @@ function LangMenu({ lang, setLang, label }) {
   return (
     <div
       ref={rootRef}
-      className={`lang-menu${open ? " is-open" : ""}`}
+      className={`lang-menu${open ? " is-open" : ""}${compact ? " lang-menu--compact" : ""}`}
       onBlur={(e) => {
         if (open && !rootRef.current?.contains(e.relatedTarget)) setOpen(false);
       }}
@@ -279,6 +244,8 @@ export default function Navbar() {
             </a>
           </div>
 
+          <div className="flex items-center gap-1 lg:hidden">
+          <LangMenu lang={lang} setLang={setLang} label={t.nav.langLabel} compact />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -295,6 +262,7 @@ export default function Navbar() {
               <span />
             </span>
           </button>
+          </div>
         </div>
       </nav>
 
@@ -324,7 +292,6 @@ export default function Navbar() {
           <a href={contactHref} onClick={closeMenu} className="btn btn-light w-full">
             {t.nav.cta}
           </a>
-          <LangToggle lang={lang} setLang={setLang} label={t.nav.langLabel} onDark />
         </div>
       </div>
     </header>

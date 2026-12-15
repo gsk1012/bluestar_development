@@ -430,6 +430,15 @@ h3 {
   background: rgb(64 56 245 / 0.07);
 }
 
+/* Naast de hamburger op mobiel: alleen wereldbol en taalcode, geen pijltje. */
+.lang-menu--compact .lang-menu__button {
+  padding: 0 0.5rem;
+}
+
+.lang-menu--compact .lang-menu__caret {
+  display: none;
+}
+
 .lang-menu__caret {
   transition: transform 250ms var(--ease-out);
 }
