@@ -277,6 +277,8 @@ const nl = {
     ],
   },
   blog: {
+    share: "Deel dit artikel",
+    shareCopied: "Link gekopieerd. Plak hem in je Instagram-bericht of verhaal.",
     heading: ["Uit ons ", "blog"],
     subheading:
       "Hoe snel moet een website zijn? Wat meet Google precies, en wat betekent toegankelijkheid voor jouw site? In ons blog leggen we het uit in gewone taal, zodat je betere keuzes maakt voor je eigen website.",

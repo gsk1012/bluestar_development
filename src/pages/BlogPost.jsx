@@ -9,6 +9,7 @@ import Footer from "../components/Footer";
 import Heading from "../components/Heading";
 import BlogCover from "../components/BlogCover";
 import Prose from "../components/Prose";
+import ShareLinks from "../components/ShareLinks";
 
 const SKY_SRCSET = [960, 1600, 2560].map((w) => `/hero/sky-${w}.webp ${w}w`).join(", ");
 
@@ -185,7 +186,9 @@ export default function BlogPost({ slug: slugProp }) {
             <Section key={section.heading} heading={section.heading} body={section.body} />
           ))}
 
-          <aside className="mt-16 rounded-[14px_var(--radius-big)_14px_14px] bg-brand px-[clamp(1.75rem,4vw,3rem)] py-[clamp(2rem,4vw,3rem)] text-white">
+          <ShareLinks key={post.slug} url={`${BASE}/blog/${post.slug}`} title={post.title} />
+
+          <aside className="mt-16 rounded-[14px_5.5rem_14px_14px] bg-brand px-[clamp(1.75rem,4vw,3rem)] py-[clamp(2rem,4vw,3rem)] text-white">
             <Heading parts={b.ctaHeading} className="text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] [&_.accent]:text-white" />
             <p className="mt-3 max-w-lg text-on-dark-soft">{b.ctaBody}</p>
             {/* Gewone link: de homepage is voorgerenderd, dus de browser springt zelf naar #contact. */}

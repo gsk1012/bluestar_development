@@ -272,6 +272,8 @@ const en = {
     ],
   },
   blog: {
+    share: "Share this article",
+    shareCopied: "Link copied. Paste it into your Instagram message or story.",
     heading: ["From our ", "blog"],
     subheading:
       "How fast should a website be? What exactly does Google measure, and what does accessibility mean for your site? Our blog explains it in plain language, so you make better choices for your own website.",
