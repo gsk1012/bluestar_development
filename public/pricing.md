@@ -83,6 +83,7 @@ Neem contact op voor een vrijblijvende offerte op maat:
 
 - E-mail: [info@bluestardevelopment.nl](mailto:info@bluestardevelopment.nl)
 - Telefoon: +31 6 86 47 72 49
+- KvK: 42253151
 - Website: [https://bluestardevelopment.nl/#contact](https://bluestardevelopment.nl/#contact)
 
 _Prijzen zijn exclusief BTW. Laatste update: 2026-06-18._

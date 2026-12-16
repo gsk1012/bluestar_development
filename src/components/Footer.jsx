@@ -125,7 +125,7 @@ export default function Footer() {
             <div className="mt-12 flex flex-col gap-6 text-[0.9375rem] sm:flex-row sm:items-center sm:justify-between">
               <p className="text-ink-soft">
                 &copy; {new Date().getFullYear()} BlueStar Development.{" "}
-                {f.copyright}
+                {f.copyright} KvK 42253151
               </p>
               <div className="flex flex-wrap gap-x-7 gap-y-2">
                 {[

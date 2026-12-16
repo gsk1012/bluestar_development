@@ -41,5 +41,5 @@ There is no public API for booking projects. An agent should:
 - Web application: custom quote after a scoping call.
 - Maintenance and support: from €49 per month excl. VAT, cancellable monthly with one month's notice.
 - Hosting with SSL is included with every website.
-- Languages: Dutch and English. Based in Amsterdam; works with clients across the Netherlands, mostly remotely.
+- Languages: Dutch and English. Based in Amsterdam (Chamber of Commerce/KvK: 42253151); works with clients across the Netherlands, mostly remotely.
 - Founder and point of contact: Gurpreet Singh.
