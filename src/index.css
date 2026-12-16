@@ -1004,6 +1004,33 @@ h3 {
   );
 }
 
+/* Branchepagina's op de telefoon: een hogere kop, met het kruimelpad
+   bovenaan en de tekst midden in de lucht. */
+@media (max-width: 639px) {
+  .sky-intro:has(.niche-art) {
+    display: flex;
+    flex-direction: column;
+    min-height: 75svh;
+  }
+  .sky-intro:has(.niche-art) > .wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+  .sky-intro:has(.niche-art) > .wrap > .grid {
+    margin-block: auto;
+  }
+  .sky-intro:has(.niche-art) .sky-intro__actions {
+    margin-top: 3rem;
+  }
+}
+
+/* Werkgebiedpagina's op de telefoon: de fotohero iets hoger. */
+@media (max-width: 639px) {
+  header.photo-hero { min-height: 80svh; }
+}
+
 /* Een witte kaart rechts (aside) houdt de gewone tekstkleur. */
 .sky-intro aside {
   color: var(--color-ink);
