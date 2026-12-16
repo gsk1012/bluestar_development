@@ -205,13 +205,15 @@ const en = {
   },
   testimonials: {
     heading: ["What clients ", "say about us"],
+    caseLink: "View the case",
     subheading:
-      "We build for business owners who want a site that simply works, without hassle. What counts is the result: more enquiries, a professional first impression and a collaboration without surprises. Here's what clients say about it.",
+      "A site only counts when it delivers. Here's what the owner of Prince Schilder, a painting company in Amsterdam, says about the result.",
     items: [
       {
         quote:
           "Since the new site we get far more enquiries. Customers find us more easily and the first impression is immediately professional.",
         name: "Gurdeep Singh",
+        project: "prince-schilder",
         role: "Owner, Prince Schilder",
         photoNote: "Illustrative photo, not the client.",
       },

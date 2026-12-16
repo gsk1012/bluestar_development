@@ -210,13 +210,15 @@ const nl = {
   },
   testimonials: {
     heading: ["Wat klanten ", "over ons", " zeggen"],
+    caseLink: "Bekijk de case",
     subheading:
-      "We bouwen voor ondernemers die een site willen die gewoon werkt, zonder gedoe. Wat telt is het resultaat: meer aanvragen, een professionele eerste indruk en een samenwerking zonder verrassingen. Dit vertellen opdrachtgevers erover.",
+      "Een site telt pas als hij iets oplevert. Dit zegt de eigenaar van Prince Schilder, een schildersbedrijf in Amsterdam, over het resultaat.",
     items: [
       {
         quote:
           "Sinds de nieuwe site krijgen we veel meer aanvragen. Klanten vinden ons nu makkelijker en de eerste indruk is meteen professioneel.",
         name: "Gurdeep Singh",
+        project: "prince-schilder",
         role: "Eigenaar, Prince Schilder",
         photoNote: "Foto ter illustratie, niet de opdrachtgever.",
       },

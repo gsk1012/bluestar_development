@@ -1,53 +1,51 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { projects } from "../data/projects";
 import Heading from "./Heading";
 
-// Initialen in plaats van portretfoto's: stockgezichten naast echte namen van
-// opdrachtgevers lezen als nep, precies in de sectie die vertrouwen moet geven.
-function initials(name) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
+/**
+ * Eén uitgelichte review: kop links, quote groot rechts. Geen screenshot,
+ * want het werk zelf staat al in de sectie "Werk waar we trots op zijn".
+ */
 export default function Testimonials() {
   const { t } = useLanguage();
   const te = t.testimonials;
+  const item = te.items[0];
+  const project = projects.find((p) => p.slug === item.project);
 
   return (
     <section id="reviews" className="band section">
       <div className="wrap">
-        {/* Gecentreerd op desktop, met de quotes eronder: twee naast elkaar, of één in het midden. */}
-        <div className="max-w-3xl lg:mx-auto lg:text-center">
-          <Heading parts={te.heading} />
-          <p className="lead mt-4 max-w-[40rem] lg:mx-auto">{te.subheading}</p>
-        </div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:items-center lg:gap-16">
+          <div>
+            <Heading parts={te.heading} />
+            <p className="lead mt-4 max-w-[32rem]">{te.subheading}</p>
+          </div>
 
-        <div className={`mt-12 grid gap-6 ${te.items.length > 1 ? "lg:grid-cols-2" : "mx-auto max-w-3xl"}`}>
-          {te.items.map((item) => (
-            <figure
-              key={item.name}
-              className="flex flex-col rounded-card bg-ground p-[clamp(1.75rem,3vw,2.75rem)] shadow-soft"
-            >
-              <blockquote className="mb-8 text-pretty text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] font-normal leading-[1.45] tracking-[-0.01em]">
-                “{item.quote}”
-              </blockquote>
-              <figcaption className="mt-auto flex items-center gap-4 border-t border-line pt-6">
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-[0.9375rem] font-bold tracking-wide text-white"
+          <figure className="rounded-card bg-ground p-[clamp(1.75rem,4vw,3.5rem)] shadow-soft">
+            <blockquote className="text-pretty text-[clamp(1.5rem,1.15rem+1.2vw,2.25rem)] font-normal leading-[1.3] tracking-[-0.02em]">
+              <span aria-hidden="true" className="-ml-[0.45em] text-brand">“</span>
+              {item.quote}
+              <span aria-hidden="true" className="text-brand">”</span>
+            </blockquote>
+
+            <figcaption className="mt-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-line pt-6">
+              <div>
+                <span className="block font-bold">{item.name}</span>
+                <span className="block text-[0.9375rem] text-ink-soft">{item.role}</span>
+              </div>
+              {project && (
+                <Link
+                  to={`/portfolio/${project.slug}`}
+                  className="group inline-flex items-center gap-2 text-[0.9375rem] font-bold text-brand"
                 >
-                  {initials(item.name)}
-                </span>
-                <div className="min-w-0">
-                  <span className="block font-bold">{item.name}</span>
-                  <span className="block text-[0.9375rem] text-ink-soft">{item.role}</span>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
+                  {te.caseLink}
+                  <ArrowRight size={16} weight="bold" className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </Link>
+              )}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
