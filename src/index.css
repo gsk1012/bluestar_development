@@ -1004,27 +1004,27 @@ h3 {
   );
 }
 
-/* Branchepagina's op de telefoon: een hogere kop, met het kruimelpad
-   bovenaan en de tekst midden in de lucht. */
+/* Branchepagina's op de telefoon: zelfde hoogte, opbouw en marges als de
+   fotohero van de werkgebiedpagina's (.photo-hero__*). */
 @media (max-width: 639px) {
   .sky-intro:has(.niche-art) {
     display: flex;
     flex-direction: column;
-    min-height: 86svh;
+    min-height: 90svh;
   }
   .sky-intro:has(.niche-art) > .wrap {
     display: flex;
     flex: 1;
     flex-direction: column;
+    justify-content: center;
     width: 100%;
+    padding-top: 1rem;
+    padding-bottom: 2.5rem;
   }
-  .sky-intro:has(.niche-art) > .wrap > .grid {
-    margin-block: auto;
-    padding-block: 2.5rem 1rem;
-  }
-  .sky-intro:has(.niche-art) .sky-intro__actions {
-    margin-top: 3rem;
-  }
+  .sky-intro:has(.niche-art) > .wrap > .grid { margin-top: 1rem; }
+  .sky-intro:has(.niche-art) .sky-intro__title { font-size: 2.125rem; }
+  .sky-intro:has(.niche-art) .sky-intro__lead { margin-top: 1.25rem; }
+  .sky-intro:has(.niche-art) .sky-intro__actions { margin-top: 1.5rem; }
 }
 
 /* Werkgebiedpagina's op de telefoon: de fotohero iets hoger. */
