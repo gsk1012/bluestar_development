@@ -16,6 +16,34 @@ export default function MessageTab() {
   const { t } = useLanguage();
   const [entered, setEntered] = useState(false);
   const [onDark, setOnDark] = useState(false);
+  // Op een telefoon zit het tabblad half buiten beeld: de eerste tik schuift
+  // het uit, de tweede opent WhatsApp.
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const startY = window.scrollY;
+    const close = () => setOpen(false);
+    const onScroll = () => Math.abs(window.scrollY - startY) > 40 && close();
+    const onPointer = (e) => !e.target.closest?.(".message-tab") && close();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  // e.detail is 0 bij Enter: toetsenbordgebruikers zien het tabblad al
+  // uitgeschoven door de focus en gaan meteen door.
+  const onClick = (e) => {
+    if (!open && e.detail !== 0 && window.matchMedia("(max-width: 639px)").matches) {
+      e.preventDefault();
+      setOpen(true);
+    } else {
+      setOpen(false);
+    }
+  };
 
   useEffect(() => {
     let frame = 0;
@@ -48,6 +76,8 @@ export default function MessageTab() {
       target="_blank"
       rel="noopener noreferrer"
       className="message-tab"
+      onClick={onClick}
+      data-open={open || undefined}
       data-hidden={!entered || undefined}
       data-on-dark={onDark || undefined}
       aria-hidden={!entered || undefined}

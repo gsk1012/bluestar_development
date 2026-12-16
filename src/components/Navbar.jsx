@@ -291,11 +291,6 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="mobile-nav__foot flex w-full max-w-xs flex-col items-center border-t border-white/30">
-          <a href={contactHref} onClick={closeMenu} className="btn btn-light w-full">
-            {t.nav.cta}
-          </a>
-        </div>
       </div>
     </header>
   );

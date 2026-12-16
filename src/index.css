@@ -701,13 +701,7 @@ h3 {
 }
 
 .mobile-nav__list {
-  margin-top: auto;
-}
-
-.mobile-nav__foot {
-  margin-bottom: auto;
-  gap: clamp(1rem, 2.5svh, 1.5rem);
-  padding-top: clamp(1.25rem, 3svh, 2rem);
+  margin-block: auto;
 }
 
 .mobile-nav__item {
@@ -3939,6 +3933,17 @@ textarea.field {
     transform 0.35s var(--ease-out),
     visibility 0s 0.35s;
 }
+/* Telefoon: de drie keuzes van het cookiepaneel passen op één rij. */
+@media (max-width: 639px) {
+  .cookie-actions > button { font-size: clamp(0.6875rem, 3.1vw, 0.875rem); }
+  .cookie-actions > .btn { padding-inline: 0.75rem; }
+}
+/* Onder 360px past het niet meer: dan liever twee regels dan afsnijden. */
+@media (max-width: 359px) {
+  .cookie-actions { flex-wrap: wrap; row-gap: 0.5rem; }
+}
+html.has-open-menu .cookie-banner,
+html.has-open-menu .cookie-fab,
 html.has-open-menu .message-tab {
   visibility: hidden;
 }
@@ -3959,6 +3964,22 @@ html.has-open-menu .message-tab {
   .message-tab svg { width: 18px; height: 18px; }
   .message-tab__long { display: none; }
   .message-tab__short { display: inline; }
+  /* Weggeschoven: alleen een randje van 1rem blijft zichtbaar. */
+  .message-tab:not([data-hidden]) {
+    --tab-x: calc(1rem + var(--tab-bleed) - 100%);
+  }
+  .message-tab:not([data-hidden])[data-open],
+  .message-tab:not([data-hidden]):focus-visible {
+    --tab-x: var(--tab-bleed);
+  }
+  /* Ruimer raakvlak dan het zichtbare randje. */
+  .message-tab::after {
+    content: "";
+    position: absolute;
+    /* Door de halve draai is "left" hier de kant richting het scherm. */
+    inset: 0 0 0 -0.75rem;
+  }
+  .message-tab[data-open]::after { content: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .message-tab,

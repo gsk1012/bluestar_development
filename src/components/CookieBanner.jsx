@@ -134,7 +134,7 @@ export default function CookieBanner() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="group fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-ground shadow-soft transition-colors duration-200 hover:border-brand hover:bg-brand"
+            className="cookie-fab group fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-ground shadow-soft transition-colors duration-200 hover:border-brand hover:bg-brand"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="text-ink-soft transition-colors group-hover:text-white">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" strokeWidth="1.5"/>
@@ -174,17 +174,17 @@ export default function CookieBanner() {
             aria-label={ck.dialogBanner}
             {...slideUp}
             transition={{ duration: 0.35, ease: EASE }}
-            className="fixed bottom-0 left-0 right-0 z-50 p-0 md:p-4"
+            className="cookie-banner fixed bottom-0 left-0 right-0 z-50 p-0 md:p-4"
           >
-            <div className="mx-auto max-w-4xl rounded-t-card border border-line bg-ground px-6 py-5 shadow-lift md:rounded-card">
-              <p className="text-[0.9375rem] leading-relaxed text-ink">
+            <div className="mx-auto max-w-4xl rounded-t-card border border-line bg-ground px-4 py-3 shadow-lift md:px-6 md:py-5 md:rounded-card">
+              <p className="text-[0.8125rem] leading-snug text-ink md:text-[0.9375rem] md:leading-relaxed">
                 {ck.bannerText}{" "}
                 <a href="/privacybeleid" className="text-link">
                   {ck.privacyLabel}
                 </a>{" "}
                 {ck.bannerTextSuffix}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-4">
                 <button
                   onClick={acceptAll}
                   className="btn btn-primary min-h-[2.75rem]"
@@ -213,11 +213,11 @@ export default function CookieBanner() {
             aria-label={ck.dialogSettings}
             {...slideUp}
             transition={{ duration: 0.35, ease: EASE }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            className="fixed inset-x-0 bottom-0 top-[5.5rem] z-50 flex items-end justify-center p-3 sm:inset-0 sm:items-center sm:p-4"
           >
-            <div className="w-full max-w-2xl overflow-hidden rounded-card bg-ground shadow-lift">
+            <div className="flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-card bg-ground shadow-lift">
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-line px-6 pb-4 pt-5">
+              <div className="flex items-center justify-between border-b border-line px-5 py-3 sm:px-6 sm:pb-4 sm:pt-5">
                 <h2 className="text-lg font-bold tracking-normal">
                   {ck.settingsTitle}
                 </h2>
@@ -233,7 +233,7 @@ export default function CookieBanner() {
               </div>
 
               {/* Categories */}
-              <div className="px-6 py-4 flex flex-col gap-5 max-h-[60vh] overflow-y-auto">
+              <div className="flex min-h-0 flex-col gap-4 overflow-y-auto overscroll-contain px-5 py-3 sm:max-h-[60vh] sm:gap-5 sm:px-6 sm:py-4">
                 {ck.categories.map((cat, i) => (
                   <motion.div
                     key={cat.id}
@@ -254,7 +254,7 @@ export default function CookieBanner() {
                           </span>
                         )}
                       </label>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                      <p className="mt-1 text-[0.8125rem] leading-snug text-ink-soft sm:text-sm sm:leading-relaxed">
                         {cat.description}
                       </p>
                     </div>
@@ -275,7 +275,7 @@ export default function CookieBanner() {
                 initial={reduceMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.2, delay: 0.08 + ck.categories.length * 0.055 }}
-                className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line px-6 py-4"
+                className="cookie-actions flex items-center justify-between gap-x-2 whitespace-nowrap border-t border-line px-4 py-3 sm:justify-start sm:gap-x-5 sm:px-6 sm:py-4"
               >
                 <button
                   onClick={saveCustom}
