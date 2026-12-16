@@ -1010,7 +1010,7 @@ h3 {
   .sky-intro:has(.niche-art) {
     display: flex;
     flex-direction: column;
-    min-height: 75svh;
+    min-height: 86svh;
   }
   .sky-intro:has(.niche-art) > .wrap {
     display: flex;
@@ -1020,6 +1020,7 @@ h3 {
   }
   .sky-intro:has(.niche-art) > .wrap > .grid {
     margin-block: auto;
+    padding-block: 2.5rem 1rem;
   }
   .sky-intro:has(.niche-art) .sky-intro__actions {
     margin-top: 3rem;
@@ -1028,7 +1029,7 @@ h3 {
 
 /* Werkgebiedpagina's op de telefoon: de fotohero iets hoger. */
 @media (max-width: 639px) {
-  header.photo-hero { min-height: 80svh; }
+  header.photo-hero { min-height: 90svh; }
 }
 
 /* Een witte kaart rechts (aside) houdt de gewone tekstkleur. */
