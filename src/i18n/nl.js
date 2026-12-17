@@ -35,6 +35,10 @@ const nl = {
     heading: ["Alles voor je ", "online aanwezigheid"],
     subheading:
       "Een website die snel laadt, gevonden wordt en bezoekers laat bellen of mailen. Van ontwerp tot hosting en onderhoud, met één aanspreekpunt.",
+    more: [
+      "Geen template, maar een site die past bij je bedrijf en je klanten. We beginnen met een gesprek over wat je wilt bereiken en bouwen vanaf daar.",
+      "Na de livegang blijven we erbij: hosting, updates en hulp als je iets wilt aanpassen. Je hebt één aanspreekpunt, van het eerste idee tot lang daarna.",
+    ],
     termLabel: "Doorlooptijd",
     readMore: "Lees meer",
     all: "Bekijk alle diensten",

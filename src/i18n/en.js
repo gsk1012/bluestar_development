@@ -32,6 +32,10 @@ const en = {
     heading: ["Everything for your ", "online presence"],
     subheading:
       "A website that loads fast, gets found and makes visitors call or email. From design to hosting and maintenance, with one point of contact.",
+    more: [
+      "No template, but a site that fits your business and your customers. We start with a conversation about what you want to achieve and build from there.",
+      "After launch we stay involved: hosting, updates and help whenever you want to change something. You get one point of contact, from the first idea to long after.",
+    ],
     termLabel: "Turnaround",
     readMore: "Read more",
     all: "See all services",
