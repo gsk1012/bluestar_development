@@ -32,6 +32,7 @@
     { "source": "/privacybeleid", "destination": "/privacybeleid/index.html" },
     { "source": "/algemene-voorwaarden", "destination": "/algemene-voorwaarden/index.html" },
     { "source": "/disclaimer", "destination": "/disclaimer/index.html" },
+    { "source": "/sitemap", "destination": "/sitemap/index.html" },
     { "source": "/portfolio/:slug", "destination": "/portfolio/:slug/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" }

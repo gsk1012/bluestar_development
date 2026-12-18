@@ -2088,14 +2088,21 @@ h3 {
   opacity: 0.75;
 }
 
-/* De wolkenbank loopt onderin over in de bone-band eronder. */
+/* De wolkenbank loopt onderin zacht over in de witte sectie eronder. */
 .home-hero__layers::before {
   content: "";
   position: absolute;
   z-index: 4;
-  inset: auto 0 0;
-  height: 14%;
-  background: linear-gradient(to bottom, transparent, var(--color-bone));
+  inset: auto 0 -1px;
+  height: 22%;
+  background: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0),
+    rgb(255 255 255 / 0.18) 30%,
+    rgb(255 255 255 / 0.55) 62%,
+    rgb(255 255 255 / 0.88) 86%,
+    #fff
+  );
 }
 
 /* De tekst begint onder de strook lucht met de ster en staat op de middenas. */
@@ -5581,4 +5588,9 @@ div:has(> .route) + .band .price-note__links {
   .demo__line {
     transition: none;
   }
+}
+
+/* Over ons: "Zo werken we" volgt direct op de vergelijking, die zelf al ruimte onderaan heeft. */
+#verschil + #aanpak {
+  padding-top: calc(var(--section-gap) * 0.4);
 }

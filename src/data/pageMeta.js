@@ -102,6 +102,7 @@ export function getExtraPages() {
         ]
       )
     ),
+    page("/sitemap", { updatedAt: "2026-12-18", metaTitle: "Sitemap | BlueStar", metaDescription: "Alle pagina's van BlueStar Development op een rij: diensten, werkgebieden, branches, portfolio, blog en juridische pagina's." }, "WebPage", [{ name: "Sitemap", path: "/sitemap" }]),
     ...getLegalPages().map((p) => page(`/${p.slug}`, p, "WebPage", [{ name: p.title, path: `/${p.slug}` }])),
   ];
 }

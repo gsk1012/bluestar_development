@@ -486,6 +486,7 @@ const en = {
     terms: "Terms and conditions",
     privacy: "Privacy policy",
     disclaimer: "Disclaimer",
+    sitemap: "Sitemap",
     navLinks: [
       { label: "Services", href: "/diensten", external: true },
       { label: "Work", href: "/portfolio", external: true },
@@ -495,6 +496,16 @@ const en = {
       { label: "About us", href: "/over-ons", external: true },
       { label: "Contact", href: "/contact", external: true },
     ],
+  },
+  sitemapPage: {
+    title: "Sitemap",
+    lead: "All pages of BlueStar Development in one place.",
+    metaTitle: "Sitemap | BlueStar",
+    metaDescription: "All pages of BlueStar Development at a glance: services, service areas, industries, portfolio, blog and legal pages.",
+    main: "Main pages",
+    home: "Home",
+    work: "Work",
+    legal: "Legal",
   },
   messageTab: {
     label: "Message us on WhatsApp",

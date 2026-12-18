@@ -24,6 +24,7 @@ const DienstenPage = lazy(() => import("./pages/DienstenPage"));
 const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
 const CasePage     = lazy(() => import("./pages/CasePage"));
 const LegalPage    = lazy(() => import("./pages/LegalPage"));
+const SitemapPage  = lazy(() => import("./pages/SitemapPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 const FaqPage      = lazy(() => import("./pages/FaqPage"));
 
@@ -221,6 +222,7 @@ function App() {
           {["privacybeleid", "algemene-voorwaarden", "disclaimer"].map((slug) => (
             <Route key={slug} path={`/${slug}`} element={<LegalPage slug={slug} />} />
           ))}
+          <Route path="/sitemap" element={<SitemapPage />} />
           {/* Dienstpagina's (data/servicePages.js); een onbekende slug toont de 404. */}
           <Route path="/:slug" element={<ServicePage />} />
           <Route path="*" element={<NotFoundPage />} />

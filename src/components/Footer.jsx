@@ -132,6 +132,7 @@ export default function Footer() {
                   ["/algemene-voorwaarden", f.terms],
                   ["/privacybeleid", f.privacy],
                   ["/disclaimer", f.disclaimer],
+                  ["/sitemap", f.sitemap],
                 ].map(([href, label]) => (
                   <Link
                     key={href}

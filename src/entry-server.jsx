@@ -27,6 +27,7 @@ import CasePage from './pages/CasePage'
 import LegalPage from './pages/LegalPage'
 import NotFoundPage from './pages/NotFoundPage'
 import FaqPage from './pages/FaqPage'
+import SitemapPage from './pages/SitemapPage'
 import { LEGAL_SLUGS } from './data/legalPages'
 
 function HomePage() {
@@ -69,6 +70,8 @@ function ServerApp({ url }) {
     content = <PortfolioPage />
   } else if (url.startsWith('/portfolio/')) {
     content = <CasePage slug={url.slice('/portfolio/'.length)} />
+  } else if (url === '/sitemap') {
+    content = <SitemapPage />
   } else if (LEGAL_SLUGS.includes(url.slice(1))) {
     content = <LegalPage slug={url.slice(1)} />
   } else if (SERVICE_SLUGS.includes(url.slice(1))) {

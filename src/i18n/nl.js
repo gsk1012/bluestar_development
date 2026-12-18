@@ -491,6 +491,7 @@ const nl = {
     terms: "Algemene voorwaarden",
     privacy: "Privacybeleid",
     disclaimer: "Disclaimer",
+    sitemap: "Sitemap",
     navLinks: [
       { label: "Diensten", href: "/diensten", external: true },
       { label: "Werk", href: "/portfolio", external: true },
@@ -500,6 +501,16 @@ const nl = {
       { label: "Over ons", href: "/over-ons", external: true },
       { label: "Contact", href: "/contact", external: true },
     ],
+  },
+  sitemapPage: {
+    title: "Sitemap",
+    lead: "Alle pagina's van BlueStar Development op één plek.",
+    metaTitle: "Sitemap | BlueStar",
+    metaDescription: "Alle pagina's van BlueStar Development op een rij: diensten, werkgebieden, branches, portfolio, blog en juridische pagina's.",
+    main: "Hoofdpagina's",
+    home: "Home",
+    work: "Werk",
+    legal: "Juridisch",
   },
   messageTab: {
     label: "Stuur ons een WhatsApp",
