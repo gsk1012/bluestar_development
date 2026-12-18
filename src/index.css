@@ -70,11 +70,10 @@
   --container: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section-gap: clamp(4.5rem, 9vw, 7.5rem);
-  /* Hoogte van de vaste balk: alles wat onder de balk moet beginnen (hero,
-     blogpagina's, scroll-ankers) rekent hiermee. */
-  --nav-bar: 4.75rem;
-  --nav-top: 2rem;
-  --header-height: calc(var(--nav-bar) + var(--nav-top));
+  --nav-bar: 5.625rem;
+  --nav-top: 1.5625rem;
+  /* Vaste startpositie voor hero's, blogpagina's en scroll-ankers. */
+  --header-height: 6.75rem;
 }
 
 html {
@@ -328,8 +327,7 @@ h3 {
   top: 0;
   z-index: 50;
   border-bottom: 1px solid transparent;
-  /* Alles met dezelfde duur en curve, zodat schuiven, krimpen en de witte
-     achtergrond als één beweging voelen. */
+  /* Het schuiven en de witte achtergrond volgen dezelfde duur en curve. */
   transition:
     background-color var(--nav-speed) var(--nav-ease),
     border-color var(--nav-speed) var(--nav-ease),
@@ -354,21 +352,9 @@ h3 {
   transform: none;
 }
 
-/* Na scrollen: een ruime witte balk van 90px. */
-.site-header.is-solid .site-nav__bar {
-  height: 5.625rem;
-}
-
-@media (max-width: 1023px) {
-  .site-header.is-solid .site-nav__bar {
-    height: var(--nav-bar);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .site-header,
-  .site-nav,
-  .site-nav__bar {
+  .site-nav {
     transition: none;
   }
 }
@@ -380,6 +366,7 @@ h3 {
   :root {
     --nav-bar: 4.25rem;
     --nav-top: 1rem;
+    --header-height: calc(var(--nav-bar) + var(--nav-top));
   }
 
   .site-header {
@@ -398,7 +385,6 @@ h3 {
   justify-content: space-between;
   gap: 1.5rem;
   height: var(--nav-bar);
-  transition: height var(--nav-speed) var(--nav-ease);
 }
 
 /* Brede schermen: logo links, links precies in het midden, knoppen rechts.

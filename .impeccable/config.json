@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-18T20:39:29.078Z",
+        "reason": "Agent: the only side-tab match in this stylesheet is the ordered phone demo caption list. Its border changes color on the active step as the demo scrolls."
+      }
+    ]
+  }
+}
