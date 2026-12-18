@@ -1560,7 +1560,8 @@ h3 {
 }
 
 .pencil__svg {
-  width: min(100%, 25rem);
+  width: min(112%, 29rem);
+  flex: none;
   height: auto;
   overflow: visible;
 }

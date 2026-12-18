@@ -106,7 +106,7 @@ const softBreak = (title) =>
 function ServiceIndex({ index, services }) {
   return (
     <div className="canal">
-      <h2 className="sky-panel__title">{index.title}</h2>
+      <h2 className="sr-only">{index.title}</h2>
       <ul className="canal__row">
         {services.map((s, i) => (
           <li key={s.id}>

@@ -144,7 +144,7 @@ function PageHeader({ page, ui }) {
           <NicheArt kind={page.heroArt} />
         ) : (
         <div className="price-sky">
-          <h2 className="sky-panel__title">{ui.panelLabel}</h2>
+          <h2 className="sr-only">{ui.panelLabel}</h2>
           <p className="price-sky__amount">
             {price.from && <span className="price-sky__from">{ui.from} </span>}
             {price.value}

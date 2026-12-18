@@ -115,7 +115,7 @@ function segment(a, b) {
 function Upfront({ upfront }) {
   return (
     <div className="constellation">
-      <h2 className="sky-panel__title">{upfront.title}</h2>
+      <h2 className="sr-only">{upfront.title}</h2>
       <div className="constellation__sky">
         <svg
           className="constellation__lines"
