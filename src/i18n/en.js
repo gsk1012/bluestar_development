@@ -310,9 +310,7 @@ const en = {
     from: "from",
     caseVisit: "Visit the website",
     caseMore: "More work",
-    relatedHeading: ["More ", "services"],
     readMore: "Read more",
-    readAlso: "Read also",
   },
   // Voorbeeldsites in de telefoon op de branchepagina's (components/local/PhoneScene).
   localPage: {
@@ -490,7 +488,6 @@ const en = {
     navLinks: [
       { label: "Services", href: "/diensten", external: true },
       { label: "Work", href: "/portfolio", external: true },
-      { label: "Approach", href: "#aanpak" },
       { label: "FAQ", href: "/veelgestelde-vragen", external: true },
       { label: "Blog", href: "/blog", external: true },
       { label: "About us", href: "/over-ons", external: true },

@@ -5,16 +5,17 @@ import { getLocalizedPosts } from "./posts.js";
 export function getSitemapGroups(lang, { sitemapPage: s, footer: f }) {
   const services = getServicePages(lang);
   const isRoute = (p) => p.scene?.startsWith("route-");
+  const nav = (href) => [href, f.navLinks.find((l) => l.href === href).label];
   return [
     {
       title: s.main,
       links: [
         ["/", s.home],
-        ["/diensten", f.navLinks[0].label],
-        ["/portfolio", f.navLinks[1].label],
-        ["/over-ons", f.navLinks[5].label],
-        ["/veelgestelde-vragen", f.navLinks[3].label],
-        ["/contact", f.navLinks[6].label],
+        nav("/diensten"),
+        nav("/portfolio"),
+        nav("/over-ons"),
+        nav("/veelgestelde-vragen"),
+        nav("/contact"),
       ],
     },
     { title: f.services, links: services.filter((p) => !p.local).map((p) => [`/${p.slug}`, p.card.title]) },

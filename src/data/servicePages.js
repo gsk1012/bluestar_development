@@ -25,21 +25,39 @@
 //   heroImage  fotohero i.p.v. de bone kop: { src, srcSet: [{src, width}], width, height,
 //              position, og, alt: { nl, en } }; ServicePage rendert dan PhotoHero
 //   areaServed schema.org-gebied voor het Service-blok (standaard heel Nederland)
-//   local      true = niet tonen in het Related-blok van andere dienstpagina's
-//   related    slugs voor het Related-blok van déze pagina (standaard alle andere)
-//   articles   slugs van blogartikelen (posts.js) voor "Lees ook" onder het Related-blok
 
 const BASE = "https://bluestardevelopment.nl";
+
+function audienceSection(title, intro, contact, list) {
+  const links = Array.from(list.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g), ([, label, href]) => ({ label, href }));
+  return { title, heading: title.join(""), intro, contact, links, body: `${intro}\n\n${list}` };
+}
+
+// Dezelfde prijsinformatie voor de kaarten en de tekstversie.
+function offer(heading, prefix, value, suffix, description, label, href) {
+  const summary = [prefix, value, suffix].filter(Boolean).join(" ");
+  return {
+    heading, prefix, value, suffix, description, label, href,
+    body: `**${summary}**\n\n${description}\n\n[${label}](${href})`,
+  };
+}
+
+function speedSection(title, intro, details, link) {
+  const href = "/blog/core-web-vitals-uitgelegd";
+  return {
+    title, heading: title.join(""), intro, details, link, href,
+    body: `${intro}\n\n${details}\n\n[${link}](${href})`,
+  };
+}
 
 const pageData = [
   {
     slug: "website-laten-maken",
     updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "website",
+    layout: "editorial", // eigen redactionele opmaak (components/service/WebsiteEditorial), zonder iconen
     serviceType: "Website laten maken",
-    blocks: ["included", "case", "sections", "process", "faq", "related"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["hoe-lang-duurt-website-laten-maken", "website-laten-maken-of-zelf-bouwen", "waarom-levert-mijn-website-geen-aanvragen-op"],
+    blocks: ["included", "case", "sections", "process", "faq"],
     sectionIcons: ["users", "gauge", "tag", "lifebuoy"],
     nl: {
       breadcrumb: "Website laten maken",
@@ -88,22 +106,28 @@ const pageData = [
         ],
       },
       sections: [
-        {
-          heading: "Voor wie bouwen we websites?",
-          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met een eigen pagina voor ondernemers in [Amsterdam](/website-laten-maken-amsterdam), en voor [kappers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) en [schilders](/website-laten-maken-schilder). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
-        },
-        {
-          heading: "Waarom snelheid en vindbaarheid zo belangrijk zijn",
-          body: `Google kijkt niet alleen naar wat er op je site staat, maar ook naar hoe snel en stabiel hij laadt. Die meetwaarden heten [Core Web Vitals](/blog/core-web-vitals-uitgelegd) en tellen mee voor je positie in de zoekresultaten. Een trage site staat daardoor op achterstand, ook als de inhoud goed is.\n\nBezoekers haken bovendien sneller af als een pagina lang laadt, zeker op mobiel. Daarom bouwen we met React en vooraf opgebouwde pagina's: de browser krijgt direct een complete pagina en hoeft weinig code te laden. Het resultaat is een site die op elk apparaat vlot aanvoelt.`,
-        },
-        {
-          heading: "Wat kost een website laten maken?",
-          body: `Wil je snel en eenvoudig online, dan begint een **basiswebsite bij €495 excl. btw**: één pagina met een contactformulier, hosting en SSL. Een **website op maat** prijzen we in overleg. Die prijs hangt af van het aantal pagina's, de functies die je nodig hebt en of je teksten en beelden al klaar zijn, zodat je alleen betaalt voor wat je gebruikt.\n\nVoor de start weet je precies wat je krijgt en wat het kost. Op de [prijzenpagina](/prijzen) lees je meer over de pakketten en wat de prijs bepaalt.`,
-        },
-        {
-          heading: "Na de lancering",
-          body: `Na de livegang krijg je 30 dagen gratis support. Daarna kun je kiezen voor [onderhoud en support](/website-onderhoud), vanaf €49 per maand: we houden de software up-to-date, installeren beveiligingspatches, controleren de back-ups en helpen bij technische vragen.`,
-        },
+        audienceSection(
+          ["Websites voor ", "elke branche"],
+          "We bouwen websites voor zzp’ers en mkb-bedrijven. Wat je klanten online willen doen, bepaalt hoe we je site inrichten. Denk aan een afspraak boeken, een tafel reserveren of een offerte aanvragen. Hieronder zie je een paar voorbeelden.",
+          ["Werk je in een andere branche?", "Vertel ons over je bedrijf"],
+          "[Amsterdam](/website-laten-maken-amsterdam) \u00b7 [Kappers](/website-laten-maken-kapper) \u00b7 [Restaurants](/website-laten-maken-restaurant) \u00b7 [Schilders](/website-laten-maken-schilder)",
+        ),
+        speedSection(
+          ["Van zoekopdracht ", "naar offerte"],
+          "Iemand zoekt op z’n telefoon een schilder in de buurt. Eerst even het werk bekijken, dan een offerte aanvragen. Hoe soepel gaat dat op jouw website?",
+          "We bouwen je pagina’s vooraf op, zodat bezoekers meteen kunnen lezen. Foto’s krijgen alvast hun plek. Zo blijft de offerteknop waar je hem verwacht, ook als er nog een foto laadt.",
+          "Hoe Google snelheid en stabiliteit meet",
+        ),
+        offer(
+          "Basiswebsite", "Vanaf", "€495", "excl. btw",
+          "Je krijgt één pagina met een contactformulier, hosting en SSL. Wil je een website op maat? Dan spreken we vooraf een prijs af op basis van de pagina’s, functies, teksten en beelden die je nodig hebt.",
+          "Bekijk alle prijzen", "/prijzen",
+        ),
+        offer(
+          "Gratis support na de lancering", "", "30 dagen", "",
+          "Daarna kun je kiezen voor onderhoud vanaf €49 per maand. We voeren software- en beveiligingsupdates uit, controleren je back-ups en helpen je met technische vragen.",
+          "Bekijk onderhoud en support", "/website-onderhoud",
+        ),
       ],
       faq: {
         heading: ["Vragen over ", "websites"],
@@ -170,22 +194,28 @@ const pageData = [
         ],
       },
       sections: [
-        {
-          heading: "Who do we build websites for?",
-          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with a dedicated page for businesses in [Amsterdam](/website-laten-maken-amsterdam), and for [hairdressers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) and [painters](/website-laten-maken-schilder). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
-        },
-        {
-          heading: "Why speed and findability matter",
-          body: `Google looks not only at what is on your site, but also at how fast and stable it loads. These measurements are called [Core Web Vitals](/blog/core-web-vitals-uitgelegd) and count towards your position in the search results. A slow site starts at a disadvantage, even when the content is good.\n\nVisitors also leave sooner when a page takes long to load, especially on mobile. That's why we build with React and prebuilt pages: the browser receives a complete page straight away and has little code to load. The result is a site that feels quick on every device.`,
-        },
-        {
-          heading: "What does a website cost?",
-          body: `If you want to get online quickly and simply, a **basic website starts at €495 excl. VAT**: one page with a contact form, hosting and SSL. A **custom website** is priced by arrangement. That price depends on the number of pages, the features you need and whether your copy and images are ready, so you only pay for what you use.\n\nBefore we start, you know exactly what you get and what it costs. The [pricing page](/prijzen) explains the packages and what determines the price.`,
-        },
-        {
-          heading: "After launch",
-          body: `After going live you get 30 days of free support. After that you can choose [maintenance and support](/website-onderhoud), from €49 per month: we keep the software up to date, install security patches, check the backups and help with technical questions.`,
-        },
+        audienceSection(
+          ["Websites for ", "every industry"],
+          "We build websites for freelancers and small and medium-sized businesses. We design your site around what your customers need to do, from booking an appointment or a table to requesting a quote. Here are a few examples.",
+          ["Work in a different industry?", "Tell us about your business"],
+          "[Amsterdam](/website-laten-maken-amsterdam) \u00b7 [Hairdressers](/website-laten-maken-kapper) \u00b7 [Restaurants](/website-laten-maken-restaurant) \u00b7 [Painters](/website-laten-maken-schilder)",
+        ),
+        speedSection(
+          ["From search ", "to quote request"],
+          "Someone searches for a local painter on their phone. They want to see past projects and ask for a quote. How easy is that on your website?",
+          "We build pages in advance so visitors can start reading right away. We reserve space for each photo so the quote button stays put while images load.",
+          "How Google measures speed and stability",
+        ),
+        offer(
+          "Basic website", "From", "€495", "excl. VAT",
+          "You get one page with a contact form, hosting and SSL. For a custom website, we agree on a price upfront based on the pages, features, copy and images you need.",
+          "View all prices", "/prijzen",
+        ),
+        offer(
+          "Free support after launch", "", "30 days", "",
+          "After that, you can choose maintenance from €49 per month. We install software and security updates, check your backups and help with technical questions.",
+          "Explore maintenance and support", "/website-onderhoud",
+        ),
       ],
       faq: {
         heading: ["Questions about ", "websites"],
@@ -202,18 +232,15 @@ const pageData = [
   },
   {
     slug: "website-laten-maken-amsterdam",
-    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-19", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "website",
     serviceType: "Website laten maken in Amsterdam",
     // Lokale landingspagina: eigen stad in de Service-schema en een fotohero
-    // (zie PhotoHero). `local` houdt hem uit het Related-blok van andere
-    // dienstpagina's; `related` bepaalt de vier kaarten onderaan deze pagina.
     local: true,
     areaServed: [
       { "@type": "City", name: "Amsterdam" },
       { "@type": "Country", name: "Nederland" },
     ],
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Foto (CC0, geen naamsvermelding nodig): Herengracht bij schemering.
     // `og` is de deelafbeelding van 1200×630 (scripts/og-images.mjs).
     heroImage: {
@@ -235,8 +262,6 @@ const pageData = [
     // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
     scene: "route-amsterdam",
     blocks: ["scene", "case", "faq"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
     nl: {
       breadcrumb: "Website laten maken Amsterdam",
       metaTitle: "Website laten maken Amsterdam | BlueStar",
@@ -252,7 +277,25 @@ const pageData = [
         facts: ["Gevestigd in Amsterdam", "Binnen 4 tot 8 weken live", "Eén vast aanspreekpunt", "Hosting altijd inbegrepen"],
       },
       card: { title: "Website in Amsterdam", desc: "Webdesign en website bouwen door een lokaal webbureau." },
-      story: {"heading": ["Vanuit de grachten, ", "door heel Nederland"], "intro": "BlueStar zit in Amsterdam, dus je zit aan tafel met degene die je site bouwt, of je spreekt ons online. Nederlands en Engels naast elkaar kan als optionele aanvulling.", "tip": {"title": "Beter gevonden worden in Amsterdam", "text": "Google kijkt bij lokale zoekopdrachten naar relevantie, afstand en bekendheid. Afstand kun je niet veranderen, de andere twee wel. Maak een gratis Google Bedrijfsprofiel aan, vraag tevreden klanten om een review en noem je eigen buurt, zoals De Pijp, Noord of Nieuw-West."}, "more": {"title": "Zo werken we samen", "text": "We beginnen met een gesprek over je bedrijf, je klanten en wat de site moet doen. Daarna zie je de site tijdens het bouwen en kun je reageren voordat hij live gaat. De site is gemaakt om ook op een telefoon snel en prettig te werken."}},
+      story: {
+        heading: ["Aan tafel met ", "je webbouwer"],
+        intro: "Ik ben Gurpreet, oprichter van BlueStar. Ik bouw je website en denk vanaf het eerste gesprek met je mee. Ook als je site online staat, kun je rechtstreeks bij mij terecht.",
+        more: {
+          title: "Wat wil je dat bezoekers doen?",
+          text: "Tijdens onze kennismaking vertel je me waar je klanten voor komen en welke vragen ze vaak stellen. Samen bepalen we wat ze op je website meteen moeten kunnen vinden. Je kijkt al vanaf de eerste versie mee, zodat we het ontwerp samen kunnen bijstellen.",
+        },
+        tip: {
+          title: "Beter gevonden worden in Amsterdam",
+          heading: ["Vindbaar in ", "jouw buurt"],
+          text: "Zo help je klanten in Amsterdam je bedrijf te vinden via Google.",
+          steps: [
+            ["Noem je buurt", "Laat bij je diensten zien waar je werkt, bijvoorbeeld met een project in Noord of De Pijp."],
+            ["Houd je bedrijfsprofiel actueel", "Controleer je openingstijden, telefoonnummer en website in je Google Bedrijfsprofiel."],
+            ["Vraag om een review", "Stuur je klant na afloop een directe link om een review te schrijven."],
+          ],
+          link: "Meer over vindbaarheid in Google",
+        },
+      },
       price: {"label": "Wat het kost", "text": "Een basiswebsite begint bij **€495** excl. btw, onderhoud vanaf **€49** per maand.", "links": "[Alle prijzen](/prijzen) · [Website laten maken](/website-laten-maken) · [Contact](/contact)"},
       faq: {
         heading: ["Vragen over een website in ", "Amsterdam"],
@@ -310,7 +353,25 @@ const pageData = [
         facts: ["Based in Amsterdam", "Live within 4 to 8 weeks", "One fixed point of contact", "Hosting always included"],
       },
       card: { title: "Website in Amsterdam", desc: "Web design and website development by a local web agency." },
-      story: {"heading": ["From the canals, ", "across the Netherlands"], "intro": "BlueStar is based in Amsterdam, so you sit down with the person who builds your site, or meet us online. Dutch and English side by side is possible as an optional extra.", "tip": {"title": "Getting found in Amsterdam", "text": "For local searches Google looks at relevance, distance and prominence. You can't change the distance, but you can change the other two. Set up a free Google Business Profile, ask happy customers for a review and name your own area, such as De Pijp, Noord or Nieuw-West."}, "more": {"title": "How we work together", "text": "We start with a conversation about your business, your customers and what the site needs to do. You then see the site while it's being built and can respond before it goes live. It's made to work quickly and comfortably on a phone too."}},
+      story: {
+        heading: ["Meet ", "your developer"],
+        intro: "I’m Gurpreet, founder of BlueStar. We can meet here in Amsterdam. I’ll build your website and stay your point of contact after launch.",
+        more: {
+          title: "From first meeting to launch",
+          text: "We meet in Amsterdam or online to discuss your customers and what they need to do on your site. You can follow the build and give feedback along the way. We make sure the site works well on phones too. For international visitors, we can add an English version alongside Dutch.",
+        },
+        tip: {
+          title: "Getting found in Amsterdam",
+          heading: ["Get found in ", "your neighbourhood"],
+          text: "Help customers in Amsterdam find your business on Google.",
+          steps: [
+            ["Mention your neighbourhood", "Show where you work with a recent project in Noord or De Pijp, for example."],
+            ["Keep your profile up to date", "Check the opening hours, phone number and website on your Google Business Profile."],
+            ["Ask for a review", "Send customers a direct link to share their experience after a job."],
+          ],
+          link: "More about getting found on Google",
+        },
+      },
       price: {"label": "What it costs", "text": "A basic website starts at **€495** excl. VAT, maintenance from **€49** per month.", "links": "[All prices](/prijzen) · [Website design](/website-laten-maken) · [Contact](/contact)"},
       faq: {
         heading: ["Questions about a website in ", "Amsterdam"],
@@ -341,7 +402,6 @@ const pageData = [
       { "@type": "City", name: "Utrecht" },
       { "@type": "Country", name: "Nederland" },
     ],
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Foto (CC0, geen naamsvermelding nodig): Oudegracht met de Bakkersbrug.
     heroImage: {
       src: "/utrecht/oudegracht-1600.webp",
@@ -362,7 +422,6 @@ const pageData = [
     // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
     scene: "route-utrecht",
     blocks: ["scene", "faq"],
-    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
     nl: {
       breadcrumb: "Website laten maken Utrecht",
       metaTitle: "Website laten maken Utrecht | BlueStar",
@@ -454,7 +513,6 @@ const pageData = [
       { "@type": "City", name: "Rotterdam" },
       { "@type": "Country", name: "Nederland" },
     ],
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Foto (CC0, geen naamsvermelding nodig): de Erasmusbrug in de schemering.
     heroImage: {
       src: "/rotterdam/erasmusbrug-1600.webp",
@@ -475,7 +533,6 @@ const pageData = [
     // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
     scene: "route-rotterdam",
     blocks: ["scene", "faq"],
-    articles: ["website-vindbaar-maken-in-google", "website-laten-maken-zzp", "waarom-levert-mijn-website-geen-aanvragen-op"],
     nl: {
       breadcrumb: "Website laten maken Rotterdam",
       metaTitle: "Website laten maken Rotterdam | BlueStar",
@@ -566,7 +623,6 @@ const pageData = [
       { "@type": "City", name: "Den Haag" },
       { "@type": "Country", name: "Nederland" },
     ],
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Foto (CC0, geen naamsvermelding nodig): het Binnenhof aan de Hofvijver.
     heroImage: {
       src: "/den-haag/hofvijver-1600.webp",
@@ -586,7 +642,6 @@ const pageData = [
     },
     scene: "route-den-haag",
     blocks: ["scene", "faq"],
-    articles: ["website-vindbaar-maken-in-google", "hoe-lang-duurt-website-laten-maken", "website-laten-maken-zzp"],
     nl: {
       breadcrumb: "Website laten maken Den Haag",
       metaTitle: "Website laten maken Den Haag | BlueStar",
@@ -643,11 +698,9 @@ const pageData = [
     local: true,
     // Lijntekening naast de kop (zie NicheArt in ServicePage): geen foto, wel een eigen gezicht.
     heroArt: "barberpole",
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
     scene: "salon",
     blocks: ["scene", "price", "faq"],
-    articles: ["website-vindbaar-maken-in-google", "wat-kost-een-website-per-jaar", "website-laten-maken-zzp"],
     nl: {
       breadcrumb: "Website laten maken kappers",
       metaTitle: "Website laten maken voor kappers | BlueStar",
@@ -740,11 +793,9 @@ const pageData = [
     local: true,
     // Lijntekening naast de kop (zie NicheArt in ServicePage): geen foto, wel een eigen gezicht.
     heroArt: "cloche",
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     // Scène onder de kop (zie components/local): route-<stad> of een telefoon (salon, painter, restaurant).
     scene: "restaurant",
     blocks: ["scene", "price", "faq"],
-    articles: ["website-vindbaar-maken-in-google", "wat-is-een-lighthouse-score", "wcag-toegankelijkheid-website"],
     nl: {
       breadcrumb: "Website laten maken restaurants",
       metaTitle: "Website laten maken voor restaurants | BlueStar",
@@ -841,13 +892,11 @@ const pageData = [
     serviceType: "Website laten maken voor schilders",
     local: true,
     heroArt: "roller",
-    related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     scene: "painter",
     // Met praktijkvoorbeeld (case) en korte onderwerpen, uitgewerkt aan Prince Schilder.
     // Alleen feiten die in de site van de klant en de case staan; geen cijfers.
     blocks: ["scene", "sections", "case", "price", "faq"],
     sectionIcons: ["signpost", "sliders", "shield", "gauge"],
-    articles: ["website-vindbaar-maken-in-google", "wat-kost-een-website-per-jaar", "website-laten-maken-zzp"],
     nl: {
       breadcrumb: "Website laten maken schilders",
       metaTitle: "Website laten maken voor schilders | BlueStar",
@@ -1033,12 +1082,10 @@ const pageData = [
   },
   {
     slug: "webapplicatie-laten-maken",
-    updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-19", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "webapp",
     serviceType: "Webapplicatie laten maken",
-    blocks: ["included", "sections", "process", "faq", "related"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["wat-is-een-webapplicatie", "app-laten-maken-of-webapplicatie", "waarom-wij-react-gebruiken"],
+    blocks: ["included", "guide", "process", "faq"],
     sectionIcons: ["signpost", "compare", "sliders", "shield", "calculator"],
     nl: {
       breadcrumb: "Webapplicatie laten maken",
@@ -1058,7 +1105,7 @@ const pageData = [
       included: {
         heading: ["Wat we ", "bouwen"],
         lead:
-          "Een webapplicatie is gereedschap voor je team of je klanten. Dit zijn de toepassingen waar ondernemers het vaakst mee komen, en de uitgangspunten waarmee we elke applicatie bouwen.",
+          "Van een rooster voor je team tot een dashboard voor je klanten. We beginnen bij de taak die nu de meeste tijd kost.",
         items: [
           {
             title: "Klantportalen",
@@ -1089,6 +1136,7 @@ const pageData = [
       sections: [
         {
           heading: "Wanneer is een webapplicatie de juiste keuze?",
+          title: ["Wanneer is een ", "webapplicatie", " de juiste keuze?"],
           body: `Standaardsoftware is prima zolang die past bij hoe je werkt. Het wordt lastig als je team om het pakket heen moet werken: gegevens dubbel invoeren, exports heen en weer mailen of betalen voor functies die niemand gebruikt.\n\nEen webapplicatie op maat is dan vaak de betere keuze. Signalen dat het tijd is:\n\n- Je team is veel tijd kwijt aan handmatig overtypen en controleren\n- Klanten mailen of bellen voor informatie die ze ook zelf zouden kunnen inzien\n- Belangrijke gegevens staan verspreid over spreadsheets en mailboxen\n- Een standaardpakket past maar half bij je werkproces`,
         },
         {
@@ -1167,7 +1215,7 @@ const pageData = [
       included: {
         heading: ["What we ", "build"],
         lead:
-          "A web application is a tool for your team or your customers. These are the applications businesses ask for most, and the principles we build every application on.",
+          "From a team schedule to a customer dashboard, we start with the task that takes up the most time.",
         items: [
           { title: "Client portals", text: "A secure environment where customers view their own details, documents or status, without emailing or calling." },
           { title: "Planning tools", text: "Appointments, schedules or projects in one place, so everyone sees what needs to happen when." },
@@ -1180,6 +1228,7 @@ const pageData = [
       sections: [
         {
           heading: "When is a web application the right choice?",
+          title: ["When is a ", "web application", " the right choice?"],
           body: `Off-the-shelf software is fine as long as it fits the way you work. It gets difficult when your team has to work around the package: entering data twice, emailing exports back and forth or paying for features nobody uses.\n\nA custom web application is often the better choice then. Signs that it's time:\n\n- Your team spends a lot of time retyping and checking data by hand\n- Customers email or call for information they could look up themselves\n- Important data is scattered across spreadsheets and inboxes\n- An off-the-shelf package only half fits your workflow`,
         },
         {
@@ -1215,12 +1264,10 @@ const pageData = [
   },
   {
     slug: "klantportaal-laten-maken",
-    updatedAt: "2026-12-11", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-19", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "portal",
     serviceType: "Klantportaal laten maken",
-    blocks: ["included", "sections", "process", "faq", "related"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["wat-is-een-klantportaal", "wat-is-een-webapplicatie", "app-laten-maken-of-webapplicatie"],
+    blocks: ["included", "guide", "process", "faq"],
     sectionIcons: ["signpost", "shield", "compare", "calculator"],
     nl: {
       breadcrumb: "Klantportaal laten maken",
@@ -1240,7 +1287,7 @@ const pageData = [
       included: {
         heading: ["Wat een klantportaal ", "kan doen"],
         lead:
-          "Elk portaal is anders, omdat elk bedrijf anders werkt. Dit zijn de onderdelen waar ondernemers het vaakst om vragen. We beginnen met wat jou nu de meeste tijd kost.",
+          "Welke vragen krijg je elke dag? Met een eigen portaal vinden klanten zelf hun facturen, afspraken en de laatste stand van zaken.",
         items: [
           {
             title: "Documenten delen",
@@ -1271,6 +1318,7 @@ const pageData = [
       sections: [
         {
           heading: "Wanneer loont een klantportaal?",
+          title: ["Wanneer loont een ", "klantportaal", "?"],
           body: `Een klantportaal betaalt zich terug als er veel informatie heen en weer gaat tussen jou en je klanten. Herken je een of meer van deze situaties, dan is het de moeite waard:\n\n- Je team beantwoordt dagelijks vragen over de status van een opdracht of een factuur\n- Je mailt steeds documenten rond, en klanten kunnen ze later niet meer vinden\n- Klantinformatie staat verspreid over mailboxen, mappen en spreadsheets\n- Klanten willen meer inzicht in wat je voor ze doet\n\nTwijfel je of een portaal iets voor jou is? Lees eerst [wat een klantportaal is en wat het oplevert](/blog/wat-is-een-klantportaal).`,
         },
         {
@@ -1340,7 +1388,7 @@ const pageData = [
       included: {
         heading: ["What a client portal ", "can do"],
         lead:
-          "Every portal is different, because every business works differently. These are the parts business owners ask for most. We start with what costs you the most time today.",
+          "What do customers ask you every day? A portal lets them check invoices, appointments and project updates themselves.",
         items: [
           { title: "Sharing documents", text: "Quotes, contracts, reports and drawings per customer in one place, instead of as email attachments." },
           { title: "Status and progress", text: "Customers see how far along their job, request or delivery is, without calling." },
@@ -1353,6 +1401,7 @@ const pageData = [
       sections: [
         {
           heading: "When does a client portal pay off?",
+          title: ["When does a ", "client portal", " pay off?"],
           body: `A client portal pays for itself when a lot of information goes back and forth between you and your customers. If you recognise one or more of these situations, it's worth it:\n\n- Your team answers questions about the status of a job or invoice every day\n- You keep emailing documents around, and customers can't find them later\n- Customer information is scattered across inboxes, folders and spreadsheets\n- Customers want more insight into what you do for them\n\nNot sure whether a portal is for you? First read [what a client portal is and what it delivers](/blog/wat-is-een-klantportaal).`,
         },
         {
@@ -1383,14 +1432,12 @@ const pageData = [
   },
   {
     slug: "website-onderhoud",
-    updatedAt: "2026-11-05", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-19", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "maintenance",
     serviceType: "Website onderhoud en hosting",
     price: "49",
     priceUnit: "MON",
-    blocks: ["included", "sections", "faq", "related"],
-    // Blogartikelen onder "Lees ook" (slugs uit posts.js), naast de dienstkaarten.
-    articles: ["wat-kost-een-website-per-jaar", "core-web-vitals-uitgelegd", "wcag-toegankelijkheid-website"],
+    blocks: ["included", "guide", "faq"],
     sectionIcons: ["shield", "cloud", "calculator"],
     nl: {
       breadcrumb: "Website onderhoud en hosting",
@@ -1410,7 +1457,7 @@ const pageData = [
       included: {
         heading: ["Wat er in het ", "onderhoud", " zit"],
         lead:
-          "Onderhoud en hosting horen bij elkaar: de een houdt je site gezond, de ander zorgt dat hij snel en veilig bereikbaar is. Dit regelen we voor je.",
+          "Wij houden je website up-to-date, controleren je back-ups en helpen als er iets misgaat.",
         items: [
           {
             title: "Software-updates",
@@ -1441,6 +1488,7 @@ const pageData = [
       sections: [
         {
           heading: "Waarom onderhoud nodig is",
+          title: ["Waarom ", "onderhoud", " nodig is"],
           body: `Ook een website die perfect is opgeleverd, veroudert. De software waarop hij draait krijgt updates, browsers veranderen en er worden regelmatig nieuwe beveiligingslekken gevonden. Wie daar niets mee doet, loopt het risico op een trage, kapotte of zelfs gehackte site.\n\nOnderhoud voorkomt dat. Kleine problemen worden opgelost voordat bezoekers er last van hebben, en je hoeft er zelf niet aan te denken.`,
         },
         {
@@ -1497,7 +1545,7 @@ const pageData = [
       included: {
         heading: ["What ", "maintenance", " includes"],
         lead:
-          "Maintenance and hosting belong together: one keeps your site healthy, the other makes sure it's fast and securely reachable. We take care of this for you.",
+          "We keep your website up to date, check your backups and help if something goes wrong.",
         items: [
           { title: "Software updates", text: "We keep the components your site runs on up to date, so everything keeps working as it should." },
           { title: "Security patches", text: "When a security hole comes to light, we install the patch. That keeps your site and your visitors' data safe." },
@@ -1510,6 +1558,7 @@ const pageData = [
       sections: [
         {
           heading: "Why maintenance is needed",
+          title: ["Why ", "maintenance", " is needed"],
           body: `Even a website that was delivered perfectly ages. The software it runs on gets updates, browsers change and new security holes are found regularly. Doing nothing about that risks a slow, broken or even hacked site.\n\nMaintenance prevents that. Small problems are fixed before visitors notice them, and you don't have to think about it yourself.`,
         },
         {

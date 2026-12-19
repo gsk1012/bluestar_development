@@ -88,7 +88,11 @@ function servicePage(slug) {
     // Lokale en branchepagina's: de stappen van de scène en de prijszin.
     blocks.push(`## ${heading(p.story.heading)}`);
     if (p.story.steps) blocks.push(p.story.steps.map((x) => `- ${x}`).join("\n"));
-    else blocks.push(p.story.intro, `### ${p.story.tip.title}`, p.story.tip.text, `### ${p.story.more.title}`, p.story.more.text);
+    else if (p.story.tip.steps) {
+      const { intro, more, tip } = p.story;
+      blocks.push(intro, `### ${more.title}`, more.text, `### ${tip.title}`, tip.text,
+        tip.steps.map(([title, text]) => `- **${title}** ${text}`).join("\n"));
+    } else blocks.push(p.story.intro, `### ${p.story.tip.title}`, p.story.tip.text, `### ${p.story.more.title}`, p.story.more.text);
     blocks.push(`## ${p.price.label}`, `${p.price.text}\n\n${p.price.links}`);
   }
   blocks.push(...(p.sections ?? []).map((s) => `## ${s.heading}\n\n${s.body}`));
@@ -120,7 +124,6 @@ function services() {
     `# ${heading(p.heading)}`,
     p.lead,
     ...rows,
-    `${p.catalog.pricing.text} [${p.catalog.pricing.link}](${p.catalog.pricing.href})`,
     `## ${heading(p.chooser.heading)}`,
     p.chooser.options.map((o) => `- **${o.situation}**: ${titles[o.service]}. ${o.why}`).join("\n"),
     footer()

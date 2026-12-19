@@ -52,7 +52,7 @@ export const contactPage = {
 
 export const aboutPage = {
   path: "/over-ons",
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-19",
   nl: {
     breadcrumb: "Over ons",
     metaTitle: "Over ons | BlueStar",
@@ -79,8 +79,8 @@ export const aboutPage = {
       photoAlt: "Gurpreet Singh, oprichter van BlueStar Development",
     },
     compare: {
-      heading: ["Zo gaat het vaak. ", "Zo gaat het hier", "."],
-      lead: "Vijf momenten waarop een websiteproject vaak gaat schuren, en wat je op die momenten bij BlueStar kunt verwachten.",
+      heading: ["Wat maakt ", "het verschil", "?"],
+      lead: "Kies een onderwerp en bekijk hoe we bij BlueStar te werk gaan.",
       caption: "Vergelijking: hoe een websiteproject vaak verloopt en hoe het bij BlueStar verloopt",
       columns: { topic: "Moment", usual: "Zo gaat het vaak", ours: "Bij BlueStar" },
       switchLabel: "Vergelijking tonen",
@@ -131,9 +131,9 @@ export const aboutPage = {
       ],
     },
     story: {
-      heading: ["Waarom ik ", "BlueStar", " ben begonnen"],
+      heading: ["Hoi, ik ben ", "Gurpreet", "."],
       quote: ["Ik bouw liever minder projecten met ", "volle aandacht", " dan veel op de automatische piloot."],
-      body: `Software bouwen is mijn vak: eerst de MBO-opleiding Software Development, nu Software Engineering aan de Hogeschool van Amsterdam.\n\nNaast mijn studie zag ik steeds hetzelfde: ondernemers met een website die traag is, slecht te vinden of gewoon niet bij ze past. Zonde, want je website is vaak het eerste wat een nieuwe klant van je ziet. Daarom ben ik BlueStar begonnen, en daarom praat je bij ons altijd met mij.\n\nOnder de motorkap bouwen we met React en vooraf opgebouwde pagina's, op een snel CDN met SSL en dagelijkse back-ups. In ons blog lees je [waarom we voor React kiezen](/blog/waarom-wij-react-gebruiken). Na de oplevering zijn alle bestanden van jou.`,
+      body: `Ik ben de oprichter van BlueStar. Tijdens mijn studie Software Engineering aan de HvA zag ik dat veel ondernemers online lastig te vinden waren. Hun websites laadden traag en lieten vaak nauwelijks zien wat hun bedrijf bijzonder maakte. Daarom ben ik BlueStar begonnen.\n\nWe beginnen met een gesprek over je bedrijf en je klanten. Samen bepalen we wat bezoekers op je website moeten kunnen vinden en doen. Ik bouw je website zelf en blijf ook na de lancering je vaste aanspreekpunt.\n\nWe gebruiken [React](/blog/waarom-wij-react-gebruiken) en bouwen de pagina’s vooraf op, zodat bezoekers meteen kunnen lezen. Ook de hosting via een CDN, het SSL-certificaat en de dagelijkse back-ups regelen we voor je. Na oplevering zijn alle bestanden van jou.`,
       signature: "Gurpreet Singh, oprichter",
       facts: [
         { label: "Opleiding", value: "Software Engineering, HvA" },
@@ -166,8 +166,8 @@ export const aboutPage = {
       photoAlt: "Gurpreet Singh, founder of BlueStar Development",
     },
     compare: {
-      heading: ["How it often goes. ", "How it goes here", "."],
-      lead: "Five moments where a website project often starts to chafe, and what you can expect from BlueStar at those moments.",
+      heading: ["What makes ", "the difference", "?"],
+      lead: "Choose a topic to see how we work at BlueStar.",
       caption: "Comparison: how a website project often goes and how it goes at BlueStar",
       columns: { topic: "Moment", usual: "How it often goes", ours: "At BlueStar" },
       switchLabel: "Show comparison",
@@ -217,9 +217,9 @@ export const aboutPage = {
       ],
     },
     story: {
-      heading: ["Why I started ", "BlueStar"],
+      heading: ["Hi, I’m ", "Gurpreet", "."],
       quote: ["I'd rather build fewer projects with ", "full attention", " than many on autopilot."],
-      body: `Building software is my craft: first a vocational degree in Software Development, now Software Engineering at the Amsterdam University of Applied Sciences (HvA).\n\nAlongside my studies I kept seeing the same thing: business owners with a website that's slow, hard to find or simply doesn't suit them. A shame, because your website is often the first thing a new customer sees of you. That's why I started BlueStar, and why you always talk to me.\n\nUnder the hood we build with React and prebuilt pages, on a fast CDN with SSL and daily backups. Our blog explains [why we choose React](/blog/waarom-wij-react-gebruiken). After delivery, all files are yours.`,
+      body: `I’m the founder of BlueStar. While studying Software Engineering at the Amsterdam University of Applied Sciences, I noticed how many small businesses were hard to find online. Their websites loaded slowly and often said little about what made them special. That’s why I started BlueStar.\n\nWe start by talking about your business and your customers. Together, we decide what visitors need to find and do on your site. I build your website myself and stay your point of contact after launch.\n\nWe use [React](/blog/waarom-wij-react-gebruiken) and pre-render pages so visitors can start reading right away. We also take care of CDN hosting, SSL and daily backups. Once we hand over the site, all files are yours.`,
       signature: "Gurpreet Singh, founder",
       facts: [
         { label: "Education", value: "Software Engineering, HvA" },
@@ -247,11 +247,10 @@ export const servicesPage = {
     chooserLink: "Welke dienst past bij mij?",
     index: { title: "In één oogopslag", from: "vanaf" },
     catalog: {
-      heading: ["Vier diensten, ", "en wanneer welke"],
-      lead: "Bij elke dienst staat voor wie hij is en wanneer je beter iets anders kiest. De details staan op de pagina van de dienst zelf.",
+      heading: ["Wat wil je ", "bereiken?"],
+      lead: "Meer aanvragen, minder handwerk of een website die goed blijft draaien? Bekijk welke van onze vier diensten daarbij past.",
       fitYes: "Past bij je als",
       fitNo: "Past minder bij je als",
-      pricing: { text: "Een basiswebsite kan vanaf €495 en onderhoud vanaf €49 per maand, beide excl. btw. De rest prijzen we in overleg.", link: "Alle prijzen op een rij", href: "/prijzen" },
       priceLabel: "Prijs",
       termLabel: "Doorlooptijd",
       discuss: "Bespreek dit",
@@ -262,14 +261,13 @@ export const servicesPage = {
         id: "website",
         slug: "website-laten-maken",
         title: "Website op maat",
-        tagline: "Een snelle, vindbare bedrijfswebsite met een eigen ontwerp, gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen.",
+        tagline: "Een snelle, goed vindbare website in jouw huisstijl die bezoekers uitnodigt om contact op te nemen.",
         fit: {
           who: "Voor ondernemers die nog geen site hebben, of wier site niet meer past, en die er klanten mee willen bereiken.",
           yes: ["Je wilt gevonden worden in Google en aanvragen krijgen", "Je hebt meerdere diensten of pagina's te laten zien", "Je wilt een eigen ontwerp in plaats van een template"],
           no: ["Je hebt alleen een eenvoudige one-pager nodig: dan is de basiswebsite genoeg", "Je wilt producten online verkopen: webshops bouwen we niet"],
         },
         term: "4 tot 8 weken",
-        note: { text: "Basiswebsite: één pagina met een contactformulier, hosting en SSL, vanaf €495 excl. btw.", link: "Bekijk de prijzen", href: "/prijzen" },
       },
       {
         id: "webapplicatie",
@@ -356,11 +354,10 @@ export const servicesPage = {
     chooserLink: "Which service suits me?",
     index: { title: "At a glance", from: "from" },
     catalog: {
-      heading: ["Four services, ", "and when to pick which"],
-      lead: "Each service says who it is for and when you are better off with something else. The details are on the service's own page.",
+      heading: ["What’s ", "your goal?"],
+      lead: "More enquiries, less manual work or a website that keeps running smoothly? See which of our four services fits your needs.",
       fitYes: "Fits you if",
       fitNo: "Fits you less if",
-      pricing: { text: "A basic website starts at €495 and maintenance at €49 per month, both excl. VAT. The rest is priced by arrangement.", link: "All prices at a glance", href: "/prijzen" },
       priceLabel: "Price",
       termLabel: "Timeline",
       discuss: "Discuss this",
@@ -378,7 +375,6 @@ export const servicesPage = {
           no: ["You only need a simple one-pager: the basic website is enough", "You want to sell products online: we do not build web shops"],
         },
         term: "4 to 8 weeks",
-        note: { text: "Basic website: one page with a contact form, hosting and SSL, from €495 excl. VAT.", link: "See pricing", href: "/prijzen" },
       },
       {
         id: "webapplicatie",
@@ -457,7 +453,7 @@ export const servicesPage = {
 
 export const portfolioPage = {
   path: "/portfolio",
-  updatedAt: "2026-11-05",
+  updatedAt: "2026-12-19",
   nl: {
     breadcrumb: "Portfolio",
     metaTitle: "Portfolio | Websites van BlueStar Development",
@@ -494,6 +490,7 @@ const caseData = [
         "Hoe BlueStar Development een mobiel-first bedrijfswebsite bouwde voor Prince Schilder, een schildersbedrijf in Amsterdam, met offerteformulier.",
       kind: "Bedrijfswebsite",
       client: "Schildersbedrijf in Amsterdam",
+      summary: "Voor dit Amsterdamse schildersbedrijf ontwierpen we de website eerst voor de telefoon. Bezoekers bekijken het schilderwerk, kiezen een dienst en vragen direct een offerte aan.",
       heading: ["", "Prince Schilder", ": een website voor een schildersbedrijf"],
       lead:
         "Een professionele bedrijfswebsite voor een schildersbedrijf in Amsterdam. Gemaakt voor bezoekers die op hun telefoon een schilder zoeken en snel een offerte willen aanvragen.",
@@ -519,6 +516,7 @@ const caseData = [
         "How BlueStar Development built a mobile-first business website for Prince Schilder, a painting company in Amsterdam, with a quote form.",
       kind: "Business website",
       client: "Painting company in Amsterdam",
+      summary: "We designed this Amsterdam painting company’s website for phones first. Visitors can explore the work, choose a service and request a quote on the spot.",
       heading: ["", "Prince Schilder", ": a website for a painting company"],
       lead:
         "A professional business website for a painting company in Amsterdam. Made for visitors who look for a painter on their phone and want to request a quote quickly.",

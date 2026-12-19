@@ -1,3 +1,4 @@
+import StudioDesk from "../components/StudioDesk";
 import { ArrowDown } from "@phosphor-icons/react";
 import { getAboutPage } from "../data/sitePages";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -11,17 +12,6 @@ import Process from "../components/Process";
 import Contact from "../components/Contact";
 import AboutMoments from "../components/AboutMoments";
 
-/*
- * /over-ons in losse secties, elk met een eigen vorm:
- * 1. Kop: dezelfde bone band met chevron als de andere subpagina's. Het paneel
- *    ernaast beantwoordt de drie vragen uit de inleiding als een klein
- *    sterrenbeeld op de nachtlucht, zonder kaart en zonder animatie.
- * 2. Het verhaal, met de enige foto: Gurpreet in de chevron-uitsnede.
- * 3. Het citaat als manifest, het enige terracotta vlak.
- * 4. Vijf momenten achter één schakelaar "zo gaat het vaak / bij BlueStar",
- *    elk met een eigen illustratie uit code (AboutMoments.jsx).
- * 5. Werkwijze en gesprek.
- */
 export default function AboutPage() {
   const { lang, t } = useLanguage();
   const page = getAboutPage(lang);
@@ -51,207 +41,97 @@ export default function AboutPage() {
               </a>
             </>
           }
-          aside={<Upfront upfront={page.upfront} />}
+          aside={<Agreement upfront={page.upfront} />}
         />
 
         <Story story={story} founder={founder} />
         <Manifest story={story} />
         <AboutMoments compare={compare} />
-        <Process />
-        <Contact />
+        <div className="band"><Process /></div>
+        <Contact above="bone" />
       </main>
       <Footer />
     </>
   );
 }
 
-/* ── 1. Voordat we beginnen ──────────────────────────────────────────────── */
+/* ── 1. Hero-tekening ───────────────────────────────────────────────────── */
 
 /**
- * De drie vragen uit de inleiding, beantwoord als een klein sterrenbeeld op de
- * nachtlucht. De sterren liggen op een vast raster (SKY_W × SKY_H) dat de SVG
- * met de lijnen en de HTML-labels delen, zodat ze altijd op elkaar passen. De
- * lijnen lopen links van de tekst en stoppen net voor elke ster. Statisch; op
- * mobiel een rij onder elkaar, zonder lijnen.
+ * Een getekend afsprakenblad naast de kop: wat je vooraf weet (prijs, planning,
+ * aanspreekpunt), ondertekend, met de pen er schuin overheen. Lijnstijl als de
+ * lamp (Blog) en het potlood (Werk). Alleen vanaf lg.
  */
-// Moet gelijk blijven aan de verhouding in .constellation__sky::before (index.css).
-const SKY_W = 440;
-const SKY_H = 340;
-const STARS = [
-  { x: 92, y: 22 },
-  { x: 20, y: 150 },
-  { x: 64, y: 276 },
-];
-// Twee korte zijtakken naar kleine sterren, zodat het een sterrenbeeld is en
-// geen tijdlijn. Ze lopen naar links, weg van de tekst.
-const BRANCHES = [
-  [0, { x: 26, y: 4 }],
-  [2, { x: 12, y: 334 }],
-];
-// Zwakke achtergrondsterren, buiten de tekstvlakken.
-const DUST = [
-  [210, 120, 1.4],
-  [428, 6, 1.2],
-  [140, 112, 1.1],
-  [330, 118, 1.8],
-  [432, 104, 1.2],
-  [270, 242, 1.6],
-  [420, 246, 1.2],
-  [430, 334, 1.4],
-  [30, 236, 1.1],
-  [380, 186, 1],
-];
-const GAP = 18; // zoveel eenheden blijft elke lijn van een ster af
-
-function segment(a, b) {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy);
-  const ux = (dx / len) * GAP;
-  const uy = (dy / len) * GAP;
-  return { x1: a.x + ux, y1: a.y + uy, x2: b.x - ux, y2: b.y - uy };
-}
-
-function Upfront({ upfront }) {
+function Agreement({ upfront }) {
   return (
-    <div className="constellation">
-      <h2 className="sr-only">{upfront.title}</h2>
-      <div className="constellation__sky">
-        <svg
-          className="constellation__lines"
-          viewBox={`0 0 ${SKY_W} ${SKY_H}`}
-          aria-hidden="true"
-        >
-          {DUST.map(([cx, cy, r]) => (
-            <circle
-              key={`${cx}-${cy}`}
-              cx={cx}
-              cy={cy}
-              r={r}
-              className="constellation__dust"
-            />
-          ))}
-          {STARS.slice(1).map((star, i) => (
-            <line
-              key={i}
-              {...segment(STARS[i], star)}
-              className="constellation__line"
-            />
-          ))}
-          {BRANCHES.map(([from, end]) => (
-            <g key={from}>
-              <line
-                {...segment(STARS[from], end)}
-                className="constellation__line constellation__line--faint"
-              />
-              <circle
-                cx={end.x}
-                cy={end.y}
-                r={2.2}
-                className="constellation__minor"
-              />
-            </g>
-          ))}
-        </svg>
-        <dl className="constellation__stars">
-          {upfront.rows.map((row, i) => (
-            <div
-              key={row.q}
-              className="constellation__star"
-              style={{
-                "--x": `${(STARS[i].x / SKY_W) * 100}%`,
-                "--y": `${(STARS[i].y / SKY_H) * 100}%`,
-              }}
-            >
-              <svg
-                className="constellation__icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="5" fill="currentColor" />
-              </svg>
-              <dt className="sr-only">{row.q}</dt>
-              <dd>
-                <span className="constellation__label">{row.label}</span>
-                <span className="constellation__note">{row.a}</span>
-              </dd>
+    <div className="deal">
+      <div className="deal__sheet">
+        <p className="deal__title">{upfront.title}</p>
+        <dl className="deal__rows">
+          {upfront.rows.map((r) => (
+            <div key={r.label} className="deal__row">
+              <dt>{r.q}</dt>
+              <dd>{r.label}</dd>
             </div>
           ))}
         </dl>
+        <div className="deal__sign" aria-hidden="true">
+          <svg viewBox="0 0 160 44" className="deal__scribble">
+            <path d="M6 30c10-22 18-24 16-8-2 14-10 14-6 2 4-10 12-12 14-2 1 6 6 6 10-2 3-6 6-6 6 2s5 6 10-4c4-8 8-6 8 2 0 6 6 4 10-4s10-6 12 2c2 6 10 4 18-2 6-5 14-6 24-4" />
+          </svg>
+          <span>Gurpreet Singh</span>
+        </div>
       </div>
+      <svg viewBox="0 0 200 60" className="deal__pen" aria-hidden="true">
+        <g transform="translate(14 40) rotate(-22)">
+          <path d="M0 0l16 -6v12z" className="deal__line" />
+          <path d="M0 0l6 -2.2v4.4z" className="deal__nib" />
+          <rect x="16" y="-7" width="120" height="14" rx="7" className="deal__line" />
+          <path d="M40 -7v14" className="deal__faint" />
+          <path d="M96 -7h30v-5h-30z" className="deal__line" />
+        </g>
+      </svg>
     </div>
   );
 }
 
-/* ── 3. Manifest: het enige terracotta vlak ──────────────────────────────── */
+function Story({ story, founder }) {
+  return (
+    <section className="section" id="gurpreet-singh" aria-labelledby="story-title">
+      <div className="wrap about-story">
+        <div>
+          <Heading id="story-title" parts={story.heading} />
+          <div className="mt-6"><Prose body={story.body} /></div>
+          <dl className="mt-8 divide-y divide-line border-y border-line">
+            {story.facts.map(({ label, value }) => (
+              <div key={label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
+                <dt className="text-ink-soft">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <figure className="about-photo">
+          <img src={founder.photo} alt={founder.photoAlt} width="800" height="1000" loading="lazy" decoding="async" />
+          <figcaption>{founder.name}<span>{founder.role}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
 
 function Manifest({ story }) {
   return (
-    <div className="manifest-shell">
-      <div className="manifest">
-        <div className="wrap">
-          <figure className="manifest__figure">
-            <blockquote className="manifest__quote">
-              <p>
-                {story.quote.map((part, i) =>
-                  i % 2 === 1 ? (
-                    <strong key={i}>{part}</strong>
-                  ) : (
-                    <span key={i}>{part}</span>
-                  ),
-                )}
-              </p>
-            </blockquote>
-            <figcaption className="manifest__by">{story.signature}</figcaption>
-          </figure>
-        </div>
+    <section className="ed-case about-quote">
+      <div className="wrap">
+        <figure>
+          <blockquote>
+            <p>“{story.quote.map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}”</p>
+          </blockquote>
+          <figcaption>{story.signature}</figcaption>
+        </figure>
+        <StudioDesk />
       </div>
-    </div>
-  );
-}
-
-/* ── 4. Het verhaal, met de enige foto ───────────────────────────────────── */
-
-/**
- * Links het verhaal, rechts Gurpreet in de chevron-uitsnede van het merk, met een indigo rand
- * die als tweede chevron achter de foto uitsteekt, en een naambordje.
- */
-function Story({ story, founder }) {
-  return (
-    <div className="band">
-      <div className="band__lanes" aria-hidden="true">
-        <span className="band__lane band__lane--two" />
-      </div>
-      <section className="section relative" aria-labelledby="story-title">
-        <div className="wrap story-grid">
-          <div className="max-w-[40rem]">
-            <Heading id="story-title" parts={story.heading} />
-            <div className="mt-8">
-              <Prose body={story.body} />
-            </div>
-          </div>
-
-          <figure className="portrait">
-            <img
-              src={founder.photo}
-              alt={founder.photoAlt}
-              width="800"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-              className="portrait__photo"
-            />
-            <figcaption className="portrait__plate">
-              <span className="block font-bold leading-tight">
-                {founder.name}
-              </span>
-              <span className="mt-0.5 block text-[0.9375rem] leading-snug text-ink-soft">
-                {founder.role}
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-    </div>
+    </section>
   );
 }

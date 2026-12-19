@@ -1,12 +1,13 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, Check } from "@phosphor-icons/react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { getCases, getPortfolioPage } from "../data/sitePages";
 import { useLanguage } from "../i18n/LanguageContext";
 import usePageMeta from "../lib/usePageMeta";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageIntro from "../components/PageIntro";
-import Laptop from "../components/Laptop";
+import { fullShotSrcSet, FULL_SHOT_SIZES } from "../lib/fullShot";
 import Contact from "../components/Contact";
 
 /**
@@ -50,7 +51,75 @@ function PencilWindow() {
   );
 }
 
-/** /portfolio: elk project als rij met de site in een MacBook, om en om links en rechts. */
+function ProjectPreview({ item, alt }) {
+  const { scrollImage, image } = item.project;
+  const preview = useRef(null);
+
+  useEffect(() => {
+    const el = preview.current;
+    if (!scrollImage || !el || typeof IntersectionObserver === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mouse = window.matchMedia("(hover: hover)");
+    let frame;
+    let visible = false;
+    let direction = 1;
+    let position = el.scrollTop;
+    let previous = 0;
+    let resumeAt = 0;
+
+    function tick(now) {
+      const elapsed = Math.min(now - previous, 50);
+      previous = now;
+      const limit = el.scrollHeight - el.clientHeight;
+      if (limit > 0 && now >= resumeAt) {
+        position = Math.max(0, Math.min(limit, position + direction * limit * elapsed / 45000));
+        el.scrollTop = position;
+        if (position === limit || position === 0) {
+          direction = -direction;
+          resumeAt = now + 1800;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function update() {
+      cancelAnimationFrame(frame);
+      if (!visible || reduced.matches || el.matches(":focus-visible") ||
+          (mouse.matches && el.matches(":hover"))) return;
+      previous = performance.now();
+      resumeAt = previous + 1500;
+      frame = requestAnimationFrame(tick);
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.25;
+      update();
+    }, { threshold: 0.25 });
+    observer.observe(el);
+    const events = ["mouseenter", "mouseleave", "focus", "blur"];
+    events.forEach(event => el.addEventListener(event, update));
+    reduced.addEventListener("change", update);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      events.forEach(event => el.removeEventListener(event, update));
+      reduced.removeEventListener("change", update);
+    };
+  }, [scrollImage]);
+
+  return (
+    <div ref={preview} className="work-preview" role="region" aria-label={item.breadcrumb} tabIndex={scrollImage ? 0 : undefined}>
+      <img
+        src={scrollImage || image}
+        srcSet={fullShotSrcSet(scrollImage)}
+        sizes={scrollImage ? FULL_SHOT_SIZES : undefined}
+        alt={`${alt} ${item.breadcrumb}`}
+        decoding="async"
+      />
+    </div>
+  );
+}
+
 export default function PortfolioPage() {
   const { lang, t } = useLanguage();
   const page = getPortfolioPage(lang);
@@ -82,36 +151,42 @@ export default function PortfolioPage() {
 
         <section id="projecten" className="section">
           <div className="wrap flex flex-col gap-[clamp(4rem,8vw,7rem)]">
-            {cases.map((c, i) => (
-              <article key={c.slug} className="grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
-                <div className={i % 2 === 1 ? "lg:order-2" : ""}>
-                  <Laptop src={c.project.image} fullSrc={c.project.scrollImage} alt={`${t.portfolio.screenshotAlt} ${c.breadcrumb}`} />
-                </div>
-                <div>
-                  <p className="text-[0.9375rem] font-semibold text-accent-text">{c.kind}</p>
-                  <h2 className="mt-3">
-                    <Link to={`/portfolio/${c.slug}`} className="transition-colors duration-150 hover:text-brand">
-                      <span className="accent">{c.breadcrumb}</span>
-                    </Link>
-                  </h2>
-                  <p className="lead mt-4">{c.lead}</p>
-                  {/* Het doel van het project: eigen tekst per case, ook voor Google. */}
-                  <p className="mt-4 text-ink-soft">{c.sections[0].body}</p>
-                  <ul className="register mt-7">
-                    {c.project.highlights.map((h, j) => (
-                      <li key={h} className="flex items-center gap-3 py-3">
-                        <Check size={16} weight="bold" aria-hidden="true" className="shrink-0 text-brand" />
-                        {t.portfolio.projects[i]?.highlights[j] ?? h}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to={`/portfolio/${c.slug}`} className="btn btn-primary mt-8">
-                    {page.viewCase}
-                    <ArrowRight size={16} weight="bold" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+            {cases.map((item) => {
+              const review = t.testimonials.items.find((entry) => entry.project === item.slug);
+              const path = `/portfolio/${item.slug}`;
+              return (
+                <article key={item.slug} className="work-project" aria-labelledby={item.slug}>
+                  <div className="work-project__title">
+                    <p className="mb-3 font-semibold text-ink-soft">{item.kind}</p>
+                    <h2 id={item.slug}>
+                      <Link to={path} className="accent hover:text-brand-deep">{item.breadcrumb}</Link>
+                    </h2>
+                  </div>
+                  <ProjectPreview item={item} alt={t.portfolio.screenshotAlt} />
+                  <div className="work-project__copy">
+                    <p className="lead">{item.summary ?? item.lead}</p>
+                    {review && (
+                      <figure className="my-7 border-y border-line py-6">
+                        <blockquote className="text-lg leading-relaxed">“{review.quote}”</blockquote>
+                        <figcaption className="mt-3 text-sm text-ink-soft">
+                          <strong className="text-ink">{review.name}</strong> · {review.role}
+                        </figcaption>
+                      </figure>
+                    )}
+                    <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+                      <Link to={path} className="btn btn-primary">
+                        {page.viewCase}
+                        <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                      </Link>
+                      <a href={item.project.url} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-1">
+                        {t.servicePage.caseVisit}
+                        <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 

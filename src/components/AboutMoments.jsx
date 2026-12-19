@@ -1,60 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check, Checks, CircleNotch } from "@phosphor-icons/react";
 import Heading from "./Heading";
 
-/*
- * "Zo gaat het vaak. Zo gaat het hier." als schakelaar. Vijf kaarten, elk met
- * een kleine illustratie uit code; één schakelaar zet ze allemaal tegelijk om.
- *
- * Wat je eerst ziet: komt de sectie voor het eerst in beeld, dan staat hij op
- * "zo gaat het vaak" en schakelt hij na een paar tellen zelf om naar BlueStar; daarna
- * bepaalt de bezoeker. Zonder JS, met reduced motion of bij binnenkomst
- * halverwege (anker, terugknop) staat hij direct op BlueStar.
- */
-// Hoe lang "zo gaat het vaak" in beeld blijft voordat hij zelf omschakelt,
-// gerekend vanaf het moment dat de eerste kaart grotendeels in beeld is (het
-// hele raster is op een telefoon hoger dan het scherm).
-const AUTO_FLIP_MS = 3000;
-
 export default function AboutMoments({ compare }) {
-  const gridRef = useRef(null);
-  const touched = useRef(false);
-  const [ours, setOurs] = useState(true);
-
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (grid.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-
-    let timer;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        timer = setTimeout(() => {
-          if (!touched.current) setOurs(true);
-        }, AUTO_FLIP_MS);
-      },
-      { threshold: 0.6 }
-    );
-    // Onder de vouw: eerst terug naar "zo gaat het vaak", buiten beeld.
-    const frame = requestAnimationFrame(() => {
-      setOurs(false);
-      io.observe(grid.firstElementChild);
-    });
-    return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      io.disconnect();
-    };
-  }, []);
-
-  const choose = (value) => {
-    touched.current = true;
-    setOurs(value);
-  };
-
+  const [selected, setSelected] = useState(0);
+  const row = compare.rows[selected];
   const v = compare.visuals;
   const visuals = [
     <QuoteVisual key="quote" v={v.quote} />,
@@ -65,43 +15,26 @@ export default function AboutMoments({ compare }) {
   ];
 
   return (
-    <section id="verschil" className={`section flip ${ours ? "is-ours" : ""}`} aria-labelledby="verschil-title">
+    <section id="verschil" className="section" aria-labelledby="verschil-title">
       <div className="wrap">
-        <div className="flip__head">
-          <div className="max-w-[44rem]">
-            <Heading id="verschil-title" parts={compare.heading} />
-            <p className="lead mt-5">{compare.lead}</p>
-          </div>
-
-          <div className="flip-switch" role="group" aria-label={compare.switchLabel}>
-            <span className="flip-switch__thumb" aria-hidden="true" />
-            <button type="button" aria-pressed={!ours} onClick={() => choose(false)}>
-              {compare.columns.usual}
+        <Heading id="verschil-title" parts={compare.heading} />
+        <p className="lead mt-4">{compare.lead}</p>
+        <div className="about-choices" role="group" aria-label={compare.switchLabel}>
+          {compare.rows.map(({ topic }, i) => (
+            <button type="button" key={topic} aria-pressed={selected === i} onClick={() => setSelected(i)}>
+              {topic}
             </button>
-            <button type="button" aria-pressed={ours} onClick={() => choose(true)}>
-              {compare.columns.ours}
-            </button>
-          </div>
-        </div>
-
-        <ol ref={gridRef} className="flip-grid">
-          {compare.rows.map((row, i) => (
-            <li key={row.topic} className="flip-card" style={{ "--c": i }}>
-              <div className="flip-stage" aria-hidden="true">
-                {visuals[i]}
-              </div>
-              <h3 className="flip-card__topic">{row.topic}</h3>
-              <div className="flip-card__text">
-                <p className="flip-card__usual u-only" aria-hidden={ours}>
-                  {row.usual}
-                </p>
-                <p className="flip-card__ours o-only" aria-hidden={!ours}>
-                  {row.ours}
-                </p>
-              </div>
-            </li>
           ))}
-        </ol>
+        </div>
+        <div className="about-comparison" aria-live="polite" aria-atomic="true">
+          {["usual", "ours"].map(side => (
+            <article key={side} className={side === "ours" ? "flip is-ours" : "flip"}>
+              <div className="flip-stage" aria-hidden="true">{visuals[selected]}</div>
+              <h3>{compare.columns[side]}</h3>
+              <p>{row[side]}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -69,7 +69,7 @@ export default function FAQ({ heading, subheading, items }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="section">
+    <section id="faq" className="section bg-ground">
       <div className="wrap grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
         {/* De vraag blijft in beeld terwijl de antwoorden langslopen. */}
         <div className="lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start">

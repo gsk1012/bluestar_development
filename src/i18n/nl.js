@@ -315,9 +315,7 @@ const nl = {
     from: "vanaf",
     caseVisit: "Bekijk de website",
     caseMore: "Meer werk",
-    relatedHeading: ["Meer ", "diensten"],
     readMore: "Lees meer",
-    readAlso: "Lees ook",
   },
   // Voorbeeldsites in de telefoon op de branchepagina's (components/local/PhoneScene).
   localPage: {
@@ -495,7 +493,6 @@ const nl = {
     navLinks: [
       { label: "Diensten", href: "/diensten", external: true },
       { label: "Werk", href: "/portfolio", external: true },
-      { label: "Aanpak", href: "#aanpak" },
       { label: "FAQ", href: "/veelgestelde-vragen", external: true },
       { label: "Blog", href: "/blog", external: true },
       { label: "Over ons", href: "/over-ons", external: true },

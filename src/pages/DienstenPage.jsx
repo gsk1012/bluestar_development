@@ -170,19 +170,11 @@ function Catalog({ page, services }) {
   return (
     <section className="section" aria-labelledby="catalog-title">
       <div className="wrap">
-        <div className="max-w-[54rem]">
-          <Heading id="catalog-title" parts={c.heading} />
-          <p className="lead mt-4">{c.lead}</p>
-        </div>
-        <p className="mt-6 max-w-[54rem] text-[1.0625rem]">
-          {c.pricing.text}{" "}
-          <Link to={c.pricing.href} className="text-link">
-            {c.pricing.link}
-          </Link>
-        </p>
+        <Heading id="catalog-title" parts={c.heading} />
+        <p className="lead mt-4 max-w-[60ch]">{c.lead}</p>
         <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-[clamp(4rem,8vw,7rem)]">
           {services.map((s, i) => (
-            <ServiceRow key={s.id} service={s} flip={i % 2 === 1} c={c} visuals={page.visuals[s.id]} from={page.index.from} />
+            <ServiceRow key={s.id} service={s} flip={i % 2 === 1} c={c} visuals={page.visuals[s.id]} />
           ))}
         </div>
       </div>
@@ -190,7 +182,7 @@ function Catalog({ page, services }) {
   );
 }
 
-function ServiceRow({ service: s, flip, c, visuals, from }) {
+function ServiceRow({ service: s, flip, c, visuals }) {
   const [ref, inView] = useInView();
   const Art = ART[s.id];
 
@@ -213,15 +205,6 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
           <FitList title={c.fitYes} items={s.fit.yes} Icon={Check} yes />
           <FitList title={c.fitNo} items={s.fit.no} Icon={X} />
         </div>
-
-        <p className="svc-meta mt-5">
-          <span className="sr-only">{c.priceLabel}: </span>
-          {s.price.from && `${from} `}
-          {s.price.value}
-          <span aria-hidden="true"> · </span>
-          <span className="sr-only">{c.termLabel}: </span>
-          {s.term}
-        </p>
 
         {s.note && (
           <p className="mt-4 text-[0.9375rem] text-ink-soft">

@@ -78,7 +78,7 @@ export default function FaqPage() {
           aside={<TopicIndex label={page.topicsLabel} topics={page.topics} />}
         />
 
-        <div className="section">
+        <div className="section bg-ground">
           <div className="wrap">
             {page.topics.map((topic) => (
               <Topic key={topic.id} topic={topic} />

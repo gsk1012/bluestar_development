@@ -4,11 +4,9 @@ import {
   ArrowsClockwise,
   ArrowsLeftRight,
   ArrowUpRight,
-  Browser,
   Calculator,
   Check,
   CloudCheck,
-  Code,
   Gauge,
   Lifebuoy,
   Scales,
@@ -16,19 +14,15 @@ import {
   Signpost,
   SlidersHorizontal,
   Tag,
-  UserCircle,
   UsersThree,
-  Wrench,
 } from "@phosphor-icons/react";
-import { getServicePage, getServicePages } from "../data/servicePages";
-import { getLocalizedPostBySlug } from "../data/posts";
+import { getServicePage } from "../data/servicePages";
 import { projects } from "../data/projects";
 import { useLanguage } from "../i18n/LanguageContext";
 import { sendIntent } from "../lib/intent";
 import NotFoundPage from "./NotFoundPage";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Heading from "../components/Heading";
 import Laptop from "../components/Laptop";
 import Pricing from "../components/Pricing";
 import Process from "../components/Process";
@@ -38,11 +32,14 @@ import PageIntro from "../components/PageIntro";
 import PhotoHero from "../components/PhotoHero";
 import Prose from "../components/Prose";
 import usePageMeta from "../lib/usePageMeta";
+import Amsterdam from "../components/local/Amsterdam";
 import RouteScene from "../components/local/RouteScene";
 import PhoneScene from "../components/local/PhoneScene";
 import PriceNote from "../components/local/PriceNote";
+import Included from "../components/service/Included";
+import ServiceGuide from "../components/service/ServiceGuide";
+import WebsiteEditorial from "../components/service/WebsiteEditorial";
 
-const ICONS = { website: Browser, webapp: Code, portal: UserCircle, maintenance: Wrench, pricing: Tag };
 
 /*
  * Eén sjabloon voor alle dienstpagina's. De inhoud komt uit
@@ -162,29 +159,6 @@ function PageHeader({ page, ui }) {
   );
 }
 
-function Included({ page }) {
-  const inc = page.included;
-  return (
-    <section className="section">
-      <div className="wrap">
-        <div className="max-w-[54rem]">
-          <Heading parts={inc.heading} />
-          <p className="lead mt-4">{inc.lead}</p>
-        </div>
-        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {inc.items.map((item) => (
-            <li key={item.title} className="relative border-t border-line pt-6">
-              <span aria-hidden="true" className="absolute -top-px left-0 h-[3px] w-12 bg-brand" />
-              <h3 className="text-xl">{item.title}</h3>
-              <p className="mt-2 text-ink-soft">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 const TOPIC_ICONS = {
   users: UsersThree,
   gauge: Gauge,
@@ -280,76 +254,12 @@ function CaseStudy({ ui, t }) {
               {ui.caseVisit}
               <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
             </a>
-            <a href="/#portfolio" className="text-link inline-flex items-center gap-1.5">
+            <a href="/portfolio" className="text-link inline-flex items-center gap-1.5">
               {ui.caseMore}
               <ArrowRight size={15} weight="bold" aria-hidden="true" />
             </a>
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-function Related({ page, lang, ui }) {
-  // Standaard alle andere dienstpagina's, zonder lokale landingspagina's;
-  // `page.related` bepaalt de keuze en volgorde zelf.
-  const all = getServicePages(lang);
-  const others = page.related
-    ? page.related.map((slug) => all.find((p) => p.slug === slug)).filter(Boolean)
-    : all.filter((p) => p.slug !== page.slug && !p.local);
-  const articles = (page.articles ?? []).map((slug) => getLocalizedPostBySlug(slug, lang)).filter(Boolean);
-  return (
-    <section className="section">
-      <div className="wrap">
-        <Heading parts={ui.relatedHeading} />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {others.map((p) => {
-            const Icon = ICONS[p.icon];
-            return (
-              <article
-                key={p.slug}
-                className="group relative flex flex-col rounded-card bg-ground p-6 shadow-soft transition-transform duration-300 ease-out hover:-translate-y-1 lg:p-7"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-inner bg-bone text-brand">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-xl">
-                  <Link
-                    to={`/${p.slug}`}
-                    className="transition-colors duration-150 after:absolute after:inset-0 group-hover:text-brand"
-                  >
-                    {p.card.title}
-                  </Link>
-                </h3>
-                <p className="mb-6 mt-2 text-[0.9375rem] text-ink-soft">{p.card.desc}</p>
-                <span className="mt-auto inline-flex items-center gap-1.5 border-t border-line pt-4 text-[0.9375rem] font-semibold text-brand">
-                  {ui.readMore}
-                  <ArrowRight
-                    size={15}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  />
-                </span>
-              </article>
-            );
-          })}
-        </div>
-        {articles.length > 0 && (
-          <div className="mt-12 border-t border-line pt-8">
-            <h3 className="text-xl">{ui.readAlso}</h3>
-            <ul className="mt-4 space-y-2">
-              {articles.map((a) => (
-                <li key={a.slug}>
-                  <Link to={`/blog/${a.slug}`} className="text-link">
-                    {a.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -369,13 +279,13 @@ export default function ServicePage({ slug: slugProp }) {
   if (!page) return <NotFoundPage />;
 
   const render = {
+    guide: () => <ServiceGuide page={page} lang={lang} ui={ui} />,
     included: () => <Included page={page} />,
     sections: () => <Sections page={page} />,
     case: () => <CaseStudy ui={ui} t={t} />,
     pricing: () => <Pricing plain heading={page.pricing.heading} subheading={page.pricing.lead} />,
     process: () => <Process />,
     faq: () => <FAQ heading={page.faq.heading} items={page.faq.items} />,
-    related: () => <Related page={page} lang={lang} ui={ui} />,
     // Alleen lokale en branchepagina's (local: true).
     scene: () =>
       page.scene.startsWith("route-") ? (
@@ -386,15 +296,19 @@ export default function ServicePage({ slug: slugProp }) {
     price: () => <PriceNote price={page.price} />,
   };
 
-  // Wit en bone wisselen af. Uitzondering: zonder praktijkvoorbeeld volgt de FAQ
-  // direct op de stadssectie (bone) en staat hij op wit.
-  const isBone = (i) => i % 2 === 1 && !(page.blocks[i] === "faq" && page.scene?.startsWith("route-") && page.blocks[i - 1] === "scene");
+  const isBone = (i) => page.blocks[i] !== "faq" && !page.blocks.includes("guide") && i % 2 === 1;
 
   return (
     <>
       <Navbar />
       <main>
         <PageHeader page={page} ui={ui} />
+        {page.scene === "route-amsterdam" ? (
+          <Amsterdam page={page} lang={lang} ui={ui} t={t} />
+        ) : page.layout === "editorial" ? (
+          <WebsiteEditorial page={page} ui={ui} t={t} />
+        ) : (
+          <>
         {page.blocks.map((block, i) => (
           // De header is bone; daarna wisselen wit en bone af. De merkpijl
           // staat één keer per pagina, onder de header.
@@ -403,6 +317,8 @@ export default function ServicePage({ slug: slugProp }) {
           </div>
         ))}
         <Contact above={isBone(page.blocks.length - 1) ? "bone" : "white"} />
+          </>
+        )}
       </main>
       <Footer />
     </>
