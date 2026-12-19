@@ -139,10 +139,12 @@ describe.each(Object.entries(CITIES))("stadpagina %s", (slug, city) => {
   });
 });
 
-describe("/diensten", () => {
-  it("linkt naar alle nieuwe pagina's", () => {
-    const t = fs.readFileSync("src/data/sitePages.js", "utf8");
-    for (const slug of NEW_SLUGS) expect(t).toContain(`/${slug}`);
+describe("interne links", () => {
+  // /diensten toont bewust geen stad- en branchelinks meer (2026-12-19);
+  // de pagina's moeten wel vanaf een andere pagina bereikbaar blijven.
+  it("alle nieuwe pagina's blijven intern gelinkt", () => {
+    const t = fs.readFileSync("src/data/servicePages.js", "utf8");
+    for (const slug of NEW_SLUGS) expect(t).toContain(`](/${slug})`);
   });
 });
 

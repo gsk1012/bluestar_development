@@ -270,18 +270,6 @@ export const servicesPage = {
         },
         term: "4 tot 8 weken",
         note: { text: "Basiswebsite: één pagina met een contactformulier, hosting en SSL, vanaf €495 excl. btw.", link: "Bekijk de prijzen", href: "/prijzen" },
-        local: {
-          label: "Ook per stad en branche:",
-          links: [
-            { label: "Amsterdam", href: "/website-laten-maken-amsterdam" },
-            { label: "Utrecht", href: "/website-laten-maken-utrecht" },
-            { label: "Rotterdam", href: "/website-laten-maken-rotterdam" },
-            { label: "Den Haag", href: "/website-laten-maken-den-haag" },
-            { label: "kappers", href: "/website-laten-maken-kapper" },
-            { label: "restaurants", href: "/website-laten-maken-restaurant" },
-            { label: "schilders", href: "/website-laten-maken-schilder" },
-          ],
-        },
       },
       {
         id: "webapplicatie",
@@ -391,18 +379,6 @@ export const servicesPage = {
         },
         term: "4 to 8 weeks",
         note: { text: "Basic website: one page with a contact form, hosting and SSL, from €495 excl. VAT.", link: "See pricing", href: "/prijzen" },
-        local: {
-          label: "Also by city and trade:",
-          links: [
-            { label: "Amsterdam", href: "/website-laten-maken-amsterdam" },
-            { label: "Utrecht", href: "/website-laten-maken-utrecht" },
-            { label: "Rotterdam", href: "/website-laten-maken-rotterdam" },
-            { label: "Den Haag", href: "/website-laten-maken-den-haag" },
-            { label: "hairdressers", href: "/website-laten-maken-kapper" },
-            { label: "restaurants", href: "/website-laten-maken-restaurant" },
-            { label: "painters", href: "/website-laten-maken-schilder" },
-          ],
-        },
       },
       {
         id: "webapplicatie",
