@@ -331,6 +331,9 @@ const pageData = [
     // Lokale landingspagina met fotohero (zie PhotoHero). BlueStar zit in
     // Amsterdam, dus de pagina zegt eerlijk dat we voor Utrecht op afstand werken.
     local: true,
+    // Niet indexeren (2026-12-19): te veel overlap met de andere stadpagina's,
+    // Google liet ze liggen. Blijft bereikbaar op de site, niet in de sitemap.
+    noindex: true,
     areaServed: [
       { "@type": "City", name: "Utrecht" },
       { "@type": "Country", name: "Nederland" },
@@ -441,6 +444,9 @@ const pageData = [
     serviceType: "Website laten maken in Rotterdam",
     // Lokale landingspagina met fotohero (zie PhotoHero) (zie website-laten-maken-utrecht).
     local: true,
+    // Niet indexeren (2026-12-19): te veel overlap met de andere stadpagina's,
+    // Google liet ze liggen. Blijft bereikbaar op de site, niet in de sitemap.
+    noindex: true,
     areaServed: [
       { "@type": "City", name: "Rotterdam" },
       { "@type": "Country", name: "Nederland" },
@@ -550,6 +556,9 @@ const pageData = [
     icon: "website",
     serviceType: "Website laten maken in Den Haag",
     local: true,
+    // Niet indexeren (2026-12-19): te veel overlap met de andere stadpagina's,
+    // Google liet ze liggen. Blijft bereikbaar op de site, niet in de sitemap.
+    noindex: true,
     areaServed: [
       { "@type": "City", name: "Den Haag" },
       { "@type": "Country", name: "Nederland" },

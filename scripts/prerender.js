@@ -127,6 +127,7 @@ function getMetaForUrl(url) {
       title: page.metaTitle,
       description: page.metaDescription,
       canonical: `${BASE}/${page.slug}`,
+      noindex: Boolean(page.noindex),
       ogType: 'website',
       ogTitle: page.metaTitle,
       ogDescription: page.metaDescription,
@@ -265,7 +266,7 @@ function generateSitemap() {
     <priority>0.7</priority>
   </url>`).join('\n')
 
-  const servicePageUrls = SERVICE_SLUGS.map(slug => `  <url>
+  const servicePageUrls = SERVICE_SLUGS.filter(slug => !getServicePage(slug, 'nl').noindex).map(slug => `  <url>
     <loc>${BASE}/${slug}</loc>
     <lastmod>${getServicePage(slug, 'nl').updatedAt}</lastmod>
     <changefreq>monthly</changefreq>

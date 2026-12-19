@@ -44,7 +44,9 @@ describe.each(NEW_SLUGS)("landingspagina %s", (slug) => {
 
   it("staat in vercel.json, sitemap, llms.txt en heeft een og-afbeelding", () => {
     expect(vercel.rewrites).toContainEqual({ source: `/${slug}`, destination: `/${slug}/index.html` });
-    expect(sitemap).toContain(`https://bluestardevelopment.nl/${slug}</loc>`);
+    // noindex-pagina's horen juist niet in de sitemap
+    if (nl.noindex) expect(sitemap).not.toContain(`https://bluestardevelopment.nl/${slug}</loc>`);
+    else expect(sitemap).toContain(`https://bluestardevelopment.nl/${slug}</loc>`);
     expect(llms).toContain(`https://bluestardevelopment.nl/${slug})`);
     expect(fs.existsSync(`public/og/${ogImageName(`/${slug}`)}.jpg`)).toBe(true);
   });
