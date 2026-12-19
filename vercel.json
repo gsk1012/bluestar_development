@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "redirects": [
     { "source": "/portfolio/gsk-portfolio", "destination": "/portfolio", "permanent": true },
     {

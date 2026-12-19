@@ -12,7 +12,7 @@ export const faqPage = {
     breadcrumb: "Veelgestelde vragen",
     metaTitle: "Veelgestelde vragen | BlueStar",
     metaDescription:
-      "Antwoord op de vragen die ondernemers het vaakst stellen over een website of webapplicatie laten maken: prijzen, planning, hosting, onderhoud en samenwerking.",
+      "Antwoord op de vragen die ondernemers het vaakst stellen over een website of webapplicatie laten maken: prijzen, planning, hosting en onderhoud.",
     heading: ["Veelgestelde ", "vragen"],
     lead: "Over prijzen, planning, techniek en wat er na de lancering gebeurt. Kies een onderwerp of lees alles door.",
     topicsLabel: "Onderwerpen",

@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execSync } from 'node:child_process'
 import { getLocalizedPostBySlug, getLocalizedPosts, postMetaTitle } from '../src/data/posts.js'
 import { SERVICE_SLUGS, getServicePage, buildServicePageJsonLd } from '../src/data/servicePages.js'
 import { getExtraPages, HOME_UPDATED } from '../src/data/pageMeta.js'
@@ -241,6 +242,17 @@ function injectMeta(html, meta) {
   return html
 }
 
+// Homepage-lastmod: laatste git-commit op de homepage-bestanden, met HOME_UPDATED
+// als ondergrens/fallback (bijv. bij een ondiepe clone zonder die historie).
+function homeLastmod() {
+  try {
+    const d = execSync('git log -1 --format=%cs -- src/components src/App.jsx index.html', { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) && d > HOME_UPDATED ? d : HOME_UPDATED
+  } catch {
+    return HOME_UPDATED
+  }
+}
+
 function generateSitemap() {
   const posts = getLocalizedPosts('nl')
   // Het blogoverzicht verandert als er een artikel bijkomt.
@@ -271,7 +283,7 @@ function generateSitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${BASE}/</loc>
-    <lastmod>${HOME_UPDATED}</lastmod>
+    <lastmod>${homeLastmod()}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
