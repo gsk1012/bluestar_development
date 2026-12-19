@@ -235,20 +235,23 @@ export const aboutPage = {
 // `services` volgt de volgorde van de pagina; `slug` verwijst naar de dienstpagina.
 export const servicesPage = {
   path: "/diensten",
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-19",
   nl: {
     breadcrumb: "Diensten",
-    metaTitle: "Diensten: websites, webapplicaties en onderhoud | BlueStar",
+    metaTitle: "Welke dienst past bij jou? Diensten | BlueStar",
     metaDescription:
-      "Website laten maken, een webapplicatie of klantportaal op maat, of onderhoud en hosting: alle diensten van BlueStar, met prijzen en doorlooptijden.",
-    heading: ["Alles voor je website, ", "onder één dak"],
+      "Website, basiswebsite, webapplicatie, klantportaal of onderhoud: voor wie elke dienst is, wanneer wel of niet, en wat het kost. Basiswebsite vanaf €495.",
+    heading: ["Kies de dienst die ", "bij jouw situatie past"],
     lead:
-      "Een nieuwe website, software op maat of onderhoud van je huidige site. We doen het zelf, met een vaste prijs en één aanspreekpunt.",
+      "Per dienst zie je voor wie hij is, wanneer hij wel of juist niet past en wat het ongeveer kost. Kom je er niet uit? Dan zoeken we het samen uit in een kort gesprek.",
     chooserLink: "Welke dienst past bij mij?",
     index: { title: "In één oogopslag", from: "vanaf" },
     catalog: {
-      heading: ["Vier diensten, ", "één aanspreekpunt"],
-      lead: "Elke dienst heeft een eigen pagina met alle details. Hier zie je in het kort wat je krijgt, wat het kost en hoe lang het duurt.",
+      heading: ["Vier diensten, ", "en wanneer welke"],
+      lead: "Bij elke dienst staat voor wie hij is en wanneer je beter iets anders kiest. De details staan op de pagina van de dienst zelf.",
+      fitYes: "Past bij je als",
+      fitNo: "Past minder bij je als",
+      pricing: { text: "Een basiswebsite kan vanaf €495 en onderhoud vanaf €49 per maand, beide excl. btw. De rest prijzen we in overleg.", link: "Alle prijzen op een rij", href: "/prijzen" },
       priceLabel: "Prijs",
       termLabel: "Doorlooptijd",
       discuss: "Bespreek dit",
@@ -260,9 +263,13 @@ export const servicesPage = {
         slug: "website-laten-maken",
         title: "Website op maat",
         tagline: "Een snelle, vindbare bedrijfswebsite met een eigen ontwerp, gemaakt om bezoekers te laten bellen, mailen of een offerte aanvragen.",
-        points: ["Eigen ontwerp, geen template", "Groene Lighthouse-scores (90+)", "Vindbaar in Google en toegankelijk (WCAG AA)", "30 dagen gratis support na de lancering"],
+        fit: {
+          who: "Voor ondernemers die nog geen site hebben, of wier site niet meer past, en die er klanten mee willen bereiken.",
+          yes: ["Je wilt gevonden worden in Google en aanvragen krijgen", "Je hebt meerdere diensten of pagina's te laten zien", "Je wilt een eigen ontwerp in plaats van een template"],
+          no: ["Je hebt alleen een eenvoudige one-pager nodig: dan is de basiswebsite genoeg", "Je wilt producten online verkopen: webshops bouwen we niet"],
+        },
         term: "4 tot 8 weken",
-        note: { text: "Alleen een eenvoudige one-pager nodig? Een basiswebsite kan vanaf €495.", link: "Bekijk de prijzen", href: "/prijzen" },
+        note: { text: "Basiswebsite: één pagina met een contactformulier, hosting en SSL, vanaf €495 excl. btw.", link: "Bekijk de prijzen", href: "/prijzen" },
         local: {
           label: "Ook per stad en branche:",
           links: [
@@ -281,7 +288,11 @@ export const servicesPage = {
         slug: "webapplicatie-laten-maken",
         title: "Webapplicatie",
         tagline: "Maatwerk software in de browser die spreadsheets, losse mails en handwerk vervangt door één overzichtelijk systeem.",
-        points: ["Gebouwd rond hoe jij nu werkt", "Planning, bestellingen of dashboards", "Werkt op computer, tablet en telefoon", "Klein beginnen en uitbreiden kan"],
+        fit: {
+          who: "Voor bedrijven waarvan het werk vastloopt in spreadsheets, losse mails en handwerk.",
+          yes: ["Je team doet steeds dezelfde handelingen met de hand", "Planning, bestellingen of cijfers staan verspreid over bestanden", "Je weet hoe het nu gaat en wilt dat in één systeem leggen"],
+          no: ["Je zoekt alleen een visitekaartje online: kies dan een website", "Klanten moeten vooral zelf documenten of status inzien: kijk dan naar een klantportaal"],
+        },
         term: "Afhankelijk van de omvang",
       },
       {
@@ -289,7 +300,11 @@ export const servicesPage = {
         slug: "klantportaal-laten-maken",
         title: "Klantportaal",
         tagline: "Een beveiligde omgeving waar klanten zelf hun documenten, facturen en de status van hun opdracht vinden.",
-        points: ["Veilig inloggen, ook met tweestapsverificatie", "In je eigen huisstijl", "Volgens de AVG ingericht", "Minder vragen per mail en telefoon"],
+        fit: {
+          who: "Voor bedrijven die steeds dezelfde vragen van klanten krijgen over documenten of de status van een opdracht.",
+          yes: ["Klanten vragen om offertes, facturen of de stand van hun opdracht", "Je wilt dat klanten veilig inloggen, in je eigen huisstijl", "Je wilt minder mail en telefoon over de status"],
+          no: ["Je wilt intern werk organiseren: dan past een webapplicatie beter", "Je hebt een handvol klanten en deelt documenten liever per mail"],
+        },
         term: "Afhankelijk van de omvang",
       },
       {
@@ -297,7 +312,11 @@ export const servicesPage = {
         slug: "website-onderhoud",
         title: "Onderhoud & hosting",
         tagline: "Je site blijft veilig, snel en actueel. Wij houden de software bij en jij hebt één vast aanspreekpunt bij vragen.",
-        points: ["Software-updates en beveiligingspatches", "Dagelijkse back-ups, gecontroleerd", "Hosting op een snel CDN met SSL", "Technische hulp bij vragen"],
+        fit: {
+          who: "Voor eigenaren van een bestaande site die hem veilig, snel en actueel willen houden.",
+          yes: ["Je site staat er, maar niemand werkt de software bij", "Je wilt gecontroleerde back-ups en hosting met SSL", "Je wilt één vast aanspreekpunt bij technische vragen"],
+          no: ["Je site is net door ons gebouwd: de eerste 30 dagen support zijn gratis", "Je zoekt een nieuwe website of nieuwe functies: dat is een bouwklus, geen onderhoud"],
+        },
         term: "Doorlopend, per maand",
       },
     ],
@@ -340,17 +359,20 @@ export const servicesPage = {
   },
   en: {
     breadcrumb: "Services",
-    metaTitle: "Services: websites, web applications and maintenance | BlueStar",
+    metaTitle: "Which service suits you? Services | BlueStar",
     metaDescription:
-      "A custom website, a web application or client portal, or maintenance and hosting: see all services from BlueStar Development, with prices and timelines.",
-    heading: ["Everything for your website, ", "under one roof"],
+      "Website, basic website, web application, client portal or maintenance: who each service is for, when it fits or not, and what it costs. Basic site from €495.",
+    heading: ["Choose the service that ", "fits your situation"],
     lead:
-      "A new website, custom software or maintenance of your current site. We do it ourselves, with a fixed price and one point of contact.",
+      "For each service you see who it is for, when it fits or does not, and roughly what it costs. Not sure? We will work it out together in a short call.",
     chooserLink: "Which service suits me?",
     index: { title: "At a glance", from: "from" },
     catalog: {
-      heading: ["Four services, ", "one point of contact"],
-      lead: "Each service has its own page with all the details. Here you see in short what you get, what it costs and how long it takes.",
+      heading: ["Four services, ", "and when to pick which"],
+      lead: "Each service says who it is for and when you are better off with something else. The details are on the service's own page.",
+      fitYes: "Fits you if",
+      fitNo: "Fits you less if",
+      pricing: { text: "A basic website starts at €495 and maintenance at €49 per month, both excl. VAT. The rest is priced by arrangement.", link: "All prices at a glance", href: "/prijzen" },
       priceLabel: "Price",
       termLabel: "Timeline",
       discuss: "Discuss this",
@@ -362,9 +384,13 @@ export const servicesPage = {
         slug: "website-laten-maken",
         title: "Custom website",
         tagline: "A fast, findable business website with a design of its own, made to get visitors to call, email or request a quote.",
-        points: ["Own design, no template", "Green Lighthouse scores (90+)", "Findable in Google and accessible (WCAG AA)", "30 days of free support after launch"],
+        fit: {
+          who: "For business owners with no site yet, or a site that no longer fits, who want to reach customers with it.",
+          yes: ["You want to be found in Google and get enquiries", "You have several services or pages to show", "You want a design of your own instead of a template"],
+          no: ["You only need a simple one-pager: the basic website is enough", "You want to sell products online: we do not build web shops"],
+        },
         term: "4 to 8 weeks",
-        note: { text: "Only need a simple one-pager? A basic website starts at €495.", link: "See pricing", href: "/prijzen" },
+        note: { text: "Basic website: one page with a contact form, hosting and SSL, from €495 excl. VAT.", link: "See pricing", href: "/prijzen" },
         local: {
           label: "Also by city and trade:",
           links: [
@@ -383,7 +409,11 @@ export const servicesPage = {
         slug: "webapplicatie-laten-maken",
         title: "Web application",
         tagline: "Custom software in the browser that replaces spreadsheets, loose emails and manual work with one clear system.",
-        points: ["Built around how you work today", "Scheduling, ordering or dashboards", "Works on computer, tablet and phone", "Start small and expand later"],
+        fit: {
+          who: "For businesses whose work gets stuck in spreadsheets, loose emails and manual tasks.",
+          yes: ["Your team keeps doing the same steps by hand", "Scheduling, orders or figures are spread across files", "You know how it works now and want it in one system"],
+          no: ["You only want an online business card: choose a website", "Customers mainly need to see their own documents or status: look at a client portal"],
+        },
         term: "Depends on the scope",
       },
       {
@@ -391,7 +421,11 @@ export const servicesPage = {
         slug: "klantportaal-laten-maken",
         title: "Client portal",
         tagline: "A secure environment where customers find their own documents, invoices and the status of their job.",
-        points: ["Secure login, including two-factor authentication", "In your own branding", "Set up in line with the GDPR", "Fewer questions by email and phone"],
+        fit: {
+          who: "For businesses that keep getting the same customer questions about documents or the status of a job.",
+          yes: ["Customers ask for quotes, invoices or the status of their job", "You want customers to log in securely, in your branding", "You want fewer emails and calls about status"],
+          no: ["You want to organise internal work: a web application fits better", "You have a handful of customers and prefer sharing documents by email"],
+        },
         term: "Depends on the scope",
       },
       {
@@ -399,7 +433,11 @@ export const servicesPage = {
         slug: "website-onderhoud",
         title: "Maintenance & hosting",
         tagline: "Your site stays secure, fast and up to date. We keep the software current and you have one fixed point of contact for questions.",
-        points: ["Software updates and security patches", "Daily backups, checked", "Hosting on a fast CDN with SSL", "Technical help with questions"],
+        fit: {
+          who: "For owners of an existing site who want to keep it secure, fast and up to date.",
+          yes: ["Your site is live, but nobody updates the software", "You want checked backups and hosting with SSL", "You want one fixed contact for technical questions"],
+          no: ["We just built your site: the first 30 days of support are free", "You want a new website or new features: that is a build job, not maintenance"],
+        },
         term: "Ongoing, monthly",
       },
     ],

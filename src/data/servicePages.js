@@ -13,6 +13,9 @@
 //              branche:    { heading, steps: [4 korte zinnen] }
 //   price      { label, text, links }  de prijszin; **vet** en [link](/pad) werken
 //
+// Een branchepagina met bewijs uit de praktijk (website-laten-maken-schilder) mag naast
+// scene/price/faq ook `sections` (+ `sectionIcons`) en het `case`-blok hebben.
+//
 // Tekst in `sections[].body`: alinea's gescheiden door een lege regel, regels
 // die met "- " beginnen worden een lijst, **vet** en [link](/pad) werken inline.
 // Houd prijzen en termijnen gelijk aan i18n/pricing en public/pricing.md.
@@ -833,168 +836,199 @@ const pageData = [
   },
   {
     slug: "website-laten-maken-schilder",
-    updatedAt: "2026-12-15", // voor de sitemap; pas aan als de inhoud wijzigt
+    updatedAt: "2026-12-19", // voor de sitemap; pas aan als de inhoud wijzigt
     icon: "website",
     serviceType: "Website laten maken voor schilders",
     local: true,
     heroArt: "roller",
     related: ["website-laten-maken", "prijzen", "webapplicatie-laten-maken", "website-onderhoud"],
     scene: "painter",
-    blocks: ["scene", "price", "faq"],
+    // Met praktijkvoorbeeld (case) en korte onderwerpen, uitgewerkt aan Prince Schilder.
+    // Alleen feiten die in de site van de klant en de case staan; geen cijfers.
+    blocks: ["scene", "sections", "case", "price", "faq"],
+    sectionIcons: ["signpost", "sliders", "shield", "gauge"],
     articles: ["website-vindbaar-maken-in-google", "wat-kost-een-website-per-jaar", "website-laten-maken-zzp"],
     nl: {
-      "breadcrumb": "Website laten maken schilders",
-      "metaTitle": "Website laten maken voor schilders | BlueStar",
-      "metaDescription": "Website laten maken voor je schildersbedrijf? Met je diensten, foto's van je werk en een knop voor een offerte. Snel op mobiel, vanaf €495.",
-      "heading": [
-        "Website laten maken voor ",
-        "schilders"
-      ],
-      "lead": "Wie een schilder zoekt, wil drie dingen weten: wat je doet, hoe je werk eruitziet en hoe je een offerte krijgt. Een goede website laat dat in een paar seconden zien.",
-      "intent": "Ik wil graag een website laten maken voor mijn schildersbedrijf.",
-      "secondary": {
-        "label": "Bekijk de prijzen",
-        "href": "/prijzen"
-      },
-      "panel": {
-        "price": {
-          "from": true,
-          "value": "€495",
-          "unit": "basiswebsite, excl. btw"
-        },
-        "facts": [
+      breadcrumb: "Website laten maken schilders",
+      metaTitle: "Website laten maken voor schilders | BlueStar",
+      metaDescription:
+        "Wat de website van een schildersbedrijf nodig heeft, uitgewerkt aan Prince Schilder in Amsterdam: werkgebied, offerteformulier en snelheid op mobiel.",
+      heading: ["Website laten maken voor ", "schilders"],
+      lead:
+        "Wie een schilder zoekt, doet dat meestal op de telefoon, met een klus die nu speelt. Hier lees je wat de site van een schildersbedrijf daarvoor nodig heeft, met Prince Schilder uit Amsterdam als voorbeeld uit de praktijk.",
+      intent: "Ik wil graag een website laten maken voor mijn schildersbedrijf.",
+      secondary: { label: "Bekijk de case", href: "/portfolio/prince-schilder" },
+      panel: {
+        price: { from: true, value: "€495", unit: "basiswebsite, excl. btw" },
+        facts: [
           "Diensten en werkgebied direct zichtbaar",
-          "Knop om een offerte aan te vragen",
-          "Je werk als snelle foto's",
-          "Hosting altijd inbegrepen"
-        ]
-      },
-      "card": {
-        "title": "Website voor schilders",
-        "desc": "Een snelle site met je diensten, je werk en een offerteknop."
-      },
-      "story": {
-        "heading": [
-          "Wat een klant ",
-          "van je werk ziet"
+          "Offerteformulier voor de klus",
+          "Voorbeeld uit de praktijk: Prince Schilder",
+          "Hosting altijd inbegrepen",
         ],
-        "steps": [
-          "Bovenaan: waar je werkt en één knop voor een offerte.",
-          "Je diensten op een rij, met een richtprijs waar dat kan.",
-          "De knop opent een kort formulier voor de klus.",
-          "Foto's van opgeleverd werk, snel geladen op elke telefoon."
-        ]
       },
-      "price": {
-        "label": "Wat het kost",
-        "text": "Voor een zelfstandige schilder is een basiswebsite vaak genoeg: vanaf **€495** excl. btw. Een bedrijf met meerdere diensten krijgt een website op maat, in overleg geprijsd. Onderhoud kost vanaf **€49** per maand, hosting inbegrepen.",
-        "links": "Alles staat op de [prijzenpagina](/prijzen)."
+      card: {
+        title: "Website voor schilders",
+        desc: "Een snelle site met je diensten, je werkgebied en een offerteformulier.",
       },
-      "faq": {
-        "heading": [
-          "Vragen van ",
-          "schilders"
+      story: {
+        heading: ["Zo ziet de site van ", "Prince Schilder", " eruit"],
+        steps: [
+          "Bovenaan staat wat het bedrijf is: schilder- en klusbedrijf.",
+          "Vijf diensten als aparte tegels, van binnenwerk tot kleine klussen.",
+          "Amsterdam en omgeving als werkgebied, zonder zoeken.",
+          "Een kort formulier: naam, e-mail, soort klus en bericht.",
         ],
-        "items": [
+      },
+      sections: [
+        {
+          heading: "Werkgebied en diensten: laat zien waar en wat",
+          body: `Een klant zoekt eerst een schilder in de buurt. Zet daarom op het eerste scherm wat voor bedrijf je bent en waar je werkt, en laat je diensten als aparte blokken zien in plaats van één lange alinea. Dan weet iemand binnen een paar seconden of hij goed zit.\n\n**Bij Prince Schilder:** de kop zegt direct dat het een schilder- en klusbedrijf is. Daaronder staan vijf diensten als tegels: binnenschilderwerk, buitenschilderwerk, behangen, stucwerk en afwerking, en kleine klussen. Als werkgebied staat Amsterdam en omgeving bij het contact. Voor Google staat hetzelfde in de gestructureerde gegevens van de site, met Amsterdam en Noord-Holland als gebied.`,
+        },
+        {
+          heading: "Offerte aanvragen zonder drempel",
+          body: `Wie een klus heeft, wil geen lange vragenlijst. Vraag alleen wat je nodig hebt om te reageren, en laat de klant ook gewoon kunnen bellen.\n\n**Bij Prince Schilder:** de knop "Gratis offerte" staat bovenaan in het menu, met "Bel ons" ernaast. Het formulier vraagt naam, e-mailadres, de dienst (een keuzelijst met de vijf diensten) en een bericht. Onder "Hoe het werkt" staan de drie stappen die daarna volgen: offerte aanvragen met reactie binnen één werkdag, een afspraak aan huis, en de oplevering. De klant weet dus vooraf wat er gebeurt.`,
+        },
+        {
+          heading: "Vertrouwen: een gezicht en duidelijke afspraken",
+          body: `Je laat een schilder in je huis. Dat vraagt vertrouwen, en dat bouw je met herkenbare dingen: wie het bedrijf runt, wat je van de afspraken mag verwachten en wat anderen ervan vonden. Echte foto's van opgeleverd werk helpen daarbij, voor en na naast elkaar. Vraag bewoners altijd eerst toestemming.\n\n**Bij Prince Schilder:** het bedrijf stelt zich voor met de eigenaar bij naam, en werkt voor particulieren, VvE's en bedrijven. Er staat een klantreview met naam en stadsdeel op de site. Hoe de site is opgebouwd lees je in de [case Prince Schilder](/portfolio/prince-schilder).`,
+        },
+        {
+          heading: "Snel op mobiel, zodat niemand wegklikt",
+          body: `Een schilderszoeker zit vaak op de bank of onderweg, op een telefoon met wisselend bereik. Zware foto's maken een site traag, en een trage site wordt weggeklikt. Ontwerp daarom eerst voor de telefoon, laad grote beelden pas als ze in beeld komen en meet de snelheid bij echte bezoekers.\n\n**Bij Prince Schilder:** het ontwerp is eerst voor de telefoon gemaakt en daarna voor grotere schermen. De beelden in het werkenoverzicht laden pas bij het scrollen, en de snelheid wordt gemeten met Vercel Speed Insights. Meer over snelheid en vindbaarheid: [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google).`,
+        },
+      ],
+      price: {
+        label: "Wat het kost",
+        text: "Voor een zelfstandige schilder is een basiswebsite vaak genoeg: vanaf **€495** excl. btw. Een bedrijf met meerdere diensten, zoals bij Prince Schilder, krijgt een website op maat, in overleg geprijsd. Onderhoud kost vanaf **€49** per maand, hosting inbegrepen.",
+        links: "Alles staat op de [prijzenpagina](/prijzen). Het voorbeeld zie je in de [case Prince Schilder](/portfolio/prince-schilder).",
+      },
+      faq: {
+        heading: ["Vragen van ", "schilders"],
+        items: [
           {
-            "question": "Kunnen klanten via mijn website een offerte aanvragen?",
-            "answer": "Ja, via een kort formulier waarin de klant het soort klus, de plaats en een omschrijving invult. Je krijgt de aanvraag in je mail."
+            question: "Wat moet er minimaal op de website van een schilder staan?",
+            answer:
+              "Je bedrijfsnaam, je diensten, je werkgebied en een manier om contact op te nemen: een telefoonnummer dat je kunt aantikken en een offerteformulier. Daarna helpen een paar echte foto's van opgeleverd werk en een ervaring van een klant. Meer is zelden nodig om te beginnen.",
           },
           {
-            "question": "Welke foto's van mijn schilderwerk zet ik op de site?",
-            "answer": "Een paar goede foto's van echt, opgeleverd werk zeggen meer dan veel matige. Voor en na naast elkaar werkt goed. Vraag de bewoner wel eerst om toestemming."
+            question: "Hoe vraagt een klant bij Prince Schilder een offerte aan?",
+            answer:
+              "Via de knop Gratis offerte bovenaan of via het formulier onderaan de pagina. Daar vult de klant naam, e-mailadres, de gewenste dienst en een bericht in. Het bedrijf geeft aan binnen één werkdag te reageren. Zo ziet een offerteformulier eruit dat niet te veel vraagt.",
           },
           {
-            "question": "Moet ik prijzen voor schilderwerk op mijn website zetten?",
-            "answer": "Dat hoeft niet. Een richtprijs voor veelvoorkomende klussen helpt wel om passende aanvragen te krijgen. Zet er dan bij waar de prijs van afhangt, zoals de ondergrond en het aantal vierkante meters."
+            question: "Hoe zet ik meerdere diensten, zoals schilderen, behangen en stucwerk, overzichtelijk neer?",
+            answer:
+              "Geef elke dienst een eigen blok met een korte zin over wat het inhoudt, en laat de klant in het formulier dezelfde dienst kiezen. Prince Schilder doet het zo met vijf diensten. Dan krijg je aanvragen waarbij meteen duidelijk is om welke klus het gaat.",
           },
           {
-            "question": "Heb ik als schilder een website nodig als ik al via platforms werk?",
-            "answer": "Het hoeft niet, maar een eigen site is van jou. Klanten die je naam horen kunnen daar je werk bekijken en je rechtstreeks benaderen."
+            question: "Mag ik foto's van het huis van een klant op mijn site zetten?",
+            answer:
+              "Vraag eerst toestemming van de bewoner. Foto's waarop mensen, kentekens of een herkenbaar adres te zien zijn, kun je beter niet gebruiken zonder die toestemming. Een foto van alleen de muur of het kozijn is meestal geen probleem.",
           },
           {
-            "question": "Hoe vinden mensen in mijn regio mijn schildersbedrijf?",
-            "answer": "Met een compleet Google Bedrijfsprofiel en een snelle site waarop je diensten en werkgebied duidelijk staan. Een hoge positie kan niemand garanderen. Lees meer in [je website vindbaar maken in Google](/blog/website-vindbaar-maken-in-google)."
-          }
-        ]
-      }
+            question: "Hoe laat ik Google zien in welke plaatsen ik werk?",
+            answer:
+              "Noem je werkgebied in gewone tekst op de site, en zet het ook in de gestructureerde gegevens (schema) van je bedrijf. Bij Prince Schilder zijn dat Amsterdam en Noord-Holland. Een compleet Google Bedrijfsprofiel hoort erbij. Een hoge positie kan niemand garanderen.",
+          },
+          {
+            question: "Waar let ik op bij mijn telefoonnummer en e-mailadres?",
+            answer:
+              "Controleer dat ze overal hetzelfde zijn: in de knoppen op de site, in de footer en in de gegevens die Google leest. Een nummer dat op één plek afwijkt, kost je aanvragen en wekt wantrouwen.",
+          },
+        ],
+      },
     },
     en: {
-      "breadcrumb": "Website design painters",
-      "metaTitle": "Website design for painters | BlueStar",
-      "metaDescription": "A website for your painting business with your services, photos of your work and a quote button. Fast on mobile, from €495.",
-      "heading": [
-        "Website design for ",
-        "painters"
-      ],
-      "lead": "Someone looking for a painter wants to know three things: what you do, what your work looks like and how to get a quote. A good website shows that in a few seconds.",
-      "intent": "I would like to have a website built for my painting business.",
-      "secondary": {
-        "label": "View pricing",
-        "href": "/prijzen"
-      },
-      "panel": {
-        "price": {
-          "from": true,
-          "value": "€495",
-          "unit": "basic website, excl. VAT"
-        },
-        "facts": [
+      breadcrumb: "Website design painters",
+      metaTitle: "Website for a painter | BlueStar",
+      metaDescription:
+        "What a painting company's website needs, worked out through Prince Schilder in Amsterdam: work area, quote form and speed on mobile.",
+      heading: ["Website design for ", "painters"],
+      lead:
+        "People looking for a painter usually do it on their phone, with a job that needs doing now. Here is what a painting company's site needs for that, with Prince Schilder from Amsterdam as a real example.",
+      intent: "I would like to have a website built for my painting business.",
+      secondary: { label: "View the case", href: "/portfolio/prince-schilder" },
+      panel: {
+        price: { from: true, value: "€495", unit: "basic website, excl. VAT" },
+        facts: [
           "Services and work area up front",
-          "Button to request a quote",
-          "Your work as fast photos",
-          "Hosting always included"
-        ]
-      },
-      "card": {
-        "title": "Website for painters",
-        "desc": "A fast site with your services, your work and a quote button."
-      },
-      "story": {
-        "heading": [
-          "What a customer sees ",
-          "of your work"
+          "Quote form for the job",
+          "A real example: Prince Schilder",
+          "Hosting always included",
         ],
-        "steps": [
-          "At the top: where you work and one button for a quote.",
-          "Your services in a list, with a guide price where possible.",
-          "The button opens a short form about the job.",
-          "Photos of finished work, quick to load on any phone."
-        ]
       },
-      "price": {
-        "label": "What it costs",
-        "text": "For an independent painter a basic website is often enough: from **€495** excl. VAT. A business with several services gets a custom website, priced by arrangement. Maintenance costs from **€49** per month, hosting included.",
-        "links": "Everything is on the [pricing page](/prijzen)."
+      card: {
+        title: "Website for painters",
+        desc: "A fast site with your services, your work area and a quote form.",
       },
-      "faq": {
-        "heading": [
-          "Questions from ",
-          "painters"
+      story: {
+        heading: ["What the ", "Prince Schilder", " site looks like"],
+        steps: [
+          "At the top it says what the business is: a painting and handyman company.",
+          "Five services as separate tiles, from interior work to small jobs.",
+          "Amsterdam and surroundings as the work area, no searching.",
+          "A short form: name, email, type of job and message.",
         ],
-        "items": [
+      },
+      sections: [
+        {
+          heading: "Work area and services: show where and what",
+          body: `A customer first looks for a painter nearby. So put on the first screen what kind of business you are and where you work, and show your services as separate blocks instead of one long paragraph. Then someone knows within seconds whether they are in the right place.\n\n**At Prince Schilder:** the heading says straight away that it is a painting and handyman company. Below it are five services as tiles: interior painting, exterior painting, wallpapering, plastering and finishing, and small jobs. The work area, Amsterdam and surroundings, is shown with the contact details. For Google the same is in the site's structured data, with Amsterdam and North Holland as the area.`,
+        },
+        {
+          heading: "Requesting a quote without hurdles",
+          body: `Someone with a job does not want a long questionnaire. Ask only what you need to reply, and let the customer simply call as well.\n\n**At Prince Schilder:** the "Gratis offerte" (free quote) button is at the top of the menu, with "Bel ons" (call us) next to it. The form asks for name, email address, the service (a list of the five services) and a message. Under "Hoe het werkt" (how it works) are the three steps that follow: request a quote with a reply within one working day, a visit at home, and the handover. So the customer knows in advance what happens.`,
+        },
+        {
+          heading: "Trust: a face and clear agreements",
+          body: `You let a painter into your home. That takes trust, and you build it with recognisable things: who runs the business, what you can expect and what others thought. Real photos of finished work help, before and after side by side. Always ask residents for permission first.\n\n**At Prince Schilder:** the business introduces itself with the owner by name and works for private customers, owners' associations and companies. The site shows a customer review with name and district. How the site is built is described in the [Prince Schilder case](/portfolio/prince-schilder).`,
+        },
+        {
+          heading: "Fast on mobile, so nobody clicks away",
+          body: `Someone searching for a painter is often on the sofa or on the move, on a phone with patchy signal. Heavy photos make a site slow, and a slow site gets closed. So design for the phone first, load large images only when they come into view and measure speed with real visitors.\n\n**At Prince Schilder:** the design was made for the phone first and then for larger screens. The images in the work overview load only when you scroll, and speed is measured with Vercel Speed Insights. More on speed and findability: [making your website findable in Google](/blog/website-vindbaar-maken-in-google).`,
+        },
+      ],
+      price: {
+        label: "What it costs",
+        text: "For an independent painter a basic website is often enough: from **€495** excl. VAT. A business with several services, like Prince Schilder, gets a custom website, priced by arrangement. Maintenance costs from **€49** per month, hosting included.",
+        links: "Everything is on the [pricing page](/prijzen). You can see the example in the [Prince Schilder case](/portfolio/prince-schilder).",
+      },
+      faq: {
+        heading: ["Questions from ", "painters"],
+        items: [
           {
-            "question": "Can customers request a quote through my website?",
-            "answer": "Yes, through a short form where the customer fills in the type of job, the town and a description. The request arrives in your email."
+            question: "What is the minimum a painter's website should show?",
+            answer:
+              "Your business name, your services, your work area and a way to get in touch: a phone number people can tap and a quote form. After that, a few real photos of finished work and a customer's experience help. You rarely need more to start.",
           },
           {
-            "question": "Which photos of my paintwork should I show?",
-            "answer": "A few good photos of real, finished work say more than many average ones. Before and after side by side works well. Ask the resident for permission first."
+            question: "How does a customer request a quote at Prince Schilder?",
+            answer:
+              "Through the Gratis offerte button at the top or the form at the bottom of the page. There the customer fills in name, email address, the service they want and a message. The business says it replies within one working day. That is what a quote form looks like when it does not ask too much.",
           },
           {
-            "question": "Should I put painting prices on my website?",
-            "answer": "You don't have to. A guide price for common jobs does help you get suitable requests. Add what the price depends on, such as the surface and the number of square metres."
+            question: "How do I present several services, such as painting, wallpapering and plastering, clearly?",
+            answer:
+              "Give each service its own block with one short sentence on what it covers, and let the customer pick the same service in the form. Prince Schilder does it this way with five services. Then every request makes clear straight away which job it is about.",
           },
           {
-            "question": "Do I need a website if I already get work through platforms?",
-            "answer": "Not necessarily, but your own site belongs to you. People who hear your name can see your work there and contact you directly."
+            question: "May I put photos of a customer's home on my site?",
+            answer:
+              "Ask the resident for permission first. Photos that show people, number plates or a recognisable address are best left out without it. A photo of just the wall or the window frame is usually fine.",
           },
           {
-            "question": "How do people in my area find my painting business?",
-            "answer": "With a complete Google Business Profile and a fast site that clearly shows your services and work area. Nobody can guarantee a high position. Read more in [making your website findable in Google](/blog/website-vindbaar-maken-in-google)."
-          }
-        ]
-      }
+            question: "How do I show Google which places I work in?",
+            answer:
+              "Name your work area in plain text on the site, and also put it in your business's structured data (schema). At Prince Schilder that is Amsterdam and North Holland. A complete Google Business Profile belongs with it. Nobody can guarantee a high position.",
+          },
+          {
+            question: "What should I watch for with my phone number and email address?",
+            answer:
+              "Check that they are the same everywhere: in the buttons on the site, in the footer and in the data Google reads. A number that differs in one place costs you enquiries and creates distrust.",
+          },
+        ],
+      },
     },
   },
   {

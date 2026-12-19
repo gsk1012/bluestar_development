@@ -7,6 +7,7 @@ import {
   Clock,
   LockSimple,
   Tag,
+  X,
 } from "@phosphor-icons/react";
 import { getServicesPage } from "../data/sitePages";
 import { getServicePage } from "../data/servicePages";
@@ -25,7 +26,7 @@ import Contact from "../components/Contact";
  * 1. Kop: de standaard bone band met chevron; ernaast staan op de nachtlucht
  *    vier grachtenpanden als lijntekening, één per dienst, met naam en prijs.
  *    Elk pand springt naar zijn rij hieronder.
- * 2. De vier diensten als rijen, om en om links en rechts, elk met een eigen
+ * 2. De vier diensten als rijen (voor wie, wanneer wel en niet, prijsindicatie), om en om links en rechts, elk met een eigen
  *    illustratie uit code die tekent als de rij in beeld komt.
  * 3. Keuzehulp op een bone band: kies je situatie, zie welk advies erbij hoort.
  * 4. Gesprek.
@@ -173,6 +174,12 @@ function Catalog({ page, services }) {
           <Heading id="catalog-title" parts={c.heading} />
           <p className="lead mt-4">{c.lead}</p>
         </div>
+        <p className="mt-6 max-w-[54rem] text-[1.0625rem]">
+          {c.pricing.text}{" "}
+          <Link to={c.pricing.href} className="text-link">
+            {c.pricing.link}
+          </Link>
+        </p>
         <div className="mt-[clamp(3rem,6vw,5rem)] flex flex-col gap-[clamp(4rem,8vw,7rem)]">
           {services.map((s, i) => (
             <ServiceRow key={s.id} service={s} flip={i % 2 === 1} c={c} visuals={page.visuals[s.id]} from={page.index.from} />
@@ -200,6 +207,12 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
           </Link>
         </h3>
         <p className="lead mt-4">{s.tagline}</p>
+        <p className="mt-4 font-semibold">{s.fit.who}</p>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <FitList title={c.fitYes} items={s.fit.yes} Icon={Check} yes />
+          <FitList title={c.fitNo} items={s.fit.no} Icon={X} />
+        </div>
 
         <p className="svc-meta mt-5">
           <span className="sr-only">{c.priceLabel}: </span>
@@ -209,6 +222,15 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
           <span className="sr-only">{c.termLabel}: </span>
           {s.term}
         </p>
+
+        {s.note && (
+          <p className="mt-4 text-[0.9375rem] text-ink-soft">
+            {s.note.text}{" "}
+            <Link to={s.note.href} className="text-link">
+              {s.note.link}
+            </Link>
+          </p>
+        )}
 
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
           <Link to={`/${s.slug}`} className="btn btn-primary">
@@ -235,6 +257,28 @@ function ServiceRow({ service: s, flip, c, visuals, from }) {
         )}
       </div>
     </article>
+  );
+}
+
+/** Korte lijst "past wel" of "past minder" bij een dienst. */
+function FitList({ title, items, Icon, yes }) {
+  return (
+    <div>
+      <h4 className="text-[0.9375rem] font-semibold text-ink-soft">{title}</h4>
+      <ul className="mt-2 space-y-2 text-[0.9375rem]">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2.5">
+            <Icon
+              size={15}
+              weight="bold"
+              aria-hidden="true"
+              className={`mt-1 shrink-0 ${yes ? "text-brand" : "text-ink-soft"}`}
+            />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

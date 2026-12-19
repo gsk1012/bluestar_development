@@ -105,7 +105,9 @@ function services() {
     return [
       `## [${s.title}](/${s.slug})`,
       s.tagline,
-      s.points.map((x) => `- ${x}`).join("\n"),
+      s.fit.who,
+      `**${p.catalog.fitYes}:**\n${s.fit.yes.map((x) => `- ${x}`).join("\n")}`,
+      `**${p.catalog.fitNo}:**\n${s.fit.no.map((x) => `- ${x}`).join("\n")}`,
       `**${p.catalog.priceLabel}:** ${priceLine} · **${p.catalog.termLabel}:** ${s.term}`,
       s.note ? `${s.note.text} [${s.note.link}](${s.note.href})` : "",
       s.local ? `${s.local.label} ${s.local.links.map((l) => `[${l.label}](${l.href})`).join(", ")}` : "",
@@ -118,6 +120,7 @@ function services() {
     `# ${heading(p.heading)}`,
     p.lead,
     ...rows,
+    `${p.catalog.pricing.text} [${p.catalog.pricing.link}](${p.catalog.pricing.href})`,
     `## ${heading(p.chooser.heading)}`,
     p.chooser.options.map((o) => `- **${o.situation}**: ${titles[o.service]}. ${o.why}`).join("\n"),
     footer()

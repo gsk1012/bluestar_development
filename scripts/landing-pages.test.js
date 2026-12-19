@@ -105,6 +105,8 @@ describe.each(NEW_SLUGS)("landingspagina %s", (slug) => {
         const ok =
           ["/website-laten-maken", "/prijzen", "/contact"].includes(href) ||
           href.startsWith("/blog/") ||
+          // De schilderspagina verwijst naar zijn praktijkvoorbeeld.
+          (slug.endsWith("schilder") && href === "/portfolio/prince-schilder") ||
           // Het reserveringssysteem van een restaurant is een webapplicatie op maat.
           (slug.endsWith("restaurant") && href === "/webapplicatie-laten-maken");
         expect(ok, `${slug} linkt naar ${href}`).toBe(true);
