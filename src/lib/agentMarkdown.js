@@ -9,6 +9,7 @@ import { EMAIL, PHONE, getAboutPage, getCase, getCases, getContactPage, getPortf
 import { getLegalPage, LEGAL_SLUGS } from "../data/legalPages.js";
 import { getLocalizedPostBySlug, getLocalizedPosts } from "../data/posts.js";
 import { getFaqPage } from "../data/faqPage.js";
+import { getSitemapGroups } from "../data/sitemap.js";
 
 const BASE = "https://bluestardevelopment.nl";
 
@@ -214,6 +215,14 @@ function blogPost(slug) {
   );
 }
 
+function sitemap() {
+  const { title, lead } = nl.sitemapPage;
+  const groups = getSitemapGroups("nl", nl).map(({ title: groupTitle, links }) =>
+    [`## ${groupTitle}`, ...links.map(([href, label]) => `- [${label}](${href})`)].join("\n")
+  );
+  return doc(`# ${title}`, lead, ...groups, footer());
+}
+
 // Het gevraagde pad komt van buiten: alleen veilige tekens, kort, zonder
 // regeleinden of backticks, zodat er geen eigen Markdown (links) in kan.
 const safePath = (path) => path.replace(/[^\w\-./~%]/g, "").slice(0, 120);
@@ -255,6 +264,7 @@ export function markdownFor(pathname) {
   if (path === "/over-ons") return { status: 200, body: about() };
   if (path === "/contact") return { status: 200, body: contact() };
   if (path === "/veelgestelde-vragen") return { status: 200, body: faqPage() };
+  if (path === "/sitemap") return { status: 200, body: sitemap() };
   if (path === "/portfolio") return { status: 200, body: portfolio() };
   if (path.startsWith("/portfolio/") && getCase(path.slice(11), "nl")) return { status: 200, body: casePage(path.slice(11)) };
   if (path === "/blog") return { status: 200, body: blogIndex() };

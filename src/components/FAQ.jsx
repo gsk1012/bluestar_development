@@ -1,47 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CaretDown } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
 import Heading from "./Heading";
 import { inline } from "./inline";
 
-// useLayoutEffect waarschuwt tijdens de prerender; op de server is er niets te meten.
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
-
-/*
- * Opent en sluit met een hoogte in pixels via de Web Animations API. Een
- * transitie op grid-template-rows laat Safari elke frame de grid opnieuw
- * uitrekenen, wat op iPhone merkbaar hapert; een px-hoogte is goedkope
- * block-layout. Na afloop staat de hoogte weer op auto, dus herschalen en
- * taalwissel blijven kloppen.
- */
-function useCollapse(ref, open) {
-  const mounted = useRef(false);
-
-  useIsoLayoutEffect(() => {
-    const el = ref.current;
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
-    if (!el.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const full = `${el.scrollHeight}px`;
-    el.animate(
-      { height: open ? ["0px", full] : [full, "0px"], opacity: open ? [0, 1] : [1, 0] },
-      { duration: open ? 280 : 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    );
-  }, [open]);
-}
-
 /**
  * Eén vraag met uitklapbaar antwoord. `id` moet uniek zijn op de pagina; de
  * FAQ-pagina heeft meerdere lijsten onder elkaar.
  */
 export function FAQItem({ item, id, open, onToggle }) {
-  const panelRef = useRef(null);
-  useCollapse(panelRef, open);
-
   return (
     <div
       // Altijd een wit vlak, ook dicht: op een bone sectie (dienstpagina's)
@@ -63,22 +31,29 @@ export function FAQItem({ item, id, open, onToggle }) {
           <CaretDown
             size={20}
             aria-hidden="true"
-            className={`shrink-0 text-brand transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`}
+            className={`shrink-0 text-brand transition-transform duration-300 ease-out motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
           />
         </button>
       </h3>
 
       <div
-        ref={panelRef}
         id={`${id}-answer`}
         role="region"
         aria-labelledby={`${id}-question`}
-        className="overflow-hidden"
+        className="grid transition-[grid-template-rows] duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
         // Dicht: links in het antwoord niet bereikbaar met Tab.
         inert={!open}
-        style={{ height: open ? "auto" : 0 }}
+        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
-        <p className="max-w-[60ch] px-6 pb-6 text-ink-soft sm:px-7">{inline(item.answer)}</p>
+        <div className="min-h-0 overflow-hidden">
+          <p
+            className={`max-w-[60ch] px-6 pb-6 text-ink-soft transition-opacity duration-200 motion-reduce:transition-none sm:px-7 ${
+              open ? "opacity-100 delay-75" : "opacity-0"
+            }`}
+          >
+            {inline(item.answer)}
+          </p>
+        </div>
       </div>
     </div>
   );
