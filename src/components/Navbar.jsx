@@ -5,7 +5,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import { useMenu } from "../lib/menu";
 import BrandMark from "./BrandMark";
 import { isDarkAt } from "../lib/isDarkAt";
-import { SERVICE_SLUGS } from "../data/servicePages";
+import { SERVICE_SLUGS } from "../data/siteLinks";
 
 function NavItem({ link, className, onClick, style, active }) {
   const current = active ? "page" : undefined;

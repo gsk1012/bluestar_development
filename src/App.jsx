@@ -2,11 +2,11 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
-import CookieBanner from "./components/CookieBanner";
 import MessageTab from "./components/MessageTab";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 
+const CookieBanner = lazy(() => import("./components/CookieBanner"));
 const Portfolio    = lazy(() => import("./components/Portfolio"));
 const Why          = lazy(() => import("./components/Why"));
 const Pricing      = lazy(() => import("./components/Pricing"));
@@ -230,7 +230,9 @@ function App() {
       </Suspense>
       {/* Op elke pagina, zodat het cookie-icoon en de voorkeuren overal bereikbaar zijn. */}
       <MessageTab />
-      <CookieBanner />
+      <Suspense>
+        <CookieBanner />
+      </Suspense>
       <Analytics />
     </BrowserRouter>
   );

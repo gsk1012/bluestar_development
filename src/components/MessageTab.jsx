@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { WhatsappLogo } from "@phosphor-icons/react";
 import { useLanguage } from "../i18n/LanguageContext";
-import { PHONE } from "../data/sitePages";
+import { PHONE } from "../data/siteLinks";
 import { isDarkAt } from "../lib/isDarkAt";
 
 // Internationaal formaat zonder plus of nul: 0686477249 → 31686477249.

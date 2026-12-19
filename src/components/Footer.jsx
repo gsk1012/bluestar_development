@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { getServicePages } from "../data/servicePages";
-import { getLatestLocalizedPosts } from "../data/posts";
+import { getFooterPosts, getFooterServices } from "../data/siteLinks";
 import { useLanguage } from "../i18n/LanguageContext";
 import { EnvelopeSimple, Phone } from "@phosphor-icons/react";
 import BrandMark from "./BrandMark";
@@ -34,11 +33,11 @@ export default function Footer() {
   // Ankers als #faq bestaan alleen op de homepage.
   const anchor = (href) => (pathname === "/" ? href : `/${href}`);
   // Diensten, werkgebieden (stadpagina's) en branches elk in een eigen kolom.
-  const pages = getServicePages(lang);
+  const pages = getFooterServices(lang);
   const columns = [
-    [f.services, pages.filter((p) => !p.local), (title) => title],
-    [f.areas, pages.filter((p) => p.local && p.scene?.startsWith("route-")), shortName],
-    [f.niches, pages.filter((p) => p.local && !p.scene?.startsWith("route-")), shortName],
+    [f.services, pages.filter((p) => p.kind === "service"), (title) => title],
+    [f.areas, pages.filter((p) => p.kind === "area"), shortName],
+    [f.niches, pages.filter((p) => p.kind === "niche"), shortName],
   ];
 
   return (
@@ -76,7 +75,7 @@ export default function Footer() {
                     {list.map((page) => (
                       <li key={page.slug}>
                         <Link to={`/${page.slug}`} className={linkCls}>
-                          {label(page.card.title)}
+                          {label(page.title)}
                         </Link>
                       </li>
                     ))}
@@ -106,7 +105,7 @@ export default function Footer() {
               <nav aria-label={f.blog} className="col-span-2 lg:col-span-1">
                 <h2 className={headCls}>{f.blog}</h2>
                 <ul className="mt-3 flex flex-col">
-                  {getLatestLocalizedPosts(5, lang).map((post) => (
+                  {getFooterPosts(lang).map((post) => (
                     <li key={post.slug} className="max-sm:[&:nth-child(n+4)]:hidden">
                       <Link to={`/blog/${post.slug}`} className={`${linkCls} footer-post`}>
                         {shortTitle(post.title)}
