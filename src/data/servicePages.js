@@ -90,7 +90,7 @@ const pageData = [
       sections: [
         {
           heading: "Voor wie bouwen we websites?",
-          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met lokale pagina's voor [Amsterdam](/website-laten-maken-amsterdam), [Utrecht](/website-laten-maken-utrecht), [Rotterdam](/website-laten-maken-rotterdam) en [Den Haag](/website-laten-maken-den-haag), en voor [kappers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) en [schilders](/website-laten-maken-schilder). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
+          body: `We werken voor zzp'ers, kleine bedrijven en groeiende mkb-bedrijven door heel Nederland, met een eigen pagina voor ondernemers in [Amsterdam](/website-laten-maken-amsterdam), en voor [kappers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) en [schilders](/website-laten-maken-schilder). Denk aan een schilder of installateur die vaker gevonden wil worden in de regio, een adviesbureau dat professioneler wil overkomen, of een bedrijf waarvan de huidige site traag en verouderd is.\n\nWat ze gemeen hebben: de website moet iets opleveren. Meer aanvragen, betere klanten of minder tijd kwijt aan steeds dezelfde vragen. Daar ontwerpen we de site omheen.`,
         },
         {
           heading: "Waarom snelheid en vindbaarheid zo belangrijk zijn",
@@ -172,7 +172,7 @@ const pageData = [
       sections: [
         {
           heading: "Who do we build websites for?",
-          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with local pages for [Amsterdam](/website-laten-maken-amsterdam), [Utrecht](/website-laten-maken-utrecht), [Rotterdam](/website-laten-maken-rotterdam) and [The Hague](/website-laten-maken-den-haag), and for [hairdressers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) and [painters](/website-laten-maken-schilder). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
+          body: `We work for freelancers, small businesses and growing SMEs across the Netherlands, with a dedicated page for businesses in [Amsterdam](/website-laten-maken-amsterdam), and for [hairdressers](/website-laten-maken-kapper), [restaurants](/website-laten-maken-restaurant) and [painters](/website-laten-maken-schilder). Think of a painter or installer who wants to be found more often in their area, a consultancy that wants to come across more professionally, or a business whose current site is slow and outdated.\n\nWhat they have in common: the website has to deliver. More enquiries, better customers or less time spent answering the same questions. We design the site around that.`,
         },
         {
           heading: "Why speed and findability matter",

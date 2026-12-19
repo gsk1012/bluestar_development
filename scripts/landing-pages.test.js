@@ -92,10 +92,13 @@ describe.each(NEW_SLUGS)("landingspagina %s", (slug) => {
     expect(graph[0].breadcrumb.itemListElement).toHaveLength(3);
   });
 
-  it("staat in de lijst op /website-laten-maken", () => {
-    const main = textOf(getServicePage("website-laten-maken", "nl"));
-    expect(main).toContain(`](/${slug})`);
-    expect(textOf(getServicePage("website-laten-maken", "en"))).toContain(`](/${slug})`);
+  it("staat in de lijst op /website-laten-maken (behalve noindex-pagina's)", () => {
+    const link = `](/${slug})`;
+    for (const lang of ["nl", "en"]) {
+      const main = textOf(getServicePage("website-laten-maken", lang));
+      if (nl.noindex) expect(main).not.toContain(link);
+      else expect(main).toContain(link);
+    }
   });
 
   it("linkt niet kruislings naar andere lokale pagina's of dienstpagina's", () => {
@@ -143,8 +146,13 @@ describe("interne links", () => {
   // /diensten toont bewust geen stad- en branchelinks meer (2026-12-19);
   // de pagina's moeten wel vanaf een andere pagina bereikbaar blijven.
   it("alle nieuwe pagina's blijven intern gelinkt", () => {
-    const t = fs.readFileSync("src/data/servicePages.js", "utf8");
-    for (const slug of NEW_SLUGS) expect(t).toContain(`](/${slug})`);
+    const text = fs.readFileSync("src/data/servicePages.js", "utf8");
+    const footer = fs.readFileSync("src/data/siteLinks.js", "utf8");
+    for (const slug of NEW_SLUGS) {
+      // noindex-pagina's alleen nog via de footer, de rest ook vanuit de tekst
+      if (getServicePage(slug, "nl").noindex) expect(footer).toContain(`"${slug}"`);
+      else expect(text).toContain(`](/${slug})`);
+    }
   });
 });
 
